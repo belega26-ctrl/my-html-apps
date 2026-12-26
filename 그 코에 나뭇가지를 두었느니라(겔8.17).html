@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>그 코에 나뭇가지를 두었느니라 — 에스겔 8장 17절 주해·본문비평 탐구</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Broadsheet style tokens */
+      --background: #f7f3eb;               /* warm ivory newsprint */
+      --surface-container-low: #efe8da;    /* deeper newsprint */
+      --surface-container: #e6ddcc;        /* rare filled panel */
+      --surface-container-high: #ddd2be;   /* hover / selected row */
+
+      --on-surface: #1a1817;               /* newsprint black */
+      --on-surface-variant: #4d4845;       /* grey ink */
+
+      --outline: #33302e;                  /* ink rules */
+      --outline-variant: #cdc3b2;          /* column hairlines & gridlines */
+
+      --primary: #990f3d;                  /* claret */
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;        /* pale claret wash */
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;                /* teal: text on --background only */
+      --tertiary: #0f5499;                 /* oxford blue */
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #990f3d;                   /* claret */
+      --data-2: #0d7680;                   /* teal */
+      --data-3: #0f5499;                 /* oxford blue */
+      --data-4: #9a6312;                   /* ochre */
+      --data-context: #bfb5a4;             /* context series / gridlines */
+
+      /* 2. Korean + Broadsheet typography overrides */
+      --font-headline: 'Noto Serif KR', 'Bitter', serif;
+      --font-body: 'Noto Serif KR', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans KR', 'Source Sans 3', sans-serif;
+
+      /* Shape: Broadsheet square discipline */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Broadsheet style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* 3. Shared tokens */
+      --positive: #1f6b43;
+      --warning: #8a5300;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.65rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.35vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .measure-wide p {
+      max-width: none;
+    }
+
+    /* Masthead (Treatment 1) */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .masthead-meta-latin {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      margin-top: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover,
+    .masthead-nav a:focus-visible {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.28rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Hairline columns (Treatment 3) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+    .fig-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      line-height: 1.25;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .fig-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Section openings (Treatment 4) */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 62ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Bare teal tags (Treatment 5 — ONLY on --background!) */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    /* Safe claret/ink tag inside filled newsprint panels */
+    .tag-panel {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-lg);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.18rem, 1.08rem + 0.45vw, 1.4rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 58ch;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active {
+      background-color: var(--surface-container);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Interactive 2-column split with container query */
+    .split-container {
+      container-type: inline-size;
+      margin-block: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .split-left {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+      border-right: var(--rule-column);
+    }
+    .split-right {
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @container (max-width: 760px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .split-left {
+        padding: var(--space-md) 0;
+        border-right: 0;
+        border-bottom: var(--rule-column);
+      }
+      .split-right {
+        padding: var(--space-md) 0;
+      }
+    }
+
+    /* Temple SVG Schematic */
+    .temple-svg-wrap {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+    }
+    .temple-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-wall { fill: none; stroke: var(--outline); stroke-width: 2; }
+    .svg-inner-wall { fill: var(--background); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-sanctuary { fill: var(--surface-container); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-holy { fill: var(--surface-container-high); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+    .svg-path { stroke: var(--secondary); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+    .svg-sun-ray { stroke: var(--data-4); stroke-width: 1.5; }
+    .svg-sun-disc { fill: var(--data-4); }
+    .svg-text-muted {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-text-title {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+
+    .stage-node {
+      cursor: pointer;
+    }
+    .stage-node circle {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 2;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .stage-node text {
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+    .stage-node:hover circle,
+    .stage-node:focus-visible circle {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+    }
+    .stage-node.is-active circle {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .stage-node.is-active text {
+      fill: var(--on-primary);
+    }
+    .stage-node-label {
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+    .stage-node.is-active + .stage-node-label {
+      fill: var(--primary);
+    }
+
+    /* Stage panel details */
+    .stage-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      align-items: baseline;
+      margin-bottom: var(--space-sm);
+    }
+    .stage-verse {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .stage-deut-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+    }
+    .stage-deut-box p {
+      margin-bottom: 0;
+      font-size: 0.96rem;
+    }
+
+    /* Section 2: Manuscript & Hebrew Critic */
+    .manuscript-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      margin-block: var(--space-md);
+    }
+    .script-display {
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem);
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+    .hebrew-highlight {
+      color: var(--primary);
+      background-color: var(--primary-container);
+      padding: 0 var(--space-xs);
+    }
+    .translit-line {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .literal-box {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-top: var(--space-md);
+    }
+    .token-btn {
+      text-align: left;
+      background-color: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .token-btn:first-child {
+      border-left: 0;
+    }
+    .token-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .token-btn.is-active {
+      background-color: var(--primary-container);
+    }
+    .token-heb {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .token-btn.is-active .token-heb {
+      color: var(--on-primary-container);
+    }
+    .token-gloss {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .token-detail-strip {
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-bottom: var(--rule-ink);
+    }
+
+    /* Section 3: 5 Interpretations Table, Plot & Dossier */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-block: var(--space-md);
+    }
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      font-size: 0.96rem;
+    }
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      white-space: nowrap;
+    }
+    .broadsheet-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    .broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .broadsheet-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .broadsheet-table tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+    .broadsheet-table tbody tr.is-selected {
+      background-color: var(--primary-container);
+    }
+    .num-cell {
+      font-variant-numeric: lining-nums tabular-nums;
+      text-align: right;
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+
+    .interp-dossier {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .interp-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 0;
+    }
+    .interp-col-main {
+      padding-right: var(--space-lg);
+      border-right: var(--rule-column);
+    }
+    .interp-col-side {
+      padding-left: var(--space-lg);
+    }
+    .check-block {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+    .check-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .check-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Spectrum Alignment SVG Chart */
+    .chart-box {
+      margin-block: var(--space-lg);
+      padding-block: var(--space-md);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-xs);
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      min-height: 220px;
+      display: block;
+    }
+    .chart-point {
+      cursor: pointer;
+    }
+    .chart-point circle {
+      transition: r var(--dur-micro) var(--ease-out), fill var(--dur-micro) var(--ease-out);
+    }
+    .chart-point:hover circle,
+    .chart-point:focus-visible circle {
+      stroke: var(--on-surface);
+      stroke-width: 2;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Collapsible reference details */
+    .glossary-details {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-block: var(--space-lg);
+    }
+    .glossary-summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      padding: var(--space-md) 0;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+      color: var(--on-surface);
+    }
+    .glossary-summary::-webkit-details-marker { display: none; }
+    .glossary-summary:hover { color: var(--primary); }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md) var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .glossary-item dt {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .glossary-item dd {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      border-top: var(--rule-masthead);
+      padding-block: var(--space-lg) var(--space-2xl);
+      margin-top: var(--space-xl);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .sources-list {
+      columns: 2;
+      column-gap: var(--space-xl);
+      padding-left: var(--space-md);
+      margin: var(--space-sm) 0 0 0;
+    }
+    .sources-list li {
+      margin-bottom: var(--space-xs);
+      break-inside: avoid;
+    }
+
+    /* Responsive mobile rules */
+    @media (max-width: 720px) {
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .interp-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .interp-col-main {
+        padding-right: 0;
+        border-right: 0;
+        border-bottom: var(--rule-column);
+        padding-bottom: var(--space-md);
+      }
+      .interp-col-side {
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+      .token-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .token-btn {
+        border-left: 0;
+        border-top: var(--rule-column);
+      }
+      .token-btn:first-child {
+        border-top: 0;
+      }
+      .sources-list {
+        columns: 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .manuscript-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span>성서 주해 · 본문비평 탐구 리포트</span>
+        <span class="masthead-meta-latin">Ezekiel 8:17 · Exegetical Dossier</span>
+      </div>
+      <nav class="masthead-nav" aria-label="본문 섹션 바로가기">
+        <a href="#sec-vision">01 성전 환상 동선</a>
+        <a href="#sec-text">02 서기관의 수정과 LXX</a>
+        <a href="#sec-theories">03 5대 학술 해석 검증</a>
+        <a href="#sec-translations">04 성경 역본 비교</a>
+        <a href="#sec-conclusion">05 종합 결론</a>
+      </nav>
+
+      <div style="margin-top: var(--space-lg);">
+        <h1>그 코에 나뭇가지를 두었느니라:<br>성경의 가장 기이한 난해구를 추적하다</h1>
+        <p class="lede">
+          에스겔 8장 17절의 히브리어 원문 <strong>וְהִנָּם שֹׁלְחִים אֶת־הַזְּמוֹרָה אֶל־אַפָּם</strong>은 구약 성경 어디에도 다시 등장하지 않는 유일한 결합 표현이다. 고대 페르시아의 태양 숭배 제의였을까, 서기관이 불경함을 피하려 고쳐 쓴 ‘하나님의 코’ 모독이었을까, 아니면 부자들이 고용한 ‘폭력배 무리’를 뜻하는 암호였을까? 사본과 고대 근동 문헌을 가로질러 다섯 갈래의 해석을 검증한다.
+        </p>
+      </div>
+
+      <!-- Hairline 3-column summary figures -->
+      <div class="columns" aria-label="핵심 분석 지표">
+        <div>
+          <div class="fig-label">원문 고유 결합구</div>
+          <div class="fig-value" dir="rtl" lang="he">הַזְּמוֹרָה אֶל־אַפָּם</div>
+          <div class="fig-delta">구약 유일의 어휘 결합 (해석 난제)</div>
+        </div>
+        <div>
+          <div class="fig-label">에스겔 8장 성전 환상</div>
+          <div class="fig-value">4단계 점층 + 8:17 총결</div>
+          <div class="fig-delta">바깥뜰 북문에서 지성소 문턱까지</div>
+        </div>
+        <div>
+          <div class="fig-label">서기관 수정 전승 (Tiqqun Sopherim)</div>
+          <div class="fig-value">‘내 코’ → ‘그들의 코’</div>
+          <div class="fig-delta">고대 전승 18곳 중 대표 사례</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: TEMPLE VISION STEPPER -->
+    <section id="sec-vision" class="section-open">
+      <span class="section-label">01 · 환상의 동선과 8장 17절의 위치</span>
+      <h2>바깥뜰에서 성소 문턱까지: 네 겹의 배교가 폭력과 만나는 지점</h2>
+      <p class="section-intro">
+        에스겔 8장 17절의 “나뭇가지”를 풀려면 먼저 이 구절이 놓인 <strong>공간적·신학적 좌표</strong>를 확인해야 한다. 주전 592년경(포로 6년 5월 5일), 하나님은 에스겔을 예루살렘 성전으로 데려가시며 “네가 이것보다 더 큰 가증한 일을 보리라”고 선언하신다. 환상은 성전 밖에서 안쪽 지성소 방향으로 점차 깊어지며, 토바 간젤(Tova Ganzel)이 지적하듯 신명기 4장과 17장이 금지한 모든 우상숭배를 총망라한다.
+      </p>
+
+      <div class="split-container">
+        <div class="btn-row" role="group" aria-label="성전 환상 단계 선택">
+          <button type="button" class="btn is-active" data-stage="0" aria-pressed="true" onclick="selectVisionStage(0)">1단계 · 질투의 우상 (8:5)</button>
+          <button type="button" class="btn" data-stage="1" aria-pressed="false" onclick="selectVisionStage(1)">2단계 · 비밀 방 70인 장로 (8:7–12)</button>
+          <button type="button" class="btn" data-stage="2" aria-pressed="false" onclick="selectVisionStage(2)">3단계 · 담무스 애곡 (8:14)</button>
+          <button type="button" class="btn" data-stage="3" aria-pressed="false" onclick="selectVisionStage(3)">4단계 · 태양 숭배 25인 (8:16)</button>
+          <button type="button" class="btn" data-stage="4" aria-pressed="false" onclick="selectVisionStage(4)">절정 · 나뭇가지와 심판 (8:17–18)</button>
+        </div>
+
+        <div class="split-grid">
+          <div class="split-left">
+            <div class="temple-svg-wrap">
+              <svg class="temple-svg" viewBox="0 0 560 390" role="img" aria-labelledby="temple-svg-title temple-svg-desc">
+                <title id="temple-svg-title">에스겔 8장 예루살렘 성전 환상 동선 평면도</title>
+                <desc id="temple-svg-desc">북문에서 시작하여 비밀 방, 안뜰 북문, 낭실과 제단 사이를 거쳐 8장 17절 고발에 이르는 5단계 성전 동선도</desc>
+
+                <!-- Compass -->
+                <text x="280" y="20" text-anchor="middle" class="svg-text-muted">북쪽 (NORTH) — 바벨론에서 온 시선</text>
+                <text x="530" y="210" text-anchor="end" class="svg-text-muted">동쪽 (EAST)</text>
+                <text x="28" y="210" text-anchor="start" class="svg-text-muted">서쪽</text>
+
+                <!-- Outer Court Wall -->
+                <rect x="30" y="34" width="500" height="332" class="svg-wall" />
+                <text x="44" y="54" class="svg-text-muted">성전 바깥뜰 경계</text>
+
+                <!-- North Gate Break -->
+                <rect x="245" y="28" width="70" height="12" class="svg-inner-wall" />
+                <text x="280" y="60" text-anchor="middle" class="svg-text-muted">북문 어귀</text>
+
+                <!-- Inner Court Wall -->
+                <rect x="76" y="102" width="408" height="226" class="svg-inner-wall" />
+                <text x="470" y="122" text-anchor="end" class="svg-text-muted">성전 안뜰 (제사장 영역)</text>
+
+                <!-- Temple Sanctuary Building (West side, facing East) -->
+                <rect x="96" y="150" width="160" height="130" class="svg-sanctuary" />
+                <!-- Holy of Holies -->
+                <rect x="96" y="150" width="66" height="130" class="svg-holy" />
+                <text x="129" y="212" text-anchor="middle" class="svg-text-title">지성소</text>
+                <text x="129" y="228" text-anchor="middle" class="svg-text-muted">(언약궤)</text>
+                <text x="206" y="212" text-anchor="middle" class="svg-text-title">성소</text>
+                <!-- Porch (Ulam) -->
+                <rect x="256" y="150" width="32" height="130" class="svg-inner-wall" />
+                <text x="272" y="219" text-anchor="middle" class="svg-text-muted">낭실</text>
+
+                <!-- Altar (East of Porch) -->
+                <rect x="358" y="185" width="58" height="60" class="svg-sanctuary" />
+                <text x="387" y="219" text-anchor="middle" class="svg-text-title">번제단</text>
+
+                <!-- Sun in East -->
+                <circle cx="508" cy="215" r="14" class="svg-sun-disc" />
+                <line x1="482" y1="215" x2="466" y2="215" class="svg-sun-ray" />
+                <line x1="486" y1="196" x2="473" y2="186" class="svg-sun-ray" />
+                <line x1="486" y1="234" x2="473" y2="244" class="svg-sun-ray" />
+                <text x="508" y="246" text-anchor="middle" class="svg-text-muted">동쪽 태양</text>
+
+                <!-- Ezekiel Vision Path -->
+                <path d="M 280 76 L 154 102 L 280 128 L 322 215 L 436 296" class="svg-path" />
+
+                <!-- Stage 1 Node -->
+                <g id="node-0" class="stage-node is-active" role="button" tabindex="0" aria-label="1단계: 질투의 우상" onclick="selectVisionStage(0)" onkeydown="handleNodeKey(event, 0)">
+                  <circle cx="280" cy="76" r="15" />
+                  <text x="280" y="81" text-anchor="middle">1</text>
+                </g>
+                <text x="304" y="80" class="stage-node-label">질투의 우상 (8:5)</text>
+
+                <!-- Stage 2 Node -->
+                <g id="node-1" class="stage-node" role="button" tabindex="0" aria-label="2단계: 비밀 방 70인 장로" onclick="selectVisionStage(1)" onkeydown="handleNodeKey(event, 1)">
+                  <circle cx="154" cy="102" r="15" />
+                  <text x="154" y="107" text-anchor="middle">2</text>
+                </g>
+                <text x="154" y="80" text-anchor="middle" class="stage-node-label">비밀 방 장로들 (8:7–12)</text>
+
+                <!-- Stage 3 Node -->
+                <g id="node-2" class="stage-node" role="button" tabindex="0" aria-label="3단계: 담무스를 애곡하는 여인들" onclick="selectVisionStage(2)" onkeydown="handleNodeKey(event, 2)">
+                  <circle cx="280" cy="134" r="15" />
+                  <text x="280" y="139" text-anchor="middle">3</text>
+                </g>
+                <text x="304" y="138" class="stage-node-label">담무스 애곡 (8:14)</text>
+
+                <!-- Stage 4 Node -->
+                <g id="node-3" class="stage-node" role="button" tabindex="0" aria-label="4단계: 동쪽 태양을 숭배하는 25인" onclick="selectVisionStage(3)" onkeydown="handleNodeKey(event, 3)">
+                  <circle cx="322" cy="215" r="15" />
+                  <text x="322" y="220" text-anchor="middle">4</text>
+                </g>
+                <text x="322" y="246" text-anchor="middle" class="stage-node-label">성전을 등진 25인 (8:16)</text>
+
+                <!-- Stage 5 Node -->
+                <g id="node-4" class="stage-node" role="button" tabindex="0" aria-label="5단계: 나뭇가지와 땅을 채운 폭력" onclick="selectVisionStage(4)" onkeydown="handleNodeKey(event, 4)">
+                  <circle cx="436" cy="296" r="16" />
+                  <text x="436" y="301" text-anchor="middle">5</text>
+                </g>
+                <text x="412" y="295" text-anchor="end" class="stage-node-label">8:17–18 고발과 심판</text>
+              </svg>
+            </div>
+            <div class="chart-source">도면의 서쪽(성소·지성소)을 등지고 동쪽(태양)을 향한 4단계의 배치는 성전 모독이 최고조에 달했음을 시각적으로 보여 준다.</div>
+          </div>
+
+          <div class="split-right" aria-live="polite">
+            <div>
+              <div class="stage-meta-row">
+                <span class="tag" id="stage-counter">1 / 5 단계</span>
+                <span class="stage-verse" id="stage-verse">에스겔 8장 5–6절</span>
+              </div>
+              <h3 id="stage-title">북쪽 제단 문 어귀의 ‘질투의 우상’</h3>
+              <p id="stage-body">
+                하나님께서 에스겔에게 눈을 들어 북쪽을 보게 하신다. 제단 문 어귀로 들어가는 북편 통로에 하나님의 질투(거룩한 분노)를 격발하는 우상(סֵמֶל הַקִּנְאָה)이 버젓이 세워져 있었다. 하나님은 백성이 “내 성소에서 멀리 떠나게 하려고” 이 큰 가증한 일을 행한다고 고발하신다.
+              </p>
+              <div class="stage-deut-box">
+                <span class="tag-panel">신명기 언약 대조</span>
+                <p id="stage-deut">
+                  <strong>신명기 4장 16절</strong> — “부패하여 자기를 위해 어떤 형상대로든지 우상을 새겨 만들지 말라(סָמֶל).” 에스겔은 신명기와 동일한 히브리어 어휘(‘세멜’)를 사용해 언약 파기를 직시한다.
+                </p>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-lg); margin-bottom: 0;">
+              <button type="button" class="btn" id="btn-prev-stage" onclick="stepVisionStage(-1)" disabled>이전 단계</button>
+              <button type="button" class="btn btn-primary" id="btn-next-stage" onclick="stepVisionStage(1)">다음 단계로</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TEXTUAL CRITICISM & TIQQUN SOPHERIM -->
+    <section id="sec-text" class="section-open">
+      <span class="section-label">02 · 본문비평과 서기관의 수정</span>
+      <h2>사본에 남은 한 글자의 흔적: ‘그들의 코’인가, ‘내 코’인가?</h2>
+      <p class="section-intro">
+        에스겔 8장 17절 하반절의 <strong>וְהִנָּם שֹׁלְחִים אֶת־הַזְּמוֹרָה אֶל־אַפָּם</strong>은 두 가지 층위에서 본문비평적 수수께끼를 품고 있다. 첫째, 유대 고대 전승은 마지막 단어 ‘그들의 코에(אַפָּם)’가 본래 <strong>‘내 코에(אַפִּי)’</strong>였으나 서기관들이 경외심 때문에 고쳐 쓴 <strong>티쿤 소페림(Tiqqun Sopherim · 서기관의 수정)</strong>이라고 증언한다. 둘째, 주전 3–2세기 헬라어 칠십인역(LXX)은 아예 ‘나뭇가지’를 번역하지 못했다.
+      </p>
+
+      <div class="manuscript-panel">
+        <div class="btn-row" role="group" aria-label="사본 및 역본 전승 선택">
+          <button type="button" class="btn is-active" data-ms="mt" aria-pressed="true" onclick="selectManuscript('mt')">MT 마소라 본문 (“그들의 코에”)</button>
+          <button type="button" class="btn" data-ms="original" aria-pressed="false" onclick="selectManuscript('original')">수정 이전 원형 추정 (“내 코에”)</button>
+          <button type="button" class="btn" data-ms="lxx" aria-pressed="false" onclick="selectManuscript('lxx')">LXX 칠십인역 (“코를 치켜듦”)</button>
+        </div>
+
+        <div aria-live="polite">
+          <span class="tag-panel" id="ms-tag">현행 히브리어 표준 본문 (Masoretic Text)</span>
+          <div class="script-display" id="ms-script" dir="rtl" lang="he">
+            וְהִנָּם שֹׁלְחִים אֶת־הַזְּמוֹרָה <span class="hebrew-highlight">אֶל־אַפָּם</span>
+          </div>
+          <div class="translit-line" id="ms-translit">
+            음역: wəhinnām šōləḥîm ʾeṯ-hazzəmôrâ ʾel-ʾappām
+          </div>
+          <div class="literal-box" id="ms-literal">
+            직역: “보라, 그들이 그 나뭇가지를 자기들의 코를 향하여 내밀고 있도다.”
+          </div>
+          <p id="ms-commentary" style="margin-bottom: 0;">
+            유대 랍비 문헌 <em>시프레 민수기(Sifrei Bamidbar 84:4)</em>는 에스겔 8장 17절을 가리켜 “성경이 완곡하게 표현한 것(כִּנָּה הַכָּתוּב)”이라 밝힌다. 마소라 학자들은 백성이 하나님 자신의 코(얼굴) 앞에 모욕적인 나뭇가지나 악취를 들이댄다는 신인동형론적 불경함을 완화하기 위해 1인칭 어미 <strong>-î(내)</strong>를 3인칭 <strong>-ām(그들의)</strong>으로 변경했다고 보았다.
+          </p>
+        </div>
+      </div>
+
+      <h3>단어별 형태·어휘 해부 (클릭하여 상세 보기)</h3>
+      <div class="token-grid" role="group" aria-label="히브리어 핵심 어휘 선택">
+        <button type="button" class="token-btn is-active" data-token="0" onclick="selectToken(0)">
+          <span class="token-heb" dir="rtl" lang="he">וְהִנָּם</span>
+          <span class="token-gloss">웨힌남 · “보라 그들이”</span>
+        </button>
+        <button type="button" class="token-btn" data-token="1" onclick="selectToken(1)">
+          <span class="token-heb" dir="rtl" lang="he">שֹׁלְחִים</span>
+          <span class="token-gloss">숄레힘 · “보내고/내밀고 있다”</span>
+        </button>
+        <button type="button" class="token-btn" data-token="2" onclick="selectToken(2)">
+          <span class="token-heb" dir="rtl" lang="he">אֶת־הַזְּמוֹרָה</span>
+          <span class="token-gloss">에트 하제모라 · “그 나뭇가지를”</span>
+        </button>
+        <button type="button" class="token-btn" data-token="3" onclick="selectToken(3)">
+          <span class="token-heb" dir="rtl" lang="he">אֶל־אַפָּם / אַפִּי</span>
+          <span class="token-gloss">엘 압팜 / 압피 · “코(진노)를 향해”</span>
+        </button>
+      </div>
+      <div class="token-detail-strip" id="token-detail" aria-live="polite">
+        <strong id="token-title">וְהִנָּם (wəhinnām) — 주의 환기와 절정의 고발</strong>
+        <p id="token-desc" style="margin-top: var(--space-xs); margin-bottom: 0;">
+          감탄사 ‘힌네(הִנֵּה, 보라)’에 3인칭 남성 복수 접미사(‘그들’)가 결합한 형태다. 에스겔 8장 전체에서 환상의 충격적인 장면을 전환할 때마다 반복 등장하며(8:8 등), 앞선 성전 우상숭배와 땅을 채운 폭력(חָמָס) 위에 마지막 결정적 도발을 덧붙이는 역할을 한다.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 5 MAJOR INTERPRETATIONS -->
+    <section id="sec-theories" class="section-open">
+      <span class="section-label">03 · 5대 주해적 가설 검증</span>
+      <h2>태양 숭배의 나뭇가지인가, 고용된 폭력배 무리인가?</h2>
+      <p class="section-intro">
+        히브리어 ‘제모라(זְמוֹרָה)’와 ‘압(אַף)’의 결합은 성경 내 다른 관용구와 겹치지 않는다. 고대 유대 주석가들과 근현대 성서학자들은 고대 근동 유물, 아카드어 문헌, 어원학, 사회사를 동원해 크게 다섯 가지 해석을 제시했다. 표의 행을 선택하거나 아래 좌표도를 눌러 각 가설의 근거와 한계를 비교해 보자.
+      </p>
+
+      <!-- Evidence Comparison Table -->
+      <div class="table-wrap">
+        <table class="broadsheet-table" aria-label="에스겔 8장 17절 5대 해석 비교표">
+          <thead>
+            <tr>
+              <th>가설 번호</th>
+              <th>해석 모델</th>
+              <th>‘제모라(זְמוֹרָה)’의 정체</th>
+              <th>문맥 초점</th>
+              <th>대표 학자 · 문헌</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-selected" data-interp="0" onclick="selectInterpretation(0)" tabindex="0" onkeydown="handleRowKey(event, 0)">
+              <td class="num-cell">01</td>
+              <td><strong>이방 태양 숭배 제의설</strong></td>
+              <td>타마리스크·대추야자·포도나무 가지</td>
+              <td>8:16 동쪽 태양 경배</td>
+              <td>페르시아 바르솜(Barsom), ANEP 281</td>
+            </tr>
+            <tr data-interp="1" onclick="selectInterpretation(1)" tabindex="0" onkeydown="handleRowKey(event, 1)">
+              <td class="num-cell">02</td>
+              <td><strong>아카드어 ‘라반 압피’ 위선설</strong></td>
+              <td>신의 자비를 구할 때 쥐던 작은 가지</td>
+              <td>거짓 회개 · 혼합주의</td>
+              <td>IVP 배경주석, 길가메시 서사시</td>
+            </tr>
+            <tr data-interp="2" onclick="selectInterpretation(2)" tabindex="0" onkeydown="handleRowKey(event, 2)">
+              <td class="num-cell">03</td>
+              <td><strong>모욕·조롱 관용구설</strong></td>
+              <td>도발적 제스처(코에 대고 흔듦 / 불씨)</td>
+              <td>하나님을 향한 조롱</td>
+              <td>LXX, 틴데일 주석, 델리치(Delitzsch)</td>
+            </tr>
+            <tr data-interp="3" onclick="selectInterpretation(3)" tabindex="0" onkeydown="handleRowKey(event, 3)">
+              <td class="num-cell">04</td>
+              <td><strong>악취 · 질투의 콧김설</strong></td>
+              <td>악취·방귀(zomra) 또는 분노를 돋우는 불씨</td>
+              <td>서기관 수정(‘내 코’)</td>
+              <td>라시(Rashi), 킴히, 제임스 조던</td>
+            </tr>
+            <tr data-interp="4" onclick="selectInterpretation(4)" tabindex="0" onkeydown="handleRowKey(event, 4)">
+              <td class="num-cell">05</td>
+              <td><strong>사회 폭력 ‘폭력배 무리’ 설</strong></td>
+              <td>빈민 수탈을 위해 고용된 폭력배 무리</td>
+              <td>8:17a 사회 폭력(חָמָס)</td>
+              <td>나훔 사르나(Nahum Sarna, 1964 HTR)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Quick touch-friendly selector buttons -->
+      <div class="btn-row" role="group" aria-label="가설 상세 보기 선택">
+        <button type="button" class="btn is-active" data-interp-btn="0" aria-pressed="true" onclick="selectInterpretation(0)">01 태양 숭배 제의</button>
+        <button type="button" class="btn" data-interp-btn="1" aria-pressed="false" onclick="selectInterpretation(1)">02 아카드어 위선설</button>
+        <button type="button" class="btn" data-interp-btn="2" aria-pressed="false" onclick="selectInterpretation(2)">03 모욕·조롱 관용구</button>
+        <button type="button" class="btn" data-interp-btn="3" aria-pressed="false" onclick="selectInterpretation(3)">04 악취·콧김설</button>
+        <button type="button" class="btn" data-interp-btn="4" aria-pressed="false" onclick="selectInterpretation(4)">05 사르나의 폭력배설</button>
+      </div>
+
+      <!-- Selected Hypothesis Dossier -->
+      <div class="interp-dossier" aria-live="polite">
+        <div class="interp-cols">
+          <div class="interp-col-main">
+            <span class="tag" id="interp-tag">해석 01 · 역사·비교종교적 관점</span>
+            <h3 id="interp-title" style="margin-top: var(--space-xs);">고대 근동 태양 숭배 제의설: 인간의 숨결을 가리는 나뭇가지</h3>
+            <p id="interp-summary">
+              가장 널리 알려진 역사적 해석이다. 고대 페르시아의 태양 및 불 숭배자들은 타마리스크(tamarisk), 대추야자, 석류, 감람나무 등의 가지를 꺾어 묶은 ‘바르솜(barsom)’을 코와 입 앞에 들었다. 인간의 불결한 호흡이 신성한 태양을 더럽히지 않도록 가리는 경외의 제의 동작이었다.
+            </p>
+            <p id="interp-evidence">
+              <strong>문헌·고고학적 단서:</strong> 바로 앞 절인 에스겔 8장 16절이 성전을 등지고 동쪽 태양을 경배하는 25명의 장면을 묘사한다는 점과 맞물린다. 또한 고대 근동 그림 자료(ANEP 281)에는 시리아 왕이 별을 경배하며 코에 꽃가지를 대고 있는 부조가 남아 있으며, 욥기 31장 26–27절도 태양과 달을 보고 손에 입 맞추는 이방 경배 동작을 언급한다.
+            </p>
+          </div>
+          <div class="interp-col-side">
+            <div class="check-block">
+              <div class="check-title">본문 문맥 연결 지점</div>
+              <p id="interp-context" style="margin-bottom: 0;">8장 16절의 태양 숭배 장면을 직접 이어받는 제의적 행위로 읽는다.</p>
+            </div>
+            <div class="check-block">
+              <div class="check-title">해석의 핵심 강점</div>
+              <p id="interp-strength" style="margin-bottom: 0;">‘나뭇가지(זְמוֹרָה)’와 ‘코(אַף)’라는 물리적 동작을 성전 뜰의 이방 태양 제의와 자연스럽게 결합한다.</p>
+            </div>
+            <div class="check-block">
+              <div class="check-title">학계의 주요 반론 및 한계</div>
+              <p id="interp-limit" style="margin-bottom: 0;">페르시아의 바르솜 의식이 주전 6세기 유다 땅에 이미 유입되었다는 직접 증거가 부족하며, 존 콜린스와 다니엘 블록은 17절 하반절이 16절의 제의가 아니라 17절 상반절의 사회적 범죄(חָמָס)와 연결된다고 지적한다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Axis Analytical Plot (Broadsheet Data Viz) -->
+      <div class="chart-box">
+        <div class="chart-title">다섯 가설의 해석 스펙트럼: 제의적 우상숭배 vs 사회적 폭력·모독</div>
+        <div class="chart-sub">각 점을 클릭하면 해당 해석의 상세 도씨에로 이동합니다. 가로축은 8:16(제의)과 8:17a(사회 폭력) 중 어디에 무게를 두는지, 세로축은 ‘제모라’를 물리적 사물로 보는지 은유·사회 집단으로 보는지를 나타냅니다.</div>
+        <svg class="chart-svg" viewBox="0 0 640 250" role="img" aria-labelledby="spectrum-title spectrum-desc">
+          <title id="spectrum-title">에스겔 8장 17절 5대 해석 좌표 분포도</title>
+          <desc id="spectrum-desc">제의적 관점과 사회적·관용적 관점, 문자적 사물과 비유·사회 어휘 축 위에 다섯 가설을 배치한 차트</desc>
+
+          <!-- Horizontal gridlines only (Broadsheet Data Viz rule) -->
+          <line x1="70" y1="40" x2="590" y2="40" stroke="var(--outline-variant)" stroke-width="1" />
+          <line x1="70" y1="115" x2="590" y2="115" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+          <line x1="70" y1="190" x2="590" y2="190" stroke="var(--outline)" stroke-width="1.5" />
+
+          <!-- Vertical center guide -->
+          <line x1="330" y1="32" x2="330" y2="196" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="3 3" />
+
+          <!-- Axis labels -->
+          <text x="70" y="216" class="svg-text-title" text-anchor="start">◀ 8:16 제의·우상숭배 중심</text>
+          <text x="330" y="216" class="svg-text-muted" text-anchor="middle">혼합 · 전이</text>
+          <text x="590" y="216" class="svg-text-title" text-anchor="end">8:17a 사회 폭력·모독 중심 ▶</text>
+
+          <text x="62" y="45" class="svg-text-muted" text-anchor="end">은유·사회어휘</text>
+          <text x="62" y="192" class="svg-text-muted" text-anchor="end">물리적 동작</text>
+
+          <!-- Point 01: Sun Worship (Ritual + Physical) -->
+          <g class="chart-point" data-point="0" onclick="selectInterpretation(0)" tabindex="0" role="button" aria-label="01 태양 숭배 제의설" onkeydown="handleInterpKey(event, 0)">
+            <circle cx="130" cy="168" r="9" fill="var(--data-1)" />
+            <text x="145" y="172" class="svg-text-title">01 태양 숭배 제의 (바르솜)</text>
+          </g>
+
+          <!-- Point 02: Laban Appi (Ritual gesture + Hypocrisy) -->
+          <g class="chart-point" data-point="1" onclick="selectInterpretation(1)" tabindex="0" role="button" aria-label="02 아카드어 라반 압피 위선설" onkeydown="handleInterpKey(event, 1)">
+            <circle cx="235" cy="136" r="8" fill="var(--data-2)" />
+            <text x="249" y="140" class="svg-text-title">02 아카드어 ‘라반 압피’ 위선</text>
+          </g>
+
+          <!-- Point 03: Insult Idiom (Moral insult + Gesture/Metaphor) -->
+          <g class="chart-point" data-point="2" onclick="selectInterpretation(2)" tabindex="0" role="button" aria-label="03 모욕·조롱 관용구설" onkeydown="handleInterpKey(event, 2)">
+            <circle cx="420" cy="96" r="8" fill="var(--data-3)" />
+            <text x="434" y="100" class="svg-text-title">03 모욕·조롱 관용구 (LXX)</text>
+          </g>
+
+          <!-- Point 04: Stench / Nostrils (Textual Tiqqun + Metaphor) -->
+          <g class="chart-point" data-point="3" onclick="selectInterpretation(3)" tabindex="0" role="button" aria-label="04 악취와 진노의 콧김설" onkeydown="handleInterpKey(event, 3)">
+            <circle cx="380" cy="62" r="8" fill="var(--data-4)" />
+            <text x="394" y="66" class="svg-text-title">04 악취·질투의 콧김 (서기관 수정)</text>
+          </g>
+
+          <!-- Point 05: Sarna's Thugs (Social violence + Lexical) -->
+          <g class="chart-point" data-point="4" onclick="selectInterpretation(4)" tabindex="0" role="button" aria-label="05 나훔 사르나의 폭력배설" onkeydown="handleInterpKey(event, 4)">
+            <circle cx="535" cy="46" r="9" fill="var(--data-1)" />
+            <text x="520" y="42" text-anchor="end" class="svg-text-title">05 사르나의 ‘폭력배 무리’ (HTR)</text>
+          </g>
+        </svg>
+        <div class="chart-source">출처 종합: 나훔 사르나(1964), 존 콜린스(2018), 다니엘 블록(1997), IVP 배경주석(2000), 마소라 및 랍비 주석 전승 비교.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TRANSLATION SPECTRUM -->
+    <section id="sec-translations" class="section-open">
+      <span class="section-label">04 · 직역과 의역 사이의 번역 스펙트럼</span>
+      <h2>번역가들은 왜 ‘나뭇가지’를 버리거나 살렸는가?</h2>
+      <p class="section-intro">
+        원어의 구체적 지시 대상이 고대부터 흐려진 구절 앞에서 성경 번역본들은 세 가지 전략 중 하나를 택했다. 문자적 이미지(‘나뭇가지’)를 그대로 남겨 독자의 해석에 맡기거나(형식적 등가), 서기관 수정 이전의 1인칭(‘내 코’)을 복원하거나, 아니면 ‘극심한 모욕’이라는 본문의 기능적 의미만을 옮기는(역동적 등가) 길이다.
+      </p>
+
+      <div class="btn-row" role="group" aria-label="번역 전략 필터">
+        <button type="button" class="btn is-active" data-tr-filter="all" aria-pressed="true" onclick="filterTranslations('all')">전체 역본 (6)</button>
+        <button type="button" class="btn" data-tr-filter="literal" aria-pressed="false" onclick="filterTranslations('literal')">직역 · 원문 보존</button>
+        <button type="button" class="btn" data-tr-filter="text-critical" aria-pressed="false" onclick="filterTranslations('text-critical')">서기관 수정 반영</button>
+        <button type="button" class="btn" data-tr-filter="dynamic" aria-pressed="false" onclick="filterTranslations('dynamic')">의역 · 의미 중심</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" id="translation-table" aria-label="성경 역본별 에스겔 8장 17절 번역 비교">
+          <thead>
+            <tr>
+              <th>역본</th>
+              <th>번역 문구</th>
+              <th>번역 전략</th>
+              <th>주해적 판단 및 장단점</th>
+            </tr>
+          </thead>
+          <tbody id="translation-tbody">
+            <tr data-strategy="literal">
+              <td><strong>개역개정</strong></td>
+              <td>“그 코에 나뭇가지를 두었느니라”</td>
+              <td><span class="tag-panel">직역 · 형식일치</span></td>
+              <td>마소라 본문의 이미지를 충실히 보존하나, 한국어 독자에게는 맥락 설명 없이 의미가 불투명하다.</td>
+            </tr>
+            <tr data-strategy="literal">
+              <td><strong>ESV (2025)</strong></td>
+              <td>“Behold, they put the branch to their nose.”</td>
+              <td><span class="tag-panel">직역 · 형식일치</span></td>
+              <td>고대 관습의 여지를 열어두며 원문 어순을 유지하지만, 3인칭(‘their’)을 그대로 따랐다.</td>
+            </tr>
+            <tr data-strategy="text-critical">
+              <td><strong>REV / NJPS 주석</strong></td>
+              <td>“put the twig to <em>My</em> nose” / “goad Me to fury”</td>
+              <td><span class="tag-panel">서기관 수정 반영</span></td>
+              <td>티쿤 소페림을 반영해 ‘그들의 코’를 본래의 ‘내 코’로 복원하거나, 하나님의 진노를 격발한다는 관용적 핵심을 각주로 명시한다.</td>
+            </tr>
+            <tr data-strategy="dynamic">
+              <td><strong>LXX (칠십인역)</strong></td>
+              <td>“마치 코를 치켜들며 조롱하는 자들 같도다”</td>
+              <td><span class="tag-panel">고대 의역</span></td>
+              <td>나뭇가지 어휘의 구체적 제의 배경을 이미 잃은 상태에서, 태도 자체(오만한 비웃음)로 치환했다.</td>
+            </tr>
+            <tr data-strategy="dynamic">
+              <td><strong>GNT (Good News)</strong></td>
+              <td>“Look how they insult me in the most offensive way possible.”</td>
+              <td><span class="tag-panel">의역 · 기능적 등가</span></td>
+              <td>번역 주석서(TIPs)가 권고하듯 모호한 관습 대신 “가능한 가장 불쾌한 방식으로 나를 모욕한다”는 화용론적 의미를 전면화한다.</td>
+            </tr>
+            <tr data-strategy="dynamic">
+              <td><strong>CEV / NCV</strong></td>
+              <td>“They have disgraced and insulted me in the worst possible way.”</td>
+              <td><span class="tag-panel">의역 · 기능적 등가</span></td>
+              <td>직역이 주는 혼선을 완전히 제거하고 성전 뜰 안에서 자행된 신성모독의 심각성을 직관적으로 전달한다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SYNTHESIS & GLOSSARY -->
+    <section id="sec-conclusion" class="section-open">
+      <span class="section-label">05 · 종합 결론: 거룩성의 상실과 공의로운 심판</span>
+      <h2>제의적 타락과 사회적 폭력이 만날 때</h2>
+
+      <p>
+        에스겔 8장 17절의 다섯 가지 해석은 표면적으로 충돌해 보이지만, 본문의 큰 신학적 틀 안에서는 놀라운 수렴점을 이룬다. 역사적·비교종교적 관점에서 “그 코에 나뭇가지를 둔다”는 고발은 페르시아·아시리아권의 태양 숭배 제의나 아카드어권의 가식적 참회 의식이 <strong>여호와의 성전 가장 거룩한 중심부까지 침투했음</strong>을 증언한다.
+      </p>
+
+      <blockquote class="pull-quote">
+        “그러므로 나도 분노로 갚아 불쌍히 여기지 아니하며 긍휼을 베풀지도 아니하리니 그들이 큰 소리로 내 귀에 부르짖을지라도 내가 듣지 아니하리라.”
+        <cite>에스겔 8장 18절 — 8장 17절의 고발 직후 선포된 돌이킬 수 없는 심판</cite>
+      </blockquote>
+
+      <p>
+        동시에 본문비평과 사회윤리적 관점—‘내 코’를 ‘그들의 코’로 바꾼 <strong>서기관의 수정(Tiqqun Sopherim)</strong>과, ‘제모라’를 가난한 자를 수탈하는 <strong>폭력배 무리</strong>로 읽어낸 나훔 사르나의 통찰—은 이 구절이 단순한 이국적 제의 묘사를 넘어선다는 사실을 일깨운다. 성전 안에서 하나님을 등진 우상숭배가 성전 밖 유다 땅을 채운 폭력(חָמָס)과 하나로 얽힐 때, 언약 백성은 거룩성을 잃고 하나님 면전 앞에서 조롱을 일삼는 <strong>영적 마비 상태</strong>에 빠진다. 에스겔 8장 17절은 바로 그 임계점을 가리키는 압축적 고발이며, 이어지는 8장 18절의 준엄한 심판과 예루살렘 멸망이 전적으로 공의롭고 당위적인 귀결이었음을 선언한다.
+      </p>
+
+      <!-- Collapsible Glossary -->
+      <details class="glossary-details">
+        <summary>핵심 원어 · 본문비평 용어 사전 펼쳐보기</summary>
+        <div class="glossary-grid">
+          <dl class="glossary-item">
+            <dt>זְמוֹרָה (Zemorah · 제모라)</dt>
+            <dd>가지치기한 포도나무나 과실수의 나뭇가지. 라시(Rashi)는 유사 어휘(zomra)로 보아 ‘악취/방귀’로 해석했고, 나훔 사르나(1964)는 ‘고용된 폭력배 무리’라는 사회사적 의미를 제안했다.</dd>
+          </dl>
+          <dl class="glossary-item">
+            <dt>אַף (Aph · 압)</dt>
+            <dd>‘코’ 또는 ‘콧구멍’을 뜻하며, 히브리어에서 곧바로 ‘격렬한 분노(콧김이 뿜어짐)’를 의미하는 핵심 다의어다(출 32:10–22, 창 39:19).</dd>
+          </dl>
+          <dl class="glossary-item">
+            <dt>תיקון סופרים (Tiqqun Sopherim)</dt>
+            <dd>‘서기관의 수정’. 하나님께 불경하거나 지나치게 신인동형론적인 18개 성경 구절의 인칭을 고대 서기관들이 완곡하게 바꾼 전승(시프레 민수기 84:4 참조).</dd>
+          </dl>
+          <dl class="glossary-item">
+            <dt>חָמָס (Chamas · 하마스)</dt>
+            <dd>에스겔 8장 17절 상반절의 “폭력/강포”. 단순한 물리적 폭력뿐 아니라 사회적 약자 수탈, 불의한 재판, 법질서 파괴를 포괄한다.</dd>
+          </dl>
+          <dl class="glossary-item">
+            <dt>Laban Appi (라반 압피)</dt>
+            <dd>아카드어로 ‘코를 만지다/문지르다’. 신 앞에서 겸손과 애원을 표하는 제스처로, 에스겔 8장에서는 진심 없는 혼합주의적 위선을 가리키는 근거로 제시된다.</dd>
+          </dl>
+          <dl class="glossary-item">
+            <dt>תַּמּוּז (Tammuz · 담무스)</dt>
+            <dd>메소포타미아 수메르의 목자·식물신 두무지(Dumuzi). 매년 지하세계(스올)로 내려갔다가 부활한다는 신화에 따라 여인들이 애곡 제의를 행했다(겔 8:14).</dd>
+          </dl>
+        </div>
+      </details>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="sources-footer">
+      <div class="fig-label">참고 문헌 및 분석 근거 자료</div>
+      <p style="max-width: none; margin-bottom: var(--space-sm);">
+        본 인터랙티브 주해 리포트는 제공된 성서 본문비평·고대 근동학·유대 및 개신교 주해 자료를 바탕으로 재구성되었습니다.
+      </p>
+      <ul class="sources-list">
+        <li>Nahum M. Sarna, “Ezekiel 8:17: A Fresh Examination”, <em>Harvard Theological Review</em> 57:4 (1964) 및 <em>Studies in Biblical Interpretation</em> (JPS, 2000)</li>
+        <li>John J. Collins, <em>Introduction to the Hebrew Bible and Deutero-Canonical Books</em>, 3rd ed. (2018)</li>
+        <li>Daniel I. Block, <em>The Book of Ezekiel: Chapters 1–24</em> (Eerdmans, 1997)</li>
+        <li>Tova Ganzel, <em>Ezekiel: From Destruction to Restoration</em> (Sefer Yechezkel Perek 8 / Sefaria)</li>
+        <li>V. H. Matthews, M. W. Chavalas, J. H. Walton, <em>The IVP Bible Background Commentary: Old Testament</em> (2000)</li>
+        <li>Sifrei Bamidbar 84:4 (Tiqqun Sopherim / Kinnah Hakatuv 전승) 및 Rashi, Kimchi 유대 주석</li>
+        <li>Septuagint (LXX) Ezekiel 8:17 &amp; Intertextual.bible 대조 자료</li>
+        <li>Translation Commentary on Ezekiel 8:17 (TIPs), REV Bible Commentary, John Gill Exposition, Keil &amp; Delitzsch</li>
+        <li>「그 코에 두었느니라」 및 「에스겔 8장 17절 ‘그 코에 나뭇가지를 두었느니라’의 주해적 및 본문비평적 의미 연구」</li>
+      </ul>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Data 1: Ezekiel 8 Vision Stages (0..4)
+      const visionStages = [
+        {
+          counter: `1 / 5 단계`,
+          verse: `에스겔 8장 5–6절`,
+          title: `북쪽 제단 문 어귀의 ‘질투의 우상’`,
+          body: `하나님께서 에스겔에게 눈을 들어 북쪽을 보게 하신다. 제단 문 어귀로 들어가는 북편 통로에 하나님의 질투(거룩한 분노)를 격발하는 우상(סֵמֶל הַקִּנְאָה)이 버젓이 세워져 있었다. 하나님은 백성이 “내 성소에서 멀리 떠나게 하려고” 이 큰 가증한 일을 행한다고 고발하신다.`,
+          deut: `<strong>신명기 4장 16절</strong> — “부패하여 자기를 위해 어떤 형상대로든지 우상을 새겨 만들지 말라(סָמֶל).” 에스겔은 신명기와 동일한 히브리어 어휘(‘세멜’)를 사용해 언약 파기를 직시한다.`
+        },
+        {
+          counter: `2 / 5 단계`,
+          verse: `에스겔 8장 7–12절`,
+          title: `담벼락 비밀 방의 70인 장로와 우상 부조`,
+          body: `성전 뜰 문 담벼락을 뚫고 들어가자 나타난 은밀한 방. 이스라엘 장로 70명(사반의 아들 야아사냐 포함)이 각기 손에 향로를 들고 벽에 새겨진 온갖 곤충과 가증한 짐승(שֶׁקֶץ)의 우상 앞에서 분향하며 “여호와께서 우리를 보지 아니하시며 이 땅을 버리셨다”고 속삭인다.`,
+          deut: `<strong>신명기 4장 17–18절 · 29장 16절</strong> — 땅에 기는 것과 짐승의 형상을 만들지 말라는 경고 및 가증한 물건(쉬쿠침) 금지 조항이 이스라엘 지도층의 은밀한 밤 제의로 정면 위배되었다.`
+        },
+        {
+          counter: `3 / 5 단계`,
+          verse: `에스겔 8장 14–15절`,
+          title: `성전 북문 어귀에서 ‘담무스’를 애곡하는 여인들`,
+          body: `여호와의 전 북문 어귀에 여인들이 앉아 메소포타미아의 식물·풍요신 ‘담무스(Tammuz, 수메르어 두무지 Dumuzi)’를 위해 통곡하고 있다. 매년 여름 식물이 시들 때 두무지가 스올(지하세계)로 내려간다는 신화에 따라 부활을 기원하던 이방의 애곡 제의였다.`,
+          deut: `<strong>이방 풍요 제의의 성전 유입</strong> — 수메르 애가 문헌이 보여주듯 담무스 애곡은 전형적인 여성 중심 이방 의례였으며, 성전 문턱에서 공개적으로 행해지며 “이보다 더 큰 가증한 일”의 전초전이 된다.`
+        },
+        {
+          counter: `4 / 5 단계`,
+          verse: `에스겔 8장 16절`,
+          title: `성전 안뜰 현관과 제단 사이, 동쪽 태양을 경배하는 25인`,
+          body: `가장 거룩한 제사장 영역인 안뜰(현관과 제단 사이)에서 약 20~25명의 남자들이 <strong>여호와의 성전(서쪽)을 등지고</strong> 얼굴을 동쪽으로 돌려 떠오르는 태양을 향해 절하고 있다. 공간적 모독과 신학적 배반이 물리적 자세로 극대화된 장면이다.`,
+          deut: `<strong>신명기 4장 19절 · 17장 3절</strong> — “하늘을 향하여 눈을 들어 해와 달과 별들을 보고 미혹하여 그것에 경배하며 섬기지 말라”는 신명기의 경고를 제사장 그룹이 성소 코앞에서 정면으로 위반했다.`
+        },
+        {
+          counter: `5 / 5 단계`,
+          verse: `에스겔 8장 17–18절`,
+          title: `땅을 채운 폭력(חָמָס), 코의 나뭇가지, 그리고 돌이킬 수 없는 심판`,
+          body: `네 단계의 성전 우상숭배에 이어 17절은 유다가 “땅에 폭력(강포)을 채우고 또다시 나를 노엽게 하며 보라 그들이 그 코에 나뭇가지를 두었다”고 총결한다. 이 결정적 고발 직후 18절은 일말의 긍휼도 없는 완전한 심판과 성전 영광의 떠남(9–11장)을 선언한다.`,
+          deut: `<strong>언약 파기의 완성</strong> — 종교적 우상숭배(8:5–16)와 사회적 불의·폭력(8:17a)이 결합해 8:17b의 난해구로 응축되며, 예루살렘 파괴가 정당하고 필연적인 심판이었음을 확정한다.`
+        }
+      ];
+
+      let currentStage = 0;
+
+      function selectVisionStage(idx) {
+        if (idx < 0 || idx >= visionStages.length) return;
+        currentStage = idx;
+        const data = visionStages[idx];
+
+        const counterEl = document.getElementById('stage-counter');
+        const verseEl = document.getElementById('stage-verse');
+        const titleEl = document.getElementById('stage-title');
+        const bodyEl = document.getElementById('stage-body');
+        const deutEl = document.getElementById('stage-deut');
+
+        if (counterEl) counterEl.textContent = data.counter;
+        if (verseEl) verseEl.textContent = data.verse;
+        if (titleEl) titleEl.textContent = data.title;
+        if (bodyEl) bodyEl.innerHTML = data.body;
+        if (deutEl) deutEl.innerHTML = data.deut;
+
+        // Update buttons
+        const stageBtns = document.querySelectorAll('[data-stage]');
+        stageBtns.forEach(function (btn) {
+          const isMatch = Number(btn.getAttribute('data-stage')) === idx;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+
+        // Update SVG nodes
+        for (let i = 0; i < visionStages.length; i++) {
+          const node = document.getElementById('node-' + i);
+          if (node) {
+            node.classList.toggle('is-active', i === idx);
+          }
+        }
+
+        // Prev / Next state
+        const prevBtn = document.getElementById('btn-prev-stage');
+        const nextBtn = document.getElementById('btn-next-stage');
+        if (prevBtn) prevBtn.disabled = (idx === 0);
+        if (nextBtn) nextBtn.disabled = (idx === visionStages.length - 1);
+      }
+
+      function stepVisionStage(delta) {
+        selectVisionStage(currentStage + delta);
+      }
+
+      function handleNodeKey(e, idx) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectVisionStage(idx);
+        }
+      }
+
+      // Data 2: Manuscript & Text-Critical Variants
+      const manuscripts = {
+        mt: {
+          tag: `현행 히브리어 표준 본문 (Masoretic Text)`,
+          dir: `rtl`,
+          lang: `he`,
+          script: `וְהִנָּם שֹׁלְחִים אֶת־הַזְּמוֹרָה <span class="hebrew-highlight">אֶל־אַפָּם</span>`,
+          translit: `음역: wəhinnām šōləḥîm ʾeṯ-hazzəmôrâ ʾel-ʾappām`,
+          literal: `직역: “보라, 그들이 그 나뭇가지를 자기들의 코를 향하여 내밀고 있도다.”`,
+          commentary: `유대 랍비 문헌 <em>시프레 민수기(Sifrei Bamidbar 84:4)</em>는 에스겔 8장 17절을 가리켜 “성경이 완곡하게 표현한 것(כִּנָּה הַכָּתוּב)”이라 밝힌다. 마소라 학자들은 백성이 하나님 자신의 코(얼굴) 앞에 모욕적인 나뭇가지나 악취를 들이댄다는 신인동형론적 불경함을 완화하기 위해 1인칭 어미 <strong>-î(내)</strong>를 3인칭 <strong>-ām(그들의)</strong>으로 변경했다고 보았다.`
+        },
+        original: {
+          tag: `서기관 수정 이전 원형 추정 (Pre-Tiqqun Sopherim)`,
+          dir: `rtl`,
+          lang: `he`,
+          script: `וְהִנָּם שֹׁלְחִים אֶת־הַזְּמוֹרָה <span class="hebrew-highlight">אֶל־אַפִּי</span>`,
+          translit: `음역: wəhinnām šōləḥîm ʾeṯ-hazzəmôrâ ʾel-ʾappî`,
+          literal: `직역: “보라, 그들이 그 나뭇가지를 내(하나님의) 코를 향하여 내밀고 있도다.”`,
+          commentary: `존 콜린스(2018), 다니엘 블록(1997), REV 주석 등이 지지하는 본문비평적 재구성이다. “내 코에”가 원형이었다면, 유다 백성의 우상숭배와 사회적 폭력이 마치 하나님의 면전(코앞)에 불쾌한 냄새나 모욕적 도발을 직접 들이밀어 그분의 거룩한 진노(‘코’=분노)를 격발하는 오만한 행위였음을 극적으로 드러낸다.`
+        },
+        lxx: {
+          tag: `고대 헬라어 칠십인역 역본 (Septuagint · 주전 3–2세기)`,
+          dir: `ltr`,
+          lang: `el`,
+          script: `καὶ ἰδοὺ αὐτοὶ <span class="hebrew-highlight">ὡς μυκτηρίζοντες</span>`,
+          translit: `음역: kai idou autoi hōs myktērizontes`,
+          literal: `직역: “그리고 보라, 그들은 마치 코를 치켜들며 조롱하는(코웃음치는) 자들 같도다.”`,
+          commentary: `헬라어 동사 ‘뮥테리조(μυκτηρίζω)’는 ‘코(μυκτήρ)를 치켜들고 비웃다’라는 뜻이다. 칠십인역 번역자들은 ‘제모라(나뭇가지)’라는 구체적 명사를 아예 생략하고 전체 문장을 조롱의 태도로 의역했다. 이는 헬라어 번역이 이루어진 주전 3–2세기 무렵에 이미 이 히브리어 표현의 본래 지시 대상이 잊혀졌음을 입증한다.`
+        }
+      };
+
+      function selectManuscript(key) {
+        const data = manuscripts[key];
+        if (!data) return;
+
+        const tagEl = document.getElementById('ms-tag');
+        const scriptEl = document.getElementById('ms-script');
+        const translitEl = document.getElementById('ms-translit');
+        const literalEl = document.getElementById('ms-literal');
+        const commEl = document.getElementById('ms-commentary');
+
+        if (tagEl) tagEl.textContent = data.tag;
+        if (scriptEl) {
+          scriptEl.setAttribute('dir', data.dir);
+          scriptEl.setAttribute('lang', data.lang);
+          scriptEl.innerHTML = data.script;
+        }
+        if (translitEl) translitEl.textContent = data.translit;
+        if (literalEl) literalEl.textContent = data.literal;
+        if (commEl) commEl.innerHTML = data.commentary;
+
+        const btns = document.querySelectorAll('[data-ms]');
+        btns.forEach(function (btn) {
+          const isMatch = btn.getAttribute('data-ms') === key;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+      }
+
+      // Data 2b: Hebrew Tokens
+      const tokens = [
+        {
+          title: `וְהִנָּם (wəhinnām) — 주의 환기와 절정의 고발`,
+          desc: `감탄사 ‘힌네(הִנֵּה, 보라)’에 3인칭 남성 복수 접미사(‘그들’)가 결합한 형태다. 에스겔 8장 전체에서 환상의 충격적인 장면을 전환할 때마다 반복 등장하며(8:8 등), 앞선 성전 우상숭배와 땅을 채운 폭력(חָמָס) 위에 마지막 결정적 도발을 덧붙이는 역할을 한다.`
+        },
+        {
+          title: `שֹׁלְחִים (šōləḥîm) — ‘보내다, 내밀다, 뻗다’`,
+          desc: `동사 샬라흐(שָׁלַח)의 분사 복수형이다. 손을 뻗거나(내밀거나) 누군가를 파견한다는 뜻을 모두 지닌다. 제의적 동작으로 읽으면 코를 향해 나뭇가지를 ‘내미는’ 동작이 되고, 나훔 사르나의 사회사적 가설에 따르면 부자들이 약탈자를 ‘보내는(파견하는)’ 행위로 해석할 수 있는 여지를 남긴다.`
+        },
+        {
+          title: `אֶת־הַזְּמוֹרָה (ʾeṯ-hazzəmôrâ) — ‘그 나뭇가지’ 또는 난해 어휘`,
+          desc: `정관사 ‘하(הַ)’가 붙어 특정한 대상임을 암시한다. 구약 다른 곳에서는 포도나무 가지·가지치기한 순을 뜻한다(민 13:23, 사 17:10). 그러나 중세 유대 주석가 라시(Rashi)는 음악/소리를 뜻하는 ‘자마르(zamar)’와 연결해 ‘악취·방귀’로 보았고, 나훔 사르나(1964)는 ‘약탈을 위해 고용된 폭력배 무리’라는 새로운 어휘적 해법을 제시했다.`
+        },
+        {
+          title: `אֶל־אַפָּם / אֶל־אַפִּי (ʾel-ʾappām / ʾappî) — 코, 그리고 진노의 상징`,
+          desc: `전치사 ‘엘(אֶל, ~를 향하여)’과 명사 ‘압(אַף, 코)’의 결합이다. ‘압’은 신체 부위 ‘코’를 가리키는 동시에 격렬히 숨을 내쉬는 모습에서 유래하여 구약 전체에서 ‘진노’를 뜻한다(출 32:10–22). 서기관 수정 전승에 따라 본래 ‘내(하나님의) 코’였다면, 하나님의 진노에 불을 지르는 정면 도발이 된다.`
+        }
+      ];
+
+      function selectToken(idx) {
+        const t = tokens[idx];
+        if (!t) return;
+        const titleEl = document.getElementById('token-title');
+        const descEl = document.getElementById('token-desc');
+        if (titleEl) titleEl.textContent = t.title;
+        if (descEl) descEl.textContent = t.desc;
+
+        const btns = document.querySelectorAll('[data-token]');
+        btns.forEach(function (btn) {
+          btn.classList.toggle('is-active', Number(btn.getAttribute('data-token')) === idx);
+        });
+      }
+
+      // Data 3: Five Interpretations
+      const interpretations = [
+        {
+          tag: `해석 01 · 역사·비교종교적 관점`,
+          title: `고대 근동 태양 숭배 제의설: 인간의 숨결을 가리는 나뭇가지`,
+          summary: `가장 널리 알려진 역사적 해석이다. 고대 페르시아의 태양 및 불 숭배자들은 타마리스크(tamarisk), 대추야자, 석류, 감람나무 등의 가지를 꺾어 묶은 ‘바르솜(barsom)’을 코와 입 앞에 들었다. 인간의 불결한 호흡이 신성한 태양을 더럽히지 않도록 가리는 경외의 제의 동작이었다.`,
+          evidence: `<strong>문헌·고고학적 단서:</strong> 바로 앞 절인 에스겔 8장 16절이 성전을 등지고 동쪽 태양을 경배하는 25명의 장면을 묘사한다는 점과 맞물린다. 또한 고대 근동 그림 자료(ANEP 281)에는 시리아 왕이 별을 경배하며 코에 꽃가지를 대고 있는 부조가 남아 있으며, 욥기 31장 26–27절도 태양과 달을 보고 손에 입 맞추는 이방 경배 동작을 언급한다.`,
+          context: `8장 16절의 태양 숭배 장면을 직접 이어받는 제의적 행위로 읽는다.`,
+          strength: `‘나뭇가지(זְמוֹרָה)’와 ‘코(אַף)’라는 물리적 동작을 성전 뜰의 이방 태양 제의와 자연스럽게 결합한다.`,
+          limit: `페르시아의 바르솜 의식이 주전 6세기 유다 땅에 이미 유입되었다는 직접 증거가 부족하며, 존 콜린스와 다니엘 블록은 17절 하반절이 16절의 제의가 아니라 17절 상반절의 사회적 범죄(חָמָס)와 연결된다고 지적한다.`
+        },
+        {
+          tag: `해석 02 · 메소포타미아 문화 배경 관점`,
+          title: `아카드어 ‘라반 압피(Laban Appi)’ 겸손 제스처와 혼합주의적 위선설`,
+          summary: `IVP 구약성경 배경주석(Matthews, Chavalas, Walton)이 제시하는 해석이다. 아카드어 표현 ‘라반 압피(laban appi, 코를 만지다/문지르다)’는 신 앞에 간청할 때 취하던 겸손과 회개의 자세였다. 고대 미술에서 예배자는 입과 코 앞에 손을 대고 짧은 원통형 물체를 쥐는데, 수메르의 『길가메시와 산 자의 땅』은 그것이 살아있는 나무에서 자른 작은 가지였음을 시사한다.`,
+          evidence: `<strong>신학적 함의:</strong> 에스겔 8장의 백성들은 성전 안에서 온갖 이방 우상을 섬기고(혼합주의) 땅을 폭력으로 채우면서도, 겉으로는 신 앞에 경건히 코에 가지를 대고 회개하는 척 위선적 시늉(“악어의 눈물”)만 내고 있다는 통렬한 풍자가 된다.`,
+          context: `성전 내 이방 제의와 거짓 경건(위선적 회개)을 동시에 고발하는 장면으로 읽는다.`,
+          strength: `단순한 외래 제의 모방을 넘어 유다 백성의 내면적 불성실성과 종교적 위선을 설명해 낸다.`,
+          limit: `IVP 주석 스스로 인정하듯, 아카드어 ‘라반 압피’와 에스겔의 ‘제모라’ 사이의 직접적 어휘·도상 연결고리는 다소 모호하다.`
+        },
+        {
+          tag: `해석 03 · 관용적·수사학적 관점`,
+          title: `모욕과 조롱의 관용구설: “하나님 면전에 코웃음치다”`,
+          summary: `특정한 외래 종교 의식이 아니라 상대방을 극도로 조롱하고 도발하는 관용적 신체 언어 또는 비유로 본다. 틴데일 성경 주석(Tyndale)은 상대방에게 코를 들이밀거나 코에 엄지를 대고 손가락을 흔들며 조롱하는 행위에 비유했고, 칠십인역(LXX) 역시 “코를 치켜드는 자들”로 옮겼다.`,
+          evidence: `<strong>고대 속담 및 번역 전승:</strong> 프란츠 델리치(Delitzsch)는 ‘불에 기름을 붓다’ 혹은 ‘스스로의 코에 낫을 대다(“나를 해하려다 자기 자신을 해친다”)’라는 고대 속담 가능성을 제시했다. 현대 의역 성경(GNT, CEV, NCV)이 모두 이 해석을 채택해 “가장 모욕적인 방식으로 나를 욕보였다”고 번역한다.`,
+          context: `앞선 모든 죄악을 한 문장으로 요약하는 관용적 결어로 읽는다(존 콜린스).`,
+          strength: `고대 헬라어 역본(LXX)의 가장 오래된 번역 감각과 일치하며, 문맥상 하나님의 즉각적 분노(8:18)를 가장 직관적으로 설명한다.`,
+          limit: `구약의 다른 어떤 본문에서도 ‘나뭇가지+코’가 조롱의 관용구로 쓰인 용례가 없어, 현대적 관용구를 고대에 투사할 위험이 있다.`
+        },
+        {
+          tag: `해석 04 · 유대 주석 및 서기관 수정 관점`,
+          title: `‘악취·방귀(Zomra)’ 모독 및 ‘질투의 콧김’ 격발설`,
+          summary: `전통 유대 주석가들(라시 Rashi, 킴히 Kimchi 등)과 중세 학자 레우엘(Reuel)은 ‘제모라’가 나무 가지가 아니라 ‘악취(stench)’ 또는 소리·방귀(zomra)를 뜻한다고 보았다. 8장 16절에서 25명의 남자가 성전을 향해 엉덩이를 돌리고 서 있었다는 점과 연결하여, 이방 분향과 무례한 태도가 풍기는 극도의 악취로 해석한다.`,
+          evidence: `<strong>서기관 수정(Tiqqun Sopherim)과의 결합:</strong> 찰스 다이어(Charles Dyer)와 제임스 조던 등이 강조하듯, 본래 ‘내(하나님의) 코에(אֶל־אַפִּי)’였다면 이는 성전 모독이라는 썩은 악취를 하나님의 코에 직접 들이대는 것이자, 영적 간음 앞에서 하나님의 질투의 콧김(창 39:19, 출 32장)에 불을 지피는 행위가 된다.`,
+          context: `성전 성소를 등진 16절의 자세와 17절의 ‘내 코’ 수정 전승을 유기적으로 묶는다.`,
+          strength: `왜 고대 서기관들이 굳이 ‘내 코’를 ‘그들의 코’로 고쳐야만 했는지(불경한 신체적 모욕 회피)를 완벽하게 해명한다.`,
+          limit: `‘제모라’를 악취나 방귀로 읽는 어원 해석은 후대 랍비 문헌의 추론에 의존하며, 표준 히브리어 어휘 사전의 보편적 의미와는 거리가 있다.`
+        },
+        {
+          tag: `해석 05 · 사회윤리·문헌비평 관점`,
+          title: `나훔 사르나(1964)의 혁신 가설: “부자들이 고용한 폭력배 무리”`,
+          summary: `저명한 유대인 성서학자 나훔 사르나(Nahum M. Sarna)는 1964년 『하버드 신학 리뷰(HTR)』 논문에서 기존의 식물·제의 해석을 완전히 뒤집었다. 그는 난해어 ‘제모라(זְמוֹרָה)’가 나뭇가지가 아니라 <strong>‘부유층이 가난한 자들의 땅과 재산을 빼앗기 위해 고용한 폭력배 무리(bands of thugs)’</strong>를 가리킨다고 제안했다.`,
+          evidence: `<strong>문맥의 완벽한 결속:</strong> 이 해석을 따르면 17절 상반절(“그들이 땅에 <strong>폭력[חָמָס]</strong>을 채웠다”)과 하반절(“그들이 폭력배를 코앞에/나를 향해 보냈다[שֹׁלְחִים]”)이 단절 없이 한 문장으로 이어진다. 이는 고대 이스라엘 후기 사회의 ‘무법지대(Wild West)’와 같은 약탈 현실을 고발하는 사회비평이 된다.`,
+          context: `8장 17절 상반절의 사회적 폭력(חָמָס)과 직접 연결되어 성전 타락과 사회 부패가 동전의 양면임을 폭로한다.`,
+          strength: `존 콜린스와 다니엘 블록이 지적한 “17절 하반절은 제의가 아니라 17절 상반절의 사회적 범죄와 이어진다”는 구조적 난제를 가장 명쾌하게 풀어낸다.`,
+          limit: `‘제모라’에 ‘폭력배 무리’라는 뜻을 부여하는 비교어휘학적 근거가 매우 특수하여, 일반 번역본에서는 아직 채택되지 못하고 학술 가설로 남아 있다.`
+        }
+      ];
+
+      function selectInterpretation(idx) {
+        const d = interpretations[idx];
+        if (!d) return;
+
+        const tagEl = document.getElementById('interp-tag');
+        const titleEl = document.getElementById('interp-title');
+        const summaryEl = document.getElementById('interp-summary');
+        const evEl = document.getElementById('interp-evidence');
+        const ctxEl = document.getElementById('interp-context');
+        const strEl = document.getElementById('interp-strength');
+        const limEl = document.getElementById('interp-limit');
+
+        if (tagEl) tagEl.textContent = d.tag;
+        if (titleEl) titleEl.textContent = d.title;
+        if (summaryEl) summaryEl.innerHTML = d.summary;
+        if (evEl) evEl.innerHTML = d.evidence;
+        if (ctxEl) ctxEl.textContent = d.context;
+        if (strEl) strEl.textContent = d.strength;
+        if (limEl) limEl.textContent = d.limit;
+
+        // Table rows
+        const rows = document.querySelectorAll('[data-interp]');
+        rows.forEach(function (row) {
+          row.classList.toggle('is-selected', Number(row.getAttribute('data-interp')) === idx);
+        });
+
+        // Buttons
+        const btns = document.querySelectorAll('[data-interp-btn]');
+        btns.forEach(function (btn) {
+          const isMatch = Number(btn.getAttribute('data-interp-btn')) === idx;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+
+        // Highlight SVG plot point
+        const pts = document.querySelectorAll('[data-point]');
+        pts.forEach(function (pt) {
+          const isMatch = Number(pt.getAttribute('data-point')) === idx;
+          const circ = pt.querySelector('circle');
+          if (circ) {
+            circ.setAttribute('stroke', isMatch ? 'var(--on-surface)' : 'none');
+            circ.setAttribute('stroke-width', isMatch ? '2.5' : '0');
+          }
+        });
+      }
+
+      function handleRowKey(e, idx) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectInterpretation(idx);
+        }
+      }
+
+      function handleInterpKey(e, idx) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectInterpretation(idx);
+        }
+      }
+
+      // Data 4: Translation Filter
+      function filterTranslations(strategy) {
+        const tbody = document.getElementById('translation-tbody');
+        if (!tbody) return;
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach(function (row) {
+          const rowStrat = row.getAttribute('data-strategy');
+          row.style.display = (strategy === 'all' || rowStrat === strategy) ? '' : 'none';
+        });
+
+        const btns = document.querySelectorAll('[data-tr-filter]');
+        btns.forEach(function (btn) {
+          const isMatch = btn.getAttribute('data-tr-filter') === strategy;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+      }
+
+      // Expose hoisted global handlers cleanly
+      window.selectVisionStage = selectVisionStage;
+      window.stepVisionStage = stepVisionStage;
+      window.handleNodeKey = handleNodeKey;
+      window.selectManuscript = selectManuscript;
+      window.selectToken = selectToken;
+      window.selectInterpretation = selectInterpretation;
+      window.handleRowKey = handleRowKey;
+      window.handleInterpKey = handleInterpKey;
+      window.filterTranslations = filterTranslations;
+
+      // Initialize defaults
+      selectVisionStage(0);
+      selectManuscript('mt');
+      selectToken(0);
+      selectInterpretation(0);
+      filterTranslations('all');
+    })();
+  </script>
+</body>
+</html>
