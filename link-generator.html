@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML 실행 주소 자동 생성기</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 20px;
+}
+input, button {
+  padding: 12px;
+  margin: 8px 0;
+  font-size: 16px;
+}
+input { width: 90%; }
+button { cursor: pointer; }
+#result { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<h2>🔗 HTML 실행 주소 자동 생성기</h2>
+
+<p>GitHub에 업로드한 HTML 파일명을 입력하세요.</p>
+
+<input type="text" id="filename"
+placeholder="예: 매출분석.html">
+
+<br>
+
+<button onclick="makeURL()">실행 주소 생성</button>
+
+<h3>생성된 실행 주소</h3>
+
+<p id="result"></p>
+
+<button onclick="copyURL()">주소 복사</button>
+
+<br><br>
+
+<a id="openLink" target="_blank" rel="noopener">
+실행 확인하기
+</a>
+
+<script>
+const baseURL =
+"https://belega26-ctrl.github.io/my-html-apps/";
+
+let generatedURL = "";
+
+function makeURL() {
+  let filename =
+    document.getElementById("filename").value.trim();
+
+  if (!filename.toLowerCase().endsWith(".html") ||
+      filename.includes("/") ||
+      filename.includes("\\")) {
+    alert("올바른 HTML 파일명을 입력하세요.");
+    return;
+  }
+
+  generatedURL =
+    baseURL + encodeURIComponent(filename);
+
+  document.getElementById("result").textContent =
+    generatedURL;
+
+  document.getElementById("openLink").href =
+    generatedURL;
+}
+
+function copyURL() {
+  if (!generatedURL) {
+    alert("먼저 실행 주소를 생성하세요.");
+    return;
+  }
+
+  navigator.clipboard.writeText(generatedURL)
+    .then(() => alert("주소가 복사되었습니다."))
+    .catch(() => {
+      prompt("아래 주소를 복사하세요.", generatedURL);
+    });
+}
+</script>
+
+</body>
+</html>
