@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>바다의 틈새를 메운 장인들 — 성경의 두로에서 로마 난파선까지</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Extended harmonious surface & diagram tokens */
+      --primary-border-soft: #c98a6b;
+      --tertiary-border-soft: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+      --map-ocean: #d8e5e2;
+      --map-land: #efe3d2;
+      --map-border: #b39f8b;
+      --timber-light: #d7b28a;
+      --timber-mid: #b88758;
+      --timber-dark: #7a4b26;
+      --pitch-ink: #362721;
+      --wax-gold: #d49f3a;
+      --lead-slate: #748087;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-1-fill: rgb(184 74 36 / 0.16);
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+      --data-context-fill: rgb(163 147 132 / 0.05);
+      --oakum-fiber: #c7a97b;
+      --pollen-gold: #e6bc53;
+
+      /* Fonts (Non-Latin Korean families paired first) */
+      --font-headline: 'Noto Serif KR', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+      --font-numeral: 'Cormorant Garamond', 'Noto Serif KR', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-bar: 4px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: var(--tertiary);
+      --warning: var(--secondary);
+      --focus: var(--primary);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Masthead */
+    .hero-header {
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 58ch;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Quick chapter jump strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Arch Metric Row */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-numeral);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.4vw, 2.65rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-block: var(--space-xs);
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      line-height: 1.4;
+    }
+
+    /* Narrative Sections */
+    .story-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+    .plaster-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--warm-hairline);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .prose-col {
+      max-width: 65ch;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-col p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .pull-quote {
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-lg);
+      margin: var(--space-xs) 0;
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Interactive Panel Shell */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+    .panel-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .panel-sub {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Controls & Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .pill-btn.is-active,
+    .pill-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Module 1: Map & Trade Ledger Grid */
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .map-wrap {
+      position: relative;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+      background: var(--map-ocean);
+      min-height: 440px;
+    }
+    #med-map {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      background: var(--map-ocean);
+    }
+    .leaflet-container {
+      background: var(--map-ocean);
+      font-family: var(--font-body);
+    }
+    .map-detail-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .site-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .site-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .site-chip:hover {
+      background: var(--surface-container);
+    }
+    .site-chip.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+    }
+    .meta-item dt {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .meta-item dd {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Module 2: Hull Cross-Section & Joinery SVG Explorer */
+    .hull-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-sm);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+    .spec-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .spec-list {
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .spec-row {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .spec-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .spec-row dt {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .spec-row dd {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead tr {
+      background: var(--surface-container);
+    }
+    th {
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .panel-title-gap {
+      margin-top: var(--space-sm);
+    }
+    .detail-summary-gap {
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .chip-heading {
+      text-align: left;
+      margin-bottom: var(--space-xs);
+    }
+    .dot-timber-light { background: var(--timber-light); }
+    .dot-timber-dark { background: var(--timber-dark); }
+    .dot-pitch-ink { background: var(--pitch-ink); }
+    .dot-lead-slate { background: var(--lead-slate); }
+    .dot-wax-gold { background: var(--wax-gold); }
+    .dot-oakum-fiber { background: var(--oakum-fiber); }
+
+    /* Module 3: Coating Layer & Molecular Inspector */
+    .chem-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .coating-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .coating-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 280px;
+      position: relative;
+    }
+    .coating-cards {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .coating-card {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .coating-card:hover {
+      background: var(--surface-container);
+    }
+    .coating-card.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .coating-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .coating-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .coating-era {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .coating-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Collapsible Secondary Details */
+    .details-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .details-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .details-body {
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Two-column evidence callout */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .evidence-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .evidence-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .evidence-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .sources-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .map-layout,
+      .hull-layout,
+      .chem-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .plaster-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .interactive-panel {
+        padding: var(--space-md);
+      }
+      .detail-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-block {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <header class="hero-header">
+      <div class="kicker-row">
+        <span class="kicker-label">성경 고고학 × 고대 지중해 조선사 내러티브</span>
+        <span class="badge-emerald">문헌·난파선 교차 분석</span>
+      </div>
+      <h1 class="title">바다의 <em>틈새를 메운</em> 장인들</h1>
+      <p class="hero-lede">
+        열왕기상 5장의 레바논 백향목 벌목에서 에스겔 27장에 등장하는 게발의 ‘배의 틈을 막는 자’까지 — 고대 지중해 목선의 장부촉 결합 공학과 2,200년 된 로마 난파선에서 검출된 송진 피치·밀랍 방수층이 어떻게 하나의 기술사로 이어지는지 따라갑니다.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ 성경의 두로에서 아드리아해 난파선까지 ◆</div>
+
+      <nav class="chapter-nav" aria-label="본문 장 이동">
+        <a class="chapter-link" href="#act-1">1부. 두로의 배와 게발 장인</a>
+        <a class="chapter-link" href="#act-2">2부. 선체 결합과 장부촉</a>
+        <a class="chapter-link" href="#act-3">3부. 역청·피치·밀랍의 화학</a>
+        <a class="chapter-link" href="#act-4">4부. 해양 강국의 흥망과 유산</a>
+      </nav>
+    </header>
+
+    <section aria-label="핵심 역사 수치">
+      <div class="arch-grid">
+        <article class="arch-card is-featured">
+          <span class="arch-label">로마 공화정 난파선 연대</span>
+          <div class="arch-value">2,200년</div>
+          <span class="arch-caption">일로비크–파르지네 1호 · 타르·밀랍 보존</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">솔로몬 성전 벌목 징발</span>
+          <div class="arch-value">30,000명</div>
+          <span class="arch-caption">매달 1만 명씩 3교대 레바논 파견</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">바벨론의 두로 포위</span>
+          <div class="arch-value">13년</div>
+          <span class="arch-caption">기원전 586–574년 · 해안 요새 공방</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">선체 수밀 기술의 축</span>
+          <div class="arch-value">4중 방수</div>
+          <span class="arch-caption">밧줄 결속 · 장부촉 · 피치 · 납 피복</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT 1 -->
+    <section id="act-1" class="story-section reveal-block">
+      <div class="section-header">
+        <span class="section-kicker">제1부 · 열왕기상 5장 &amp; 에스겔 27장</span>
+        <h2 class="section-title">성전을 지은 레바논 백향목과 <em>게발의 방수 기술자</em></h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          기원전 10세기 솔로몬 왕이 예루살렘 성전 건축에 착수했을 때, 이스라엘이 가장 먼저 손을 내민 곳은 해상 도시 국가 두로(Tyre)였습니다. 열왕기상 5장에 따르면 다윗의 오랜 동맹이었던 두로 왕 히람은 레바논 산지에서 벤 백향목(cedar)과 잣나무(cypress) 통나무를 해안으로 내려보내 <strong>뗏목(rafts)</strong>으로 엮은 뒤, 바닷길을 따라 약속된 항구까지 띄워 보내고 그곳에서 풀어 넘기는 해상 물류 방식을 제안했습니다. 이스라엘은 그 대가로 해마다 막대한 밀과 올리브 기름을 두로 왕실에 공급했습니다.
+        </p>
+        <p>
+          흥미로운 점은 성전 기초석과 목재를 다듬는 현장에 솔로몬과 히람의 장인들뿐만 아니라 <strong>그발 사람(Giblites / Gebalites, 열왕기상 5:18)</strong>이 합류했다는 기록입니다. 현대 베이루트 북쪽 약 13마일(약 21km), 두로에서 북쪽으로 약 60마일 지점에 위치한 게발(비블로스, Byblos)은 레바논 협곡의 풍부한 삼나무를 바로 항구로 내릴 수 있는 입지를 바탕으로 일찍부터 조선술과 목공예의 본산으로 명성을 떨쳤습니다.
+        </p>
+        <blockquote class="pull-quote">
+          “게발의 노인들과 지혜로운 자들이 너의 가운데에서 배의 틈을 막는 자가 되었으며, 바다의 모든 배와 그 사공들은 네 가운데에서 네 물품을 무역하였도다.”
+          <cite>에스겔 27:9 — 두로를 거대한 상선에 비유한 애가 중</cite>
+        </blockquote>
+        <p>
+          약 4세기 뒤 기록된 에스겔 27장은 당대 지중해 무역의 패권을 쥔 두로를 한 척의 장엄한 선박으로 묘사합니다. 스닐(헤르몬)의 잣나무 판자, 레바논의 백향목 돛대, 바산의 상수리나무 노, 깃딤(키프로스)의 갑판, 애굽의 수놓은 베 돛까지 최고급 자재가 총동원된 이 배에서 <strong>게발의 노인들과 숙련공들이 맡은 핵심 직무는 바로 ‘배의 틈을 막는 자(caulkers)’</strong>였습니다. 나무 판자는 마르고 젖으며 끊임없이 수축·팽창하기 때문에, 판자 사이의 미세한 틈을 완벽히 메우지 못하면 아무리 화려한 상선도 바다 한가운데서 침수되고 맙니다.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE 1: MEDITERRANEAN TRADE & SHIPWRECK MAP -->
+      <div class="interactive-panel">
+        <div class="panel-top">
+          <div>
+            <h3 class="panel-heading">에스겔 27장 두로 무역망 &amp; 고대 조선 난파선 벡터 지도</h3>
+            <p class="panel-sub">범주를 선택하거나 지도 위의 거점을 클릭해 교역 품목과 선박·방수 고고학 증거를 확인하세요.</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="지도 거점 필터">
+            <button type="button" class="pill-btn is-active" aria-pressed="true" onclick="filterMapSites('all', this)">전체 거점 (12)</button>
+            <button type="button" class="pill-btn" aria-pressed="false" onclick="filterMapSites('biblical', this)">성경 무역 거점 (8)</button>
+            <button type="button" class="pill-btn" aria-pressed="false" onclick="filterMapSites('wreck', this)">고고학 난파선 유적 (4)</button>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-wrap">
+            <div id="med-map" role="region" aria-label="지중해 고대 무역 거점 및 난파선 분포 지도"></div>
+          </div>
+
+          <div class="map-detail-card" id="map-detail-card">
+            <div>
+              <div class="kicker-row">
+                <span class="kicker-label" id="site-category-label">성경 무역 중심지</span>
+                <span class="badge-emerald" id="site-era-label">기원전 10~6세기</span>
+              </div>
+              <h4 class="panel-heading panel-title-gap" id="site-title">두로 (Tyre)</h4>
+              <p id="site-summary" class="detail-summary-gap">
+                본래 해안과 맞닿은 작은 섬 위에 건설된 페니키아의 난공불락 해상 요새이자 지중해 무역의 심장부입니다. 섬 자체에 농지가 부족해 유다·이스라엘의 곡물 공급에 의존하면서도, 게발의 조선공과 지중해 전역의 항해 네트워크를 결합해 부를 축적했습니다.
+              </p>
+              <dl class="detail-meta-grid">
+                <div class="meta-item">
+                  <dt>주요 교역·발굴 품목</dt>
+                  <dd id="site-cargo">백향목·잣나무, 자주색 염료, 전 지중해 중계 무역품</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>핵심 문헌·유적 근거</dt>
+                  <dd id="site-source">열왕기상 5장, 에스겔 26–27장</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div>
+              <div class="arch-label chip-heading">거점 빠른 선택</div>
+              <div class="site-list" id="site-chip-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2 -->
+    <section id="act-2" class="story-section plaster-band reveal-block">
+      <div class="section-header">
+        <span class="section-kicker">제2부 · 선체 결합 공학의 변천</span>
+        <h2 class="section-title">밧줄 결속에서 <em>‘페니키아식 장부촉’</em>과 납 피복으로</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          현대 조선소는 뼈대(용골과 늑골)를 먼저 세운 뒤 외판을 덮지만, 고대 지중해의 목선은 반대로 <strong>외판 판자를 먼저 이어 붙여 선체 껍질을 완성한 뒤 내부 늑골을 끼워 넣는 ‘껍질 우선(Shell-first)’ 공법</strong>을 사용했습니다. 따라서 판자와 판자를 얼마나 정교하고 단단하게 맞물리느냐가 배의 수명을 좌우했습니다.
+        </p>
+        <p>
+          초기 지중해·근동 선박의 기원에 대해서는 통나무 뗏목(log raft)에서 발전했다는 견해와 갈대·통나무 외판을 끈으로 엮은 구조에서 출발했다는 분석이 공존합니다. 이집트 중왕국 시대의 엘-리슈트(el-Lisht) 선박처럼 판자 모서리 내부에서 90도로 만나는 장부구멍(mortise)에 밧줄을 꿰어 묶고, 필요하면 배를 분해할 수 있도록 만든 과도기적 형태를 거쳐, 페니키아와 지중해 세계는 <strong>‘자유 장부촉과 목정 고정(Pinned Mortise-and-Tenon)’</strong>이라는 혁신에 도달했습니다.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE 2: HULL CROSS-SECTION & JOINERY EXPLORER -->
+      <div class="interactive-panel">
+        <div class="panel-top">
+          <div>
+            <h3 class="panel-heading">시대별 고대 선체 단면 및 판자 결합 해부기</h3>
+            <p class="panel-sub">네 가지 대표 선형을 선택하여 선체 단면(좌)과 판자 이음매 확대 구조(우)의 변화를 비교해 보세요.</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="고대 선박 공법 선택">
+            <button type="button" class="pill-btn is-active" aria-pressed="true" onclick="selectHullModel('lashing', this)">1. 초기 결속 목선</button>
+            <button type="button" class="pill-btn" aria-pressed="false" onclick="selectHullModel('phoenician', this)">2. 페니키아 장부촉</button>
+            <button type="button" class="pill-btn" aria-pressed="false" onclick="selectHullModel('hellenistic', this)">3. 헬레니즘 완성형</button>
+            <button type="button" class="pill-btn" aria-pressed="false" onclick="selectHullModel('sheathed', this)">4. 납 피복·로마 상선</button>
+          </div>
+        </div>
+
+        <div class="hull-layout">
+          <div class="svg-stage">
+            <svg id="hull-svg" viewBox="0 0 680 340" role="img" aria-labelledby="hull-svg-title">
+              <title id="hull-svg-title">고대 선체 횡단면 및 판자 결합 방식 비교 도해</title>
+              <!-- Left Panel: Hull Cross-Section -->
+              <rect x="10" y="10" width="320" height="320" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="26" y="36" fill="var(--secondary)" font-size="12" font-weight="700">선체 횡단면 (HULL SECTION)</text>
+              <g id="svg-hull-shape"></g>
+
+              <!-- Right Panel: Plank Joinery Zoom -->
+              <rect x="350" y="10" width="320" height="320" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="366" y="36" fill="var(--secondary)" font-size="12" font-weight="700">판자 이음매 확대 (JOINT &amp; SEAL)</text>
+              <g id="svg-joint-detail"></g>
+            </svg>
+            <div class="svg-legend">
+              <span><i class="legend-dot dot-timber-light"></i>외판 목재 (백향목·소나무)</span>
+              <span><i class="legend-dot dot-timber-dark"></i>용골·장부촉·목정</span>
+              <span><i class="legend-dot dot-pitch-ink"></i>방수 틈막이(피치·끈)</span>
+              <span><i class="legend-dot dot-lead-slate"></i>납 판재 피복</span>
+            </div>
+          </div>
+
+          <div class="spec-box">
+            <div>
+              <span class="badge-emerald" id="hull-era-badge">고왕국–후기 철기 과도기</span>
+              <h4 class="panel-heading panel-title-gap" id="hull-title">초기 결속 목선 · 강배(Baris)</h4>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>선체 윤곽 및 용골</dt>
+                <dd id="hull-profile">바닥이 평평하고 돌출 용골이 없어 델타 강이나 얕은 석호 항해에 최적화됨</dd>
+              </div>
+              <div class="spec-row">
+                <dt>판자 결합 방식</dt>
+                <dd id="hull-joinery">장부구멍(mortise)을 통한 90° 밧줄 결속 또는 못 없는 짧은 목정 결합</dd>
+              </div>
+              <div class="spec-row">
+                <dt>방수 및 보강 구조</dt>
+                <dd id="hull-seal">결속 끈과 천연 역청·수지를 틈새에 채워 수밀 유지 (정기적 재결속 필요)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>대표 고고학 유적</dt>
+                <dd id="hull-wreck">이집트 엘-리슈트, 마타리아(c. 500 BC), 토니스-헤라클레이온 바리스</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>목공 장부촉(Tenon) 유형</th>
+              <th>구조적 원리</th>
+              <th>고대 조선 및 목공 적용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>자유 장부촉 (Loose Tenon)</strong></td>
+              <td>두 판자 모서리에 각각 홈(mortise)을 파고 별도의 편평한 촉을 끼워 맞춤</td>
+              <td>고대 지중해 페니키아·그리스 껍질 우선 선박의 표준 정렬 구조</td>
+            </tr>
+            <tr>
+              <td><strong>목정 고정 장부촉 (Pegged / Pinned)</strong></td>
+              <td>장부 벽과 촉을 관통하는 구멍을 뚫어 나무 못(dowel / treenail)으로 고정</td>
+              <td>마아간 미하엘호·키레니아호 등에서 외판 이탈을 영구 방지하는 핵심 장치</td>
+            </tr>
+            <tr>
+              <td><strong>관통·쐐기 장부촉 (Through / Tusk)</strong></td>
+              <td>촉이 반대편까지 완전히 통과하거나 쐐기형 키(wedge key)로 조임</td>
+              <td>대형 선박의 횡방향 들보나 육중한 목재 골조 결합에 활용</td>
+            </tr>
+            <tr>
+              <td><strong>기원전 3~1세기 납 피복·이중 판재</strong></td>
+              <td>정밀한 틈 맞춤 대신 외판 전체에 코킹 후 얇은 납 판을 덧대거나 2중 판재 시공</td>
+              <td>마르살라호(급조 군함), 마드라그 드 지앙호(대형 로마 상선)의 누수 억제</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ACT 3 -->
+    <section id="act-3" class="story-section reveal-block">
+      <div class="section-header">
+        <span class="section-kicker">제3부 · 고대 방수 화학과 일로비크–파르지네 1호</span>
+        <h2 class="section-title">역청, 소나무 피치, 그리고 <em>밀랍에 담긴 2,200년의 비밀</em></h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          고대 선박이 바다에 뜨기 위해 목재 결합만큼이나 결정적이었던 공정은 바로 <strong>유기 방수 코팅(waterproofing / paying)</strong>이었습니다. 성경 번역에서 종종 ‘역청(pitch)’으로 함께 옮겨졌지만, 실제로는 지역 지질과 산림 자원에 따라 전혀 다른 두 계열의 재료가 쓰였습니다.
+        </p>
+        <p>
+          천연 원유가 지표면으로 스며 나오는 중동·메소포타미아 지역에서는 갈대 배와 방주, 바구니, 벽돌을 방수할 때 자연산 <strong>역청(bitumen)</strong>이 널리 쓰였습니다. 반면 삼나무와 소나무 숲이 울창했던 레바논과 지중해 연안에서는 소나무과(Pinaceae) 침엽수에서 추출한 <strong>송진(resin)</strong>과, 나무를 밀폐된 가마에서 건류(dry distillation)해 얻은 <strong>목재 타르(wood tar, 즉 피치)</strong>가 표준 방수제였습니다. 현대 유기분석화학은 목재 열분해 과정에서 생성되는 <em>알킬 구아야실 데히드로아비에테이트(alkyl guaiacyl dehydroabietates)</em>라는 분자 지표를 통해 고고학 시료가 단순 송진인지 가열 증류한 목재 타르인지를 정확히 판별합니다.
+        </p>
+        <p>
+          최근 크로아티아 일로비크(Ilovik) 해안에서 발굴된 약 2,200년 전 로마 공화정 시대 난파선 <strong>일로비크–파르지네 1호(Ilovik–Paržine 1)</strong>는 고대 방수 장인들의 정교한 배합 기술을 생생히 증언합니다. 프랑스 스트라스부르 질량분석연구소의 아르멜 샤리에(Armelle Charrié) 박사팀이 선체 표면 코팅을 분석한 결과, 선박 부위에 따라 <strong>순수 소나무 타르(피치) 층</strong>과 <strong>소나무 타르에 밀랍(beeswax)을 섞은 혼합 코팅 층</strong> 두 가지가 구분되어 사용된 사실이 밝혀졌습니다. 더욱 놀라운 점은 끈적한 방수층 안에 갇혀 있던 미세한 <strong>꽃가루(화분)</strong>를 분석함으로써, 이 배가 건조되거나 수리되던 당시 항구 주변의 해안 식물상까지 복원할 수 있었다는 점입니다.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE 3: COATING LAYER & MOLECULAR MARKER INSPECTOR -->
+      <div class="interactive-panel">
+        <div class="panel-top">
+          <div>
+            <h3 class="panel-heading">고대 선박 방수 코팅 층위 및 화학·고고학 분석 해부기</h3>
+            <p class="panel-sub">오른쪽 방수 처방을 선택하면 왼쪽 선체 틈새 단면도와 질량분석·화분·유적 근거가 전환됩니다.</p>
+          </div>
+          <span class="badge-emerald">질량분석·화분 분석 근거</span>
+        </div>
+
+        <div class="chem-layout">
+          <div class="coating-stage">
+            <svg id="coating-svg" viewBox="0 0 460 250" role="img" aria-labelledby="coating-svg-title">
+              <title id="coating-svg-title">고대 선박 방수 코팅 단면 및 성분 모식도</title>
+              <rect x="6" y="6" width="448" height="238" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <g id="coating-svg-layers"></g>
+            </svg>
+
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>원재료 및 제조 방식</dt>
+                <dd id="coat-origin">소나무과(Pinaceae) 목재를 건류(dry distillation)해 얻은 타르에 벌집 밀랍(beeswax) 배합</dd>
+              </div>
+              <div class="spec-row">
+                <dt>화학·고고학적 식별 근거</dt>
+                <dd id="coat-marker">질량분석으로 두 코팅 층(순수 타르 / 타르+밀랍) 분리 검출 및 포집 화분(꽃가루)으로 해안 식물상 복원</dd>
+              </div>
+              <div class="spec-row">
+                <dt>주요 적용 부위 및 유적</dt>
+                <dd id="coat-site">로마 공화정 난파선 일로비크–파르지네 1호(크로아티아 연안, 약 2,200년 전)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="coating-cards" role="group" aria-label="방수 재료 선택">
+            <button type="button" class="coating-card is-active" aria-pressed="true" onclick="selectCoating(0, this)">
+              <div class="coating-card-head">
+                <span class="coating-title">소나무 타르 + 밀랍 혼합 코팅</span>
+                <span class="coating-era">일로비크–파르지네 1호 (c. 200 BC)</span>
+              </div>
+              <p class="coating-desc">소나무 건류 타르에 밀랍을 배합한 로마 공화정 선박의 코팅. 코팅 속 꽃가루 분석으로 건조 당시 주변 해안 식물까지 확인.</p>
+            </button>
+
+            <button type="button" class="coating-card" aria-pressed="false" onclick="selectCoating(1, this)">
+              <div class="coating-card-head">
+                <span class="coating-title">순수 소나무 타르 (피치 / Pitch)</span>
+                <span class="coating-era">지중해·대서양 조선 표준</span>
+              </div>
+              <p class="coating-desc">소나무과 목재를 건류해 얻은 점성 물질. 목재 열분해 분자 지표(알킬 구아야실 데히드로아비에테이트)로 생송진과 구별됨.</p>
+            </button>
+
+            <button type="button" class="coating-card" aria-pressed="false" onclick="selectCoating(2, this)">
+              <div class="coating-card-head">
+                <span class="coating-title">천연 원유 역청 (Bitumen)</span>
+                <span class="coating-era">고대 메소포타미아 (c. 4500–3700 BC~)</span>
+              </div>
+              <p class="coating-desc">중동 지표 유전 침출지에서 채취한 천연 아스팔트. 갈대 배, 바구니, 벽돌 이음매 방수에 널리 쓰인 고대 근동의 방수제.</p>
+            </button>
+
+            <button type="button" class="coating-card" aria-pressed="false" onclick="selectCoating(3, this)">
+              <div class="coating-card-head">
+                <span class="coating-title">오컴(삼베) + 뜨거운 피치 (Paying)</span>
+                <span class="coating-era">범선 시대 · 1400년대 ‘Caulk’ 정착</span>
+              </div>
+              <p class="coating-desc">판자 틈새에 마섬유(오컴)를 코킹 망치와 끌로 박아 넣은 뒤 뜨거운 피치를 덧칠해 목재 틈새를 밀봉한 전통 선박 공법.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <details class="details-box">
+        <summary>
+          <span>참고 연표: 고대 역청에서 현대 실리콘·수중 로봇(ROV) 탐사까지</span>
+          <span class="section-kicker">펼쳐서 보기</span>
+        </summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>시기</th>
+                  <th>핵심 방수 재료 및 기술</th>
+                  <th>역사적·기술적 맥락</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num-cell">고대 근동</td>
+                  <td>천연 역청(Bitumen)</td>
+                  <td>메소포타미아 갈대 배, 바구니, 벽돌 이음매 방수 (원유 침출지 활용)</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">고대 지중해</td>
+                  <td>송진(Resin), 목재 타르(Pitch), 밀랍</td>
+                  <td>게발(비블로스)의 틈막이 장인, 로마 일로비크–파르지네 1호 선체 코팅</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">1400년대~범선 시대</td>
+                  <td>오컴(Oakum) + 뜨거운 피치</td>
+                  <td>‘caulk’ 영어 용어 정착; 틈새에 섬유를 박고 뜨거운 피치로 마감(paying)</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">20세기 이후</td>
+                  <td>아마인유 퍼티 → 폴리설파이드 → 실리콘 · MS 폴리머</td>
+                  <td>유리창 밀봉에서 건축·산업용 고내후성, 저VOC 하이브리드 실란트로 진화</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">현대 수중 고고학</td>
+                  <td>소나(Sonar) + 300m ROV 로봇</td>
+                  <td>Deep Trekker 등 원격 잠수정 LED·그리퍼로 심해 난파선 코팅 시료 정밀 채취</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ACT 4 -->
+    <section id="act-4" class="story-section reveal-block">
+      <div class="section-header">
+        <span class="section-kicker">제4부 · 조선 현장의 규율과 에스겔의 성찰</span>
+        <h2 class="section-title">목재의 건조에서 <em>‘올림피아스’</em>의 노 젓기까지 — 그리고 두로의 침몰</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          고대 지중해의 뛰어난 조선술은 단순히 판자를 맞추는 손기술에 그치지 않았습니다. 베네치아 아스날레 기록(파올로 가르비자의 필사본)이 훗날 체계화했듯 목재를 베기 전후의 <strong>완벽한 건조 상태</strong>가 선체의 뒤틀림을 막았으며, 기원전 14–12세기 우가리트(Ugarit) 해양 문서와 카프 겔리도냐 난파선은 구리·청동 주괴와 자귀·끌 같은 목공 도구를 싣고 항해하던 이동식 대장간 선박의 존재를 보여줍니다. 1988년 복원된 고대 그리스 삼단노선 <strong>올림피아스(Olympias)</strong>의 해상 시험에서는 노잡이 170명이 전부 노를 저을 때 시속 5.9노트(선회 반경 110m), 62명만 저을 때 3.8노트(선회 반경 84m)를 기록했고, 선회 시 안쪽 좌현 노를 멈추면 선회 직경이 124m에서 103m로 줄어드는 정밀한 조종 역학이 입증되었습니다.
+        </p>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="panel-top">
+          <div>
+            <h3 class="panel-heading">실험 고고학 실측: 삼단노선 ‘올림피아스(Olympias)’ 1988년 해상 시험</h3>
+            <p class="panel-sub">지표를 전환해 노잡이 규모와 내측 노 정지 여부에 따른 실측 속력(노트)과 선회 직경(m)을 비교해 보세요.</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="올림피아스 시험 지표 선택">
+            <button type="button" class="pill-btn is-active" aria-pressed="true" onclick="updateOlympiasChart('turn', this)">선회 직경 비교 (m)</button>
+            <button type="button" class="pill-btn" aria-pressed="false" onclick="updateOlympiasChart('speed', this)">항해·선회 후 속력 (노트)</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="olympias-chart" aria-label="1988년 올림피아스 해상 시험 실측 데이터 차트"></canvas>
+        </div>
+      </div>
+
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <span class="section-kicker">기술적 유산</span>
+          <h3>완전한 수밀을 향한 끊임없는 보완</h3>
+          <p>
+            마르살라호의 납 판재 피복, 마드라그 드 지앙호의 이중 판재, 일로비크–파르지네 1호의 밀랍 배합 피치는 모두 ‘나무와 바닷물의 싸움’에서 살아남기 위한 기술적 축적이었습니다. 게발의 장인들은 바로 그 현장의 최전선에 서 있었습니다.
+          </p>
+        </article>
+        <article class="evidence-card">
+          <span class="section-kicker">에스겔 27장의 교훈</span>
+          <h3>외적 완벽함이 가리지 못한 취약성</h3>
+          <p>
+            에스겔 선지자는 두로가 세계 각국의 부와 최고급 조선 기술을 모두 모았음에도 결국 바닷속에 가라앉을 것이라 경고했습니다. 실제로 느부갓네살의 13년 포위(c. 586–574 BC)가 보여주듯, 물질적 풍요와 기술적 자부심은 공동체의 영적·도덕적 틈새까지 메워 주지는 못했습니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <div class="kicker-label">참고 문헌 및 고고학 출처</div>
+      <ul class="sources-list">
+        <li>성경 본문 및 주석: 열왕기상 5장 주해(Kukis Exegetical Studies), 에스겔 27장 원문·해설(NLT/NET, Bible Commentaries, Root to Fruit, Oude Sporen), 성경 속 선박과 항해(BiblicalTraining Library).</li>
+        <li>두로 배의 방수공 연구: 「caukers, 배의 틈을 메우는 자들」 요약 해설 자료(에스겔 27:9 중심).</li>
+        <li>수중 고고학 및 조선사: 제3회 고대 선박 건조 국제 심포지엄 논문집(INA, Tropis III — Gerhard Kapitán, Michal Artzy, Lucien Basch, Nikos Lianos, Elisha Linder, Stavros Platis 등), 후기 철기 시대 지중해 조선 연구(Thonis-Heracleion, Kyrenia, Madrague de Giens).</li>
+        <li>방수 화학 및 코킹 역사: 크로아티아 일로비크–파르지네 1호 난파선 코팅 분석(Dr. Armelle Charrié, Frontiers in Materials / ScienceDaily 보도), 프랑스 대서양 연안 침엽수 타르 분자 지표 연구(Bailly et al., 2016), 역청과 피치 비교(ICR), 코킹의 역사(I Love Caulk), 장부촉 결합(Mortise and tenon / Phoenician joint), 수중 ROV 탐사 자료.</li>
+      </ul>
+    </footer>
+
+  </div>
+
+  <script>
+    // Read CSS tokens dynamically so charts & maps follow :root strictly
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // ------------------------------------------------------------
+    // 1. INTERACTIVE MAP DATA & LEAFLET VECTOR RENDERER
+    // ------------------------------------------------------------
+    var MAP_SITES = [
+      {
+        id: `tyre`,
+        name: `두로 (Tyre)`,
+        type: `biblical`,
+        categoryLabel: `성경 무역 중심지`,
+        era: `기원전 10~6세기`,
+        lat: 33.2705,
+        lng: 35.1939,
+        cargo: `백향목·잣나무, 자주색 염료, 전 지중해 중계 무역품`,
+        source: `열왕기상 5장, 에스겔 26–27장`,
+        summary: `본래 해안과 맞닿은 작은 섬 위에 세워진 페니키아의 난공불락 해상 요새이자 지중해 무역의 심장부입니다. 섬 자체에 농경지가 부족해 유다·이스라엘의 곡물 공급에 의존하면서도, 게발의 조선공과 지중해 전역의 항해 네트워크를 결합해 부를 축적했습니다.`
+      },
+      {
+        id: `gebal`,
+        name: `게발 / 비블로스 (Gebal / Byblos)`,
+        type: `biblical`,
+        categoryLabel: `성경 조선·방수 장인 도시`,
+        era: `기원전 10~6세기`,
+        lat: 34.1211,
+        lng: 35.6481,
+        cargo: `레바논 삼나무·백향목 가공, 석공·조선 및 방수(코킹) 기술`,
+        source: `열왕기상 5:18, 에스겔 27:9, 여호수아 13:5`,
+        summary: `베이루트 북쪽 약 21km에 자리한 페니키아의 고대 항구 도시입니다. 인근 레바논 산지 계곡의 백향목을 항구로 곧바로 운반할 수 있었으며, 에스겔 27:9에서 두로의 ‘배의 틈을 막는 자(caulkers)’로 지목된 최고 숙련 방수 장인들의 본고장입니다.`
+      },
+      {
+        id: `jerusalem`,
+        name: `유다와 이스라엘 (Jerusalem / Joppa)`,
+        type: `biblical`,
+        categoryLabel: `성경 식량·건축 동맹국`,
+        era: `기원전 10~6세기`,
+        lat: 31.7683,
+        lng: 35.2137,
+        cargo: `민닛의 밀, 기장, 꿀, 올리브유, 유향(유통) ↔ 레바논 목재`,
+        source: `열왕기상 5:6–11, 에스겔 27:17`,
+        summary: `솔로몬은 성전 건축을 위해 역군 3만 명을 1만 명씩 3교대로 레바논에 파견하고, 해상으로 뗏목 운송된 목재의 대가로 밀과 올리브 기름을 두로에 공급했습니다. 이후에도 유다는 두로의 핵심 곡물·농산물 공급원이었습니다.`
+      },
+      {
+        id: `kittim`,
+        name: `깃딤 / 키프로스 (Kittim / Cyprus)`,
+        type: `biblical`,
+        categoryLabel: `성경 목재·해상 거점`,
+        era: `기원전 10~4세기`,
+        lat: 34.9167,
+        lng: 33.6333,
+        cargo: `잣나무·회양목 갑판재, 구리, 키티온 신전 돌닻 공방`,
+        source: `에스겔 27:6, 민수기 24:24, 키티온 유적`,
+        summary: `두로의 배에 쓰인 화려한 갑판 목재의 산지로 언급되는 동지중해의 요충지입니다. 키프로스 키티온(Kition) 유적에서는 신전 부속 공방에서 만든 미완성 석재 닻(stone anchor)들이 발견되어 고대 항해 신앙과 기술의 결합을 보여줍니다.`
+      },
+      {
+        id: `tarshish`,
+        name: `다시스 (Tarshish · 서지중해)`,
+        type: `biblical`,
+        categoryLabel: `성경 원거리 금속 교역지`,
+        era: `기원전 8~6세기`,
+        lat: 36.5271,
+        lng: -6.2886,
+        cargo: `은, 철, 주석, 납 (서지중해 대형 상선 ‘다시스 배’)`,
+        source: `에스겔 27:12, 27:25`,
+        summary: `지중해 서쪽 끝(이베리아 남부 등 추정)에서 은·철·주석·납을 실어 나르며 두로 시장의 찬가를 불렀던 원거리 교역 파트너입니다. 장거리 대양 항해를 견디는 거대한 선박(‘다시스 배’) 운용에는 철저한 선체 방수가 필수였습니다.`
+      },
+      {
+        id: `javan`,
+        name: `야완·두발·메섹 (아나톨리아·에게해)`,
+        type: `biblical`,
+        categoryLabel: `성경 청동·인력 교역권`,
+        era: `기원전 7~6세기`,
+        lat: 38.4192,
+        lng: 27.1287,
+        cargo: `놋그릇(청동 제품), 노예`,
+        source: `에스겔 27:13`,
+        summary: `에게해와 아나톨리아 내륙을 아우르는 지역으로, 야금술이 발달해 청동 기물과 인력을 두로 시장에 공급했습니다. 우가리트 문서와 카프 겔리도냐 난파선에서도 이 해역의 활발한 금속 교역을 확인할 수 있습니다.`
+      },
+      {
+        id: `egypt`,
+        name: `애굽 (나일 삼각주 · 바리스)`,
+        type: `biblical`,
+        categoryLabel: `성경 직물 교역 & 강배 전통`,
+        era: `기원전 15~5세기`,
+        lat: 31.3075,
+        lng: 30.0667,
+        cargo: `수놓은 가는 베(돛과 깃발), 토니스-헤라클레이온 바리스 선박`,
+        source: `에스겔 27:7, 엘-리슈트·마타리아 유적`,
+        summary: `두로 상선의 화려한 돛과 깃발용 고급 아마포를 공급했으며, 조선사적으로는 밧줄 결속 방식(엘-리슈트)과 평저 강배인 바리스(토니스-헤라클레이온, 마타리아)로 대표되는 독자적 강·연안 선박 기술을 보유했습니다.`
+      },
+      {
+        id: `sheba`,
+        name: `스바와 아라비아 교역로 (향료·금)`,
+        type: `biblical`,
+        categoryLabel: `성경 향료·보석 내륙 연결망`,
+        era: `기원전 7~6세기`,
+        lat: 29.5321,
+        lng: 35.0063,
+        cargo: `최상품 향료, 보석, 황금, 양과 염소`,
+        source: `에스겔 27:20–23`,
+        summary: `홍해와 아라비아 내륙 대상로를 거쳐 지중해 항구 두로로 연결되던 고가 향신료·황금·가축 교역 축입니다. 육상 대상과 해상 상선이 레반트 해안에서 만나며 거대한 다국적 시장을 이루었습니다.`
+      },
+      {
+        id: `ilovik`,
+        name: `일로비크–파르지네 1호 (크로아티아)`,
+        type: `wreck`,
+        categoryLabel: `로마 공화정 방수 코팅 난파선`,
+        era: `약 2,200년 전 (c. 200 BC)`,
+        lat: 44.4583,
+        lng: 14.5458,
+        cargo: `순수 소나무 타르(피치) & 소나무 타르+밀랍 이중 방수층`,
+        source: `Frontiers in Materials (아르멜 샤리에 박사 연구팀)`,
+        summary: `아드리아해 크로아티아 연안에서 발굴된 로마 공화정 난파선입니다. 질량분석을 통해 선체 표면의 순수 소나무 타르와 타르+밀랍 혼합 코팅이 확인되었고, 코팅 속 꽃가루 분석으로 건조 당시 주변 해안 식물 환경까지 복원되었습니다.`
+      },
+      {
+        id: `kyrenia`,
+        name: `키레니아 난파선 (키프로스 북부)`,
+        type: `wreck`,
+        categoryLabel: `헬레니즘 완성형 선체 원형`,
+        era: `기원전 325–315년경 건조`,
+        lat: 35.3417,
+        lng: 33.3189,
+        cargo: `와인잔형 선체, 홈 파인 용골, 못질된 사각 늑골`,
+        source: `후기 철기 시대 지중해 조선 연구`,
+        summary: `판자를 묶던 밧줄 이음매가 완전히 사라지고 못으로 고정한 사각 늑골과 홈 파인 용골, 와인잔 모양의 선체 단면을 갖춘 ‘완전한 헬레니즘 선형’의 최초 대표 사례입니다.`
+      },
+      {
+        id: `maagan`,
+        name: `마아간 미하엘 난파선 (이스라엘)`,
+        type: `wreck`,
+        categoryLabel: `고대 레반트 장부촉 선박`,
+        era: `기원전 5세기 말`,
+        lat: 32.5536,
+        lng: 34.9061,
+        cargo: `페니키아식 목정 고정 장부촉 외판, 목공구 상자`,
+        source: `제3회 고대 선박 건조 심포지엄 (Linder & Rosloff)`,
+        summary: `이스라엘 해안에서 발견된 고대 목선으로, 에스겔 27장의 시대와 가까운 레반트 해역의 실제 장부촉(mortise-and-tenon) 결합 공법과 선상 목공 수리 기술을 직접적으로 보여줍니다.`
+      },
+      {
+        id: `madrague`,
+        name: `마드라그 드 지앙 난파선 (프랑스)`,
+        type: `wreck`,
+        categoryLabel: `대형 로마 상선 · 납 피복`,
+        era: `기원전 75–60년경`,
+        lat: 43.0350,
+        lng: 6.1333,
+        cargo: `대형 헬레니즘계 선체, 이중 판재 및 납 판재 피복`,
+        source: `INA 심포지엄 & 후기 헬레니즘 조선 연구`,
+        summary: `대형 선박일수록 이른 시기에 누수가 발생하는 한계를 극복하기 위해 신조 단계부터 납 판재 피복(lead sheathing)과 정교한 골조 구조를 결합해 긴 수명을 확보한 로마 대형 상선의 정점입니다.`
+      }
+    ];
+
+    var medMap = null;
+    var markersLayer = null;
+    var currentMapFilter = 'all';
+    var selectedSiteId = 'tyre';
+
+    function initMap() {
+      var mapEl = document.getElementById('med-map');
+      if (!mapEl || typeof L === 'undefined') return;
+
+      medMap = L.map('med-map', {
+        center: [36.5, 22.0],
+        zoom: 4,
+        minZoom: 3,
+        maxZoom: 7,
+        scrollWheelZoom: false
+      });
+
+      medMap.attributionControl.addAttribution(`경계 데이터: Natural Earth (퍼블릭 도메인)`);
+
+      var landColor = getCssVar('--map-land');
+      var borderColor = getCssVar('--map-border');
+
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+        .then(function(res) { return res.json(); })
+        .then(function(topo) {
+          if (typeof topojson !== 'undefined' && topo && topo.objects && topo.objects.countries) {
+            var geo = topojson.feature(topo, topo.objects.countries);
+            L.geoJSON(geo, {
+              style: {
+                fillColor: landColor,
+                fillOpacity: 1,
+                color: borderColor,
+                weight: 0.8
+              }
+            }).addTo(medMap);
+          }
+          markersLayer = L.layerGroup().addTo(medMap);
+          renderMapMarkers();
+          medMap.invalidateSize();
+        })
+        .catch(function() {
+          markersLayer = L.layerGroup().addTo(medMap);
+          renderMapMarkers();
+        });
+    }
+
+    function renderMapMarkers() {
+      if (!medMap) return;
+      if (!markersLayer) {
+        markersLayer = L.layerGroup().addTo(medMap);
+      }
+      markersLayer.clearLayers();
+
+      var primaryColor = getCssVar('--primary');
+      var tertiaryColor = getCssVar('--tertiary');
+      var secondaryColor = getCssVar('--secondary');
+      var inkColor = getCssVar('--on-surface');
+      var bgColor = getCssVar('--background');
+
+      var visibleSites = MAP_SITES.filter(function(site) {
+        return currentMapFilter === 'all' || site.type === currentMapFilter;
+      });
+
+      // Draw trade/maritime connection lines from Tyre when biblical or all is active
+      if (currentMapFilter !== 'wreck') {
+        var tyre = MAP_SITES[0];
+        visibleSites.forEach(function(site) {
+          if (site.id !== 'tyre' && site.type === 'biblical') {
+            L.polyline([[tyre.lat, tyre.lng], [site.lat, site.lng]], {
+              color: secondaryColor,
+              weight: 1.4,
+              dashArray: '4 5',
+              opacity: 0.55
+            }).addTo(markersLayer);
+          }
+        });
+      }
+
+      visibleSites.forEach(function(site) {
+        var isSelected = site.id === selectedSiteId;
+        var fill = site.type === 'wreck' ? tertiaryColor : primaryColor;
+        var marker = L.circleMarker([site.lat, site.lng], {
+          radius: isSelected ? 9 : 6.5,
+          color: isSelected ? inkColor : bgColor,
+          weight: isSelected ? 2.5 : 1.5,
+          fillColor: fill,
+          fillOpacity: 0.95
+        }).addTo(markersLayer);
+
+        marker.bindTooltip(site.name, { direction: 'top', offset: [0, -6] });
+        marker.on('click', function() {
+          selectMapSite(site.id);
+        });
+      });
+
+      renderSiteChips(visibleSites);
+    }
+
+    function renderSiteChips(visibleSites) {
+      var listEl = document.getElementById('site-chip-list');
+      if (!listEl) return;
+      listEl.innerHTML = visibleSites.map(function(site) {
+        var activeCls = site.id === selectedSiteId ? 'is-selected' : '';
+        return `<button type="button" class="site-chip ${activeCls}" onclick="selectMapSite('${site.id}')">${site.name}</button>`;
+      }).join('');
+    }
+
+    function filterMapSites(filterType, btn) {
+      currentMapFilter = filterType;
+      var group = btn ? btn.parentElement : null;
+      if (group) {
+        Array.prototype.forEach.call(group.querySelectorAll('.pill-btn'), function(b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) {
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+
+      var visible = MAP_SITES.filter(function(s) {
+        return filterType === 'all' || s.type === filterType;
+      });
+      if (visible.length > 0 && !visible.some(function(s) { return s.id === selectedSiteId; })) {
+        selectedSiteId = visible[0].id;
+      }
+      updateSiteDetailCard(selectedSiteId);
+      renderMapMarkers();
+    }
+
+    function selectMapSite(siteId) {
+      selectedSiteId = siteId;
+      updateSiteDetailCard(siteId);
+      renderMapMarkers();
+
+      var site = MAP_SITES.find(function(s) { return s.id === siteId; });
+      if (site && medMap) {
+        medMap.flyTo([site.lat, site.lng], Math.max(medMap.getZoom(), 4), { duration: 0.8 });
+      }
+    }
+
+    function updateSiteDetailCard(siteId) {
+      var site = MAP_SITES.find(function(s) { return s.id === siteId; });
+      if (!site) return;
+
+      var catEl = document.getElementById('site-category-label');
+      var eraEl = document.getElementById('site-era-label');
+      var titleEl = document.getElementById('site-title');
+      var sumEl = document.getElementById('site-summary');
+      var cargoEl = document.getElementById('site-cargo');
+      var srcEl = document.getElementById('site-source');
+
+      if (catEl) catEl.textContent = site.categoryLabel;
+      if (eraEl) eraEl.textContent = site.era;
+      if (titleEl) titleEl.textContent = site.name;
+      if (sumEl) sumEl.textContent = site.summary;
+      if (cargoEl) cargoEl.textContent = site.cargo;
+      if (srcEl) srcEl.textContent = site.source;
+    }
+
+    // ------------------------------------------------------------
+    // 2. INTERACTIVE HULL CROSS-SECTION & JOINERY SVG EXPLORER
+    // ------------------------------------------------------------
+    var HULL_MODELS = {
+      lashing: {
+        era: `고왕국–후기 철기 과도기`,
+        title: `초기 결속 목선 · 강배(Baris)`,
+        profile: `바닥이 평평하고 돌출 용골이 없어 델타 강이나 얕은 석호 항해에 최적화됨`,
+        joinery: `장부구멍(mortise)을 통한 90° 밧줄 결속 또는 못 없는 짧은 목정 결합`,
+        seal: `결속 끈과 천연 역청·수지를 틈새에 채워 수밀 유지 (정기적 재결속 필요)`,
+        wreck: `이집트 엘-리슈트, 마타리아(c. 500 BC), 토니스-헤라클레이온 바리스`,
+        hullSvg: `
+          <!-- Flat river/lagoon hull cross section -->
+          <path d="M 65 130 L 85 235 Q 170 250 255 235 L 275 130 L 258 130 L 242 220 Q 170 232 98 220 L 82 130 Z" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <!-- Flat non-protruding keel plank -->
+          <rect x="148" y="226" width="44" height="16" fill="var(--timber-mid)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <!-- Internal cross beam -->
+          <rect x="86" y="146" width="168" height="12" fill="var(--timber-mid)" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <!-- Lashing marks -->
+          <line x1="115" y1="222" x2="115" y2="238" stroke="var(--pitch-ink)" stroke-width="3"/>
+          <line x1="225" y1="222" x2="225" y2="238" stroke="var(--pitch-ink)" stroke-width="3"/>
+          <text x="170" y="278" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">평저선체 · 돌출 없는 용골</text>
+          <text x="170" y="298" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">얕은 수심에 강하나 외해 파고엔 취약</text>
+        `,
+        jointSvg: `
+          <!-- Upper and lower planks -->
+          <rect x="380" y="88" width="260" height="62" rx="3" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="380" y="160" width="260" height="62" rx="3" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <!-- Seam gap filled with pitch/resin -->
+          <rect x="380" y="150" width="260" height="10" fill="var(--pitch-ink)"/>
+          <!-- 90-degree mortises & lashing webbing -->
+          <path d="M 455 112 L 455 198 M 565 112 L 565 198" stroke="var(--primary)" stroke-width="5" stroke-dasharray="6 3"/>
+          <rect x="444" y="106" width="22" height="16" fill="var(--timber-dark)"/>
+          <rect x="444" y="190" width="22" height="16" fill="var(--timber-dark)"/>
+          <rect x="554" y="106" width="22" height="16" fill="var(--timber-dark)"/>
+          <rect x="554" y="190" width="22" height="16" fill="var(--timber-dark)"/>
+          <text x="510" y="258" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">90° 직교 장부구멍 + 밧줄 결속</text>
+          <text x="510" y="278" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">판자 틈새에 수지·역청 충진 / 분해 가능</text>
+        `
+      },
+      phoenician: {
+        era: `고전–페니키아 조선 전성기`,
+        title: `페니키아식 장부촉 (Phoenician Joint)`,
+        profile: `용골이 명확히 돌출되어 외해 항해 시 횡방향 표류 억제 및 복원력 확보`,
+        joinery: `판자 모서리에 홈을 파고 자유 장부촉을 끼운 뒤 나무 못(목정)으로 관통 고정`,
+        seal: `게발의 코킹 장인이 틈새를 다지고 송진 피치를 도포해 완벽한 수밀 달성`,
+        wreck: `이스라엘 마아간 미하엘 난파선 (기원전 5세기 말)`,
+        hullSvg: `
+          <!-- Classic V-to-U hull -->
+          <path d="M 60 118 Q 75 215 162 242 L 178 242 Q 265 215 280 118 L 264 118 Q 250 202 170 226 Q 90 202 76 118 Z" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <!-- Protruding keel -->
+          <rect x="158" y="232" width="24" height="28" rx="2" fill="var(--timber-dark)"/>
+          <!-- Outer pitch layer -->
+          <path d="M 57 120 Q 73 218 158 245 M 283 120 Q 267 218 182 245" fill="none" stroke="var(--pitch-ink)" stroke-width="4"/>
+          <text x="170" y="282" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">돌출 용골 + 껍질 우선 선체</text>
+          <text x="170" y="302" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">외판 자체의 단단한 결합으로 파도 저항</text>
+        `,
+        jointSvg: `
+          <rect x="380" y="88" width="260" height="62" rx="3" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="380" y="160" width="260" height="62" rx="3" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <!-- Tight seam + exterior caulk/pitch -->
+          <rect x="380" y="150" width="260" height="10" fill="var(--pitch-ink)"/>
+          <!-- Loose tenon inside mortises -->
+          <rect x="446" y="114" width="26" height="82" rx="2" fill="var(--timber-mid)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="548" y="114" width="26" height="82" rx="2" fill="var(--timber-mid)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <!-- Wooden dowel pins / treenails -->
+          <circle cx="459" cy="130" r="5" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="1.5"/>
+          <circle cx="459" cy="180" r="5" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="1.5"/>
+          <circle cx="561" cy="130" r="5" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="1.5"/>
+          <circle cx="561" cy="180" r="5" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="1.5"/>
+          <text x="510" y="258" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">자유 장부촉 + 나무 못(Treenail) 고정</text>
+          <text x="510" y="278" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">밧줄 부식 문제 해결 · 고강도 외해 항해</text>
+        `
+      },
+      hellenistic: {
+        era: `완성형 헬레니즘 조선기`,
+        title: `와인잔형 선체 · 키레니아 &amp; 마드라그 드 지앙`,
+        profile: `유선형 와인잔 단면(wine-glass shape), 홈이 파인 용골(rabbeted keel), 돛대받침 목재`,
+        joinery: `밧줄 이음매가 완전히 소멸되고 사각 늑골을 외판에 못질하며 장부촉 밀도 극대화`,
+        seal: `정교한 피치 도포와 더불어 대형 선박에서는 이중 판재 및 납 피복을 병행`,
+        wreck: `키프로스 키레니아호(c. 325–315 BC), 프랑스 마드라그 드 지앙(75–60 BC)`,
+        hullSvg: `
+          <!-- Wine-glass hull cross section -->
+          <path d="M 55 110 C 65 185, 130 198, 155 244 L 185 244 C 210 198, 275 185, 285 110 L 269 110 C 260 175, 200 188, 174 230 L 166 230 C 140 188, 80 175, 71 110 Z" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <!-- Rabbeted keel + mast step -->
+          <path d="M 154 232 L 186 232 L 182 264 L 158 264 Z" fill="var(--timber-dark)"/>
+          <rect x="142" y="214" width="56" height="14" fill="var(--timber-mid)" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <!-- Nailed rectangular floor frames -->
+          <path d="M 88 164 Q 170 212 252 164" fill="none" stroke="var(--timber-dark)" stroke-width="7"/>
+          <text x="170" y="286" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">와인잔 단면 + 홈 파인 용골</text>
+          <text x="170" y="305" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">사각 늑골 못 고정 &amp; 돛대받침(Mast-step)</text>
+        `,
+        jointSvg: `
+          <rect x="380" y="88" width="260" height="62" rx="3" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="380" y="160" width="260" height="62" rx="3" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="380" y="150" width="260" height="8" fill="var(--pitch-ink)"/>
+          <!-- Dense tenons -->
+          <rect x="415" y="114" width="24" height="82" rx="2" fill="var(--timber-mid)" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <rect x="498" y="114" width="24" height="82" rx="2" fill="var(--timber-mid)" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <rect x="581" y="114" width="24" height="82" rx="2" fill="var(--timber-mid)" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <circle cx="427" cy="132" r="4" fill="var(--primary)"/>
+          <circle cx="427" cy="178" r="4" fill="var(--primary)"/>
+          <circle cx="510" cy="132" r="4" fill="var(--primary)"/>
+          <circle cx="510" cy="178" r="4" fill="var(--primary)"/>
+          <circle cx="593" cy="132" r="4" fill="var(--primary)"/>
+          <circle cx="593" cy="178" r="4" fill="var(--primary)"/>
+          <!-- Interior nailed frame bar -->
+          <rect x="380" y="72" width="260" height="14" fill="var(--timber-dark)"/>
+          <text x="510" y="258" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">고밀도 장부촉 + 내부 늑골 못질</text>
+          <text x="510" y="278" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">밧줄 결합 완전 소멸 · 장수명 대양 선박 완성</text>
+        `
+      },
+      sheathed: {
+        era: `기원전 3~2세기 지중해 방수 혁신`,
+        title: `납 판재 피복 &amp; 밀랍·타르 이중 코팅`,
+        profile: `대형 상선이나 전시 급조 군함은 초기 누수를 억제하기 위해 선체 외판 보호층 강화`,
+        joinery: `장부촉 결합에 더해 2중 외판(double planking) 또는 납 판재 덧댐(lead sheathing) 적용`,
+        seal: `전면 코킹 위 소나무 타르 + 밀랍 혼합 코팅(일로비크호) 또는 납 판재로 해충·침수 원천 차단`,
+        wreck: `마르살라호(c. 250 BC), 일로비크–파르지네 1호(c. 200 BC)`,
+        hullSvg: `
+          <path d="M 55 110 C 65 185, 130 198, 155 244 L 185 244 C 210 198, 275 185, 285 110 L 269 110 C 260 175, 200 188, 174 230 L 166 230 C 140 188, 80 175, 71 110 Z" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <path d="M 154 232 L 186 232 L 182 264 L 158 264 Z" fill="var(--timber-dark)"/>
+          <!-- Thick beeswax-tar coat + outer lead sheathing -->
+          <path d="M 50 112 C 60 189, 126 203, 151 248 M 290 112 C 280 189, 214 203, 189 248" fill="none" stroke="var(--wax-gold)" stroke-width="5"/>
+          <path d="M 46 114 C 56 193, 123 207, 148 252 M 294 114 C 284 193, 217 207, 192 252" fill="none" stroke="var(--lead-slate)" stroke-width="3.5" stroke-dasharray="10 3"/>
+          <text x="170" y="286" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">유기 피막 + 납 판재 다층 방호</text>
+          <text x="170" y="305" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">대형 선체의 초기 누수·목재 부식 억제</text>
+        `,
+        jointSvg: `
+          <rect x="380" y="88" width="260" height="58" rx="3" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="380" y="156" width="260" height="58" rx="3" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <!-- Caulking seam -->
+          <rect x="380" y="146" width="260" height="10" fill="var(--pitch-ink)"/>
+          <!-- Tenon -->
+          <rect x="496" y="112" width="28" height="78" rx="2" fill="var(--timber-mid)" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <!-- Pine tar + beeswax surface coat -->
+          <rect x="380" y="214" width="260" height="10" fill="var(--wax-gold)"/>
+          <!-- Outer lead sheathing plate -->
+          <rect x="380" y="224" width="260" height="9" fill="var(--lead-slate)"/>
+          <text x="510" y="262" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">타르·밀랍 코팅 + 납 판재 피복</text>
+          <text x="510" y="282" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">판자 틈새 마감 시간 단축 및 장기 수밀성 확보</text>
+        `
+      }
+    };
+
+    function selectHullModel(key, btn) {
+      var model = HULL_MODELS[key];
+      if (!model) return;
+
+      var group = btn ? btn.parentElement : null;
+      if (group) {
+        Array.prototype.forEach.call(group.querySelectorAll('.pill-btn'), function(b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) {
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+
+      var shapeEl = document.getElementById('svg-hull-shape');
+      var jointEl = document.getElementById('svg-joint-detail');
+      if (shapeEl) shapeEl.innerHTML = model.hullSvg;
+      if (jointEl) jointEl.innerHTML = model.jointSvg;
+
+      var eraEl = document.getElementById('hull-era-badge');
+      var titleEl = document.getElementById('hull-title');
+      var profEl = document.getElementById('hull-profile');
+      var joinEl = document.getElementById('hull-joinery');
+      var sealEl = document.getElementById('hull-seal');
+      var wreckEl = document.getElementById('hull-wreck');
+
+      if (eraEl) eraEl.textContent = model.era;
+      if (titleEl) titleEl.innerHTML = model.title;
+      if (profEl) profEl.textContent = model.profile;
+      if (joinEl) joinEl.textContent = model.joinery;
+      if (sealEl) sealEl.textContent = model.seal;
+      if (wreckEl) wreckEl.textContent = model.wreck;
+    }
+
+    // ------------------------------------------------------------
+    // 3. INTERACTIVE WATERPROOFING COATING LAYER INSPECTOR
+    // ------------------------------------------------------------
+    var COATING_SPECS = [
+      {
+        origin: `소나무과(Pinaceae) 목재를 건류(dry distillation)해 얻은 타르에 벌집 밀랍(beeswax)을 배합`,
+        marker: `질량분석으로 두 코팅 층(순수 타르 / 타르+밀랍) 분리 검출 및 포집 화분(꽃가루)으로 해안 식물상 복원`,
+        site: `로마 공화정 난파선 일로비크–파르지네 1호(크로아티아 연안, 약 2,200년 전)`,
+        svg: `
+          <rect x="34" y="42" width="188" height="72" rx="4" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="238" y="42" width="188" height="72" rx="4" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="222" y="42" width="16" height="72" fill="var(--pitch-ink)"/>
+          <rect x="34" y="114" width="392" height="22" rx="2" fill="var(--pitch-ink)"/>
+          <rect x="34" y="136" width="392" height="24" rx="2" fill="var(--wax-gold)"/>
+          <circle cx="96" cy="148" r="4" fill="var(--pollen-gold)" stroke="var(--timber-dark)" stroke-width="1"/>
+          <circle cx="195" cy="148" r="4" fill="var(--pollen-gold)" stroke="var(--timber-dark)" stroke-width="1"/>
+          <circle cx="310" cy="148" r="4" fill="var(--pollen-gold)" stroke="var(--timber-dark)" stroke-width="1"/>
+          <circle cx="378" cy="148" r="4" fill="var(--pollen-gold)" stroke="var(--timber-dark)" stroke-width="1"/>
+          <text x="128" y="82" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">선체 목재 외판</text>
+          <text x="332" y="82" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">선체 목재 외판</text>
+          <text x="230" y="129" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">1차 소나무 타르(피치) 층</text>
+          <text x="230" y="152" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">2차 소나무 타르 + 밀랍 혼합 코팅 (화분 포집)</text>
+          <text x="230" y="198" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">일로비크–파르지네 1호 이중 방수 처방</text>
+          <text x="230" y="218" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">코팅 내 꽃가루로 건조·수리 항구 식생까지 추적 가능</text>
+        `
+      },
+      {
+        origin: `소나무과(Pinaceae) 침엽수 목재를 밀폐 가마에서 가열 건류(dry distillation)하여 추출`,
+        marker: `목재 열분해 산물 반응으로 생성되는 분자 지표 ‘알킬 구아야실 데히드로아비에테이트’로 생송진과 명확히 구별`,
+        site: `고대 지중해 및 프랑스 대서양 연안 난파선 · 갈리아-로마 타르 생산 유적 (Bailly et al., 2016)`,
+        svg: `
+          <rect x="34" y="46" width="188" height="74" rx="4" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="238" y="46" width="188" height="74" rx="4" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="222" y="46" width="16" height="74" fill="var(--pitch-ink)"/>
+          <rect x="34" y="120" width="392" height="32" rx="3" fill="var(--pitch-ink)"/>
+          <text x="230" y="140" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">건류 소나무 타르(피치) 단독 도포층</text>
+          <text x="128" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">외판 목재</text>
+          <text x="332" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">외판 목재</text>
+          <text x="230" y="196" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">화학적 안정성이 높은 목재 열분해 타르</text>
+          <text x="230" y="216" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">기존 당류·구아이아콜 지표보다 고고학 시료 변질에 강함</text>
+        `
+      },
+      {
+        origin: `중동 지표 유전 침출지(oil seeps)에서 채취한 천연 원유 역청(bitumen)`,
+        marker: `수지(tree resin)와 달리 석유계 탄화수소 기원; 성경 번역에서는 나무 타르와 함께 ‘역청/피치’로 병기되기도 함`,
+        site: `고대 메소포타미아 갈대 배·바구니·벽돌 방수 (일반 연대 c. 4500–3700 BC)`,
+        svg: `
+          <rect x="34" y="54" width="392" height="58" rx="28" fill="var(--oakum-fiber)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <line x1="90" y1="54" x2="90" y2="112" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <line x1="160" y1="54" x2="160" y2="112" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <line x1="230" y1="54" x2="230" y2="112" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <line x1="300" y1="54" x2="300" y2="112" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <line x1="370" y1="54" x2="370" y2="112" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <rect x="30" y="112" width="400" height="36" rx="4" fill="var(--on-surface)"/>
+          <text x="230" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">갈대 다발 / 바구니 / 목재 바탕층</text>
+          <text x="230" y="135" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">천연 원유 역청(Bitumen) 두꺼운 방수 피막</text>
+          <text x="230" y="196" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">메소포타미아 지표 원유 침출지 방수법</text>
+          <text x="230" y="216" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">갈대 배·벽돌·목선 외피를 감싸 수분 침투 차단</text>
+        `
+      },
+      {
+        origin: `풀어낸 마·삼베 섬유(oakum)를 틈새에 박아 넣고 가열한 피치를 덧바름(paying)`,
+        marker: `1400년대 영어 ‘caulk’ 용어 정착; 코킹 망치와 끌(caulking iron)로 섬유를 압축 충진`,
+        site: `범선 시대(Age of Sail) 목선 판자 이음매 표준 마감 공법`,
+        svg: `
+          <rect x="34" y="42" width="174" height="80" rx="4" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="252" y="42" width="174" height="80" rx="4" fill="var(--timber-light)" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="208" y="42" width="44" height="58" fill="var(--oakum-fiber)" stroke="var(--timber-dark)" stroke-width="1.5"/>
+          <path d="M 214 55 L 246 65 M 214 72 L 246 82 M 214 88 L 246 95" stroke="var(--timber-dark)" stroke-width="2"/>
+          <rect x="206" y="100" width="48" height="22" fill="var(--pitch-ink)"/>
+          <rect x="34" y="122" width="392" height="22" fill="var(--pitch-ink)"/>
+          <text x="121" y="86" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">선체 판자 A</text>
+          <text x="339" y="86" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">선체 판자 B</text>
+          <text x="230" y="137" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">오컴(마섬유) 충진 + 뜨거운 피치 마감(Paying)</text>
+          <text x="230" y="196" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">기계적 섬유 압착 + 열용융 피치 이중 봉합</text>
+          <text x="230" y="216" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">목재의 습윤 팽창과 건조 수축에도 이음매 기밀 유지</text>
+        `
+      }
+    ];
+
+    function selectCoating(idx, btn) {
+      var spec = COATING_SPECS[idx];
+      if (!spec) return;
+
+      var container = btn ? btn.parentElement : null;
+      if (container) {
+        Array.prototype.forEach.call(container.querySelectorAll('.coating-card'), function(card) {
+          card.classList.remove('is-active');
+          card.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) {
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+
+      var svgLayers = document.getElementById('coating-svg-layers');
+      var originEl = document.getElementById('coat-origin');
+      var markerEl = document.getElementById('coat-marker');
+      var siteEl = document.getElementById('coat-site');
+
+      if (svgLayers) svgLayers.innerHTML = spec.svg;
+      if (originEl) originEl.textContent = spec.origin;
+      if (markerEl) markerEl.textContent = spec.marker;
+      if (siteEl) siteEl.textContent = spec.site;
+    }
+
+    // ------------------------------------------------------------
+    // 4. OLYMPIAS 1988 SEA TRIALS CHART (GROUNDED MEASUREMENTS)
+    // ------------------------------------------------------------
+    var olympiasChart = null;
+    var OLYMPIAS_MODES = {
+      turn: {
+        unit: `m`,
+        labels: [
+          `62명(Thranites) · 타각 67.5°`,
+          `170명 전 승무원 · 타각 67.5°`,
+          `62명 · 타각 45° (좌현 노 정지)`,
+          `170명 · 타각 45° (좌현 노 정지)`,
+          `62명 · 타각 45° (전원 계속 노 젓기)`
+        ],
+        values: [84, 110, 103, 105, 124],
+        title: `선회 직경 실측치 (m)`
+      },
+      speed: {
+        unit: `노트`,
+        labels: [
+          `62명 초기 속력 (타각 67.5° 전)`,
+          `62명 선회 후 속력 (20% 감속)`,
+          `62명 45° 선회 진입 속력`,
+          `170명 45° 선회 진입 속력`,
+          `170명 초기 속력 (타각 67.5° 전)`,
+          `170명 선회 후 속력 (25% 감속)`
+        ],
+        values: [3.8, 3.0, 3.4, 5.3, 5.9, 4.4],
+        title: `항해·선회 속력 실측치 (knots)`
+      }
+    };
+
+    function initOlympiasChart() {
+      var canvas = document.getElementById('olympias-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      var c1 = getCssVar('--data-1');
+      var c2 = getCssVar('--data-2');
+      var onSurface = getCssVar('--on-surface');
+      var gridColor = getCssVar('--outline-variant');
+      var mode = OLYMPIAS_MODES.turn;
+
+      olympiasChart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: mode.labels,
+          datasets: [{
+            label: mode.title,
+            data: mode.values,
+            backgroundColor: [c2, c1, c2, c1, c1],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: onSurface }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: onSurface, font: { size: 12, weight: '600' } }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ctx.dataset.label + ': ' + ctx.parsed.x + ' ' + OLYMPIAS_MODES[currentOlympiasMode].unit;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    var currentOlympiasMode = 'turn';
+    function updateOlympiasChart(modeKey, btn) {
+      var mode = OLYMPIAS_MODES[modeKey];
+      if (!mode) return;
+      currentOlympiasMode = modeKey;
+
+      var group = btn ? btn.parentElement : null;
+      if (group) {
+        Array.prototype.forEach.call(group.querySelectorAll('.pill-btn'), function(b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) {
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+
+      if (!olympiasChart) return;
+      var c1 = getCssVar('--data-1');
+      var c2 = getCssVar('--data-2');
+      olympiasChart.data.labels = mode.labels;
+      olympiasChart.data.datasets[0].label = mode.title;
+      olympiasChart.data.datasets[0].data = mode.values;
+      olympiasChart.data.datasets[0].backgroundColor = mode.values.map(function(v, i) {
+        return i % 2 === 0 ? c2 : c1;
+      });
+      olympiasChart.update();
+    }
+
+    // ------------------------------------------------------------
+    // SCROLL REVEAL (ONCE) & INITIALIZATION
+    // ------------------------------------------------------------
+    function setupRevealObserver() {
+      var blocks = document.querySelectorAll('.reveal-block');
+      if (!('IntersectionObserver' in window)) {
+        Array.prototype.forEach.call(blocks, function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.08 });
+
+      Array.prototype.forEach.call(blocks, function(el) {
+        io.observe(el);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      initMap();
+      updateSiteDetailCard('tyre');
+      selectHullModel('lashing', document.querySelector('#act-2 .pill-btn.is-active'));
+      selectCoating(0, document.querySelector('#act-3 .coating-card.is-active'));
+      initOlympiasChart();
+      setupRevealObserver();
+    });
+
+    window.addEventListener('resize', function() {
+      if (medMap) medMap.invalidateSize();
+    });
+  </script>
+</body>
+</html>
