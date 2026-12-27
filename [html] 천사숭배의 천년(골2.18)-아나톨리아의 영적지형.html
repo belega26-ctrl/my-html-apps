@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>‘천사 숭배’의 천 년 — 골로새서 2장 18절과 아나톨리아의 영적 지형</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Korean first per non-Latin typography rules) */
+      --font-headline: 'Noto Serif KR', 'Bitter', serif;
+      --font-body: 'Noto Serif KR', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans KR', 'Source Sans 3', sans-serif;
+
+      /* Shape (Broadsheet: square corners everywhere) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Semantic & Focus */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      font-optical-sizing: auto;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    h1 {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.32;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+
+    .prose-wide p {
+      max-width: 72ch;
+    }
+
+    /* Broadsheet Treatment 1: Masthead rules */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-xl);
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.3125rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    /* Broadsheet Treatment 3: Column hairlines */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Broadsheet Treatment 5: Bare teal tags (only on --background) */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    .latin-caps {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Broadsheet Treatment 4: Section top rule and claret label */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .section-deck {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin-top: var(--space-sm);
+      max-width: 62ch;
+    }
+
+    /* Layout Helpers */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .two-col-ruled {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+
+    .two-col-ruled > * {
+      padding: var(--space-lg);
+      border-left: var(--rule-column);
+    }
+
+    .two-col-ruled > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .two-col-ruled > :last-child {
+      padding-right: 0;
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-lg);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Controls & Buttons (Square Broadsheet) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .btn-bs {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+
+    .btn-bs:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-bs.is-active,
+    .btn-bs[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Greek Clause Dissector */
+    .greek-verse-box {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .greek-clauses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .clause-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .clause-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .clause-btn.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .clause-greek {
+      font-family: 'Source Serif 4', 'Noto Serif KR', serif;
+      font-weight: 600;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .clause-gloss {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .clause-btn.is-active .clause-gloss {
+      color: var(--on-primary-container);
+    }
+
+    /* Analytical Panel (rare filled newsprint panel) */
+    .dossier-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+
+    .dossier-panel .tag-panel {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: inline-block;
+    }
+
+    /* Container query inside interactive detail panels */
+    .detail-container {
+      container-type: inline-size;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+
+    @container (max-width: 520px) {
+      .detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .sub-heading {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Translation Comparison Strip */
+    .translation-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-block: var(--space-md);
+    }
+
+    .translation-cell {
+      padding: var(--space-md);
+      border-left: var(--rule-column);
+    }
+
+    .translation-cell:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Broadsheet Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-block: var(--space-md);
+    }
+
+    table.bs-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      font-size: 0.96rem;
+    }
+
+    table.bs-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+
+    table.bs-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    table.bs-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.bs-table th.num,
+    table.bs-table td.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      padding-right: 0;
+    }
+
+    /* Schematic SVG Wrapper */
+    .schematic-box {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+    }
+
+    .schematic-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Chart Container (Explicit min-height mandatory) */
+    .chart-card {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 340px;
+      margin-top: var(--space-md);
+    }
+
+    /* Stepper / Timeline List */
+    .timeline-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-md);
+    }
+
+    .timeline-step {
+      min-height: 44px;
+      padding: var(--space-md);
+      border: 0;
+      border-left: var(--rule-column);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .timeline-step:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .timeline-step:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .timeline-step.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-left: var(--space-md);
+    }
+
+    .step-era {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .timeline-step.is-active .step-era {
+      color: var(--on-primary-container);
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    /* Collapsible Secondary Details */
+    details.bs-details {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+
+    details.bs-details summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    details.bs-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.bs-details[open] summary {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    .sources-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-xl);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > :nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .editorial-split,
+      .two-col-ruled,
+      .timeline-list,
+      .sources-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .two-col-ruled > *,
+      .timeline-step {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .two-col-ruled > :first-child,
+      .timeline-step:first-child {
+        border-top: 0;
+      }
+      .timeline-step.is-active {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .translation-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .translation-cell {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .translation-cell:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Masthead & Navigation -->
+    <header>
+      <div class="masthead-line">
+        <span>역사·문헌·고고학 탐사 리포트 — 아나톨리아 종교사와 성서해석</span>
+        <nav class="masthead-nav" aria-label="본문 목차">
+          <a href="#sec-philology">1. 원문 해부</a>
+          <a href="#sec-syncretism">2. 브루기아 혼합주의</a>
+          <a href="#sec-continuity">3. 코네와 게르미아</a>
+          <a href="#sec-iconography">4. 비잔틴 천사 도상학</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <h1>‘천사 숭배’의 천 년: 골로새서 2장 18절과 아나톨리아의 영적 지형</h1>
+        <p class="lede">
+          1세기 소아시아 브루기아의 작은 도시 골로새에 보내진 바울의 짧은 경고(<span class="latin-caps">θρησκεία τῶν ἀγγέλων</span>)는 단순한 이단 논박이 아니었다. 사본 변이와 문법적 중의성 너머에는 유대 묵시문학, 헬라·아나톨리아 토착 신앙, 그리고 후대 비잔틴 치유 성지와 성상 논쟁까지 이어지는 천 년의 종교사적 연속성이 놓여 있다.
+        </p>
+      </div>
+
+      <!-- 4-Column Key Figures -->
+      <div class="columns" aria-label="핵심 역사적·고고학적 지표">
+        <div>
+          <div class="kpi-label">바울의 초기 경고</div>
+          <div class="kpi-value">1세기 중엽</div>
+          <span class="tag">골로새서 2:18 · 신약 유일 용례</span>
+        </div>
+        <div>
+          <div class="kpi-label">라오디게아 공의회</div>
+          <div class="kpi-value">363/364년</div>
+          <span class="tag">제35조 · 천사 명칭 호명 금지</span>
+        </div>
+        <div>
+          <div class="kpi-label">게르미아 치유 온천</div>
+          <div class="kpi-value">22–31°C</div>
+          <span class="tag">약 700 µS/cm · 무취 광천수</span>
+        </div>
+        <div>
+          <div class="kpi-label">비잔틴 성상·기적 전승</div>
+          <div class="kpi-value">5–9세기</div>
+          <span class="tag">코네·게르미아 · 미카엘 숭배</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: PHILOLOGY & EXEGESIS -->
+    <section id="sec-philology" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">제1부 · 문헌과 사본의 해부</span>
+        <h2>단 다섯 개의 헬라어 구절, 엇갈리는 해석: 골로새서 2장 18절</h2>
+        <p class="section-deck">
+          골로새서 2장 16–23절은 신약 서신서 가운데 번역본마다 가장 극명한 차이를 보이는 난해 구절이다. 바울이 논박한 거짓 교사들의 어휘가 모호한 이유는, 그들이 경건과 지혜의 외양을 빌린 혼합주의적 신비를 가르쳤기 때문이다.
+        </p>
+      </div>
+
+      <div class="prose-wide">
+        <p>
+          영어 성서 번역판만 비교해도 해석의 난맥상이 드러난다. ‘스스로 겸손함’(<span class="latin-caps">ταπεινοφροσύνη</span>)을 ESV는 ‘금욕주의(asceticism)’로, NASB는 ‘자기 비하(self-abasement)’로, 1984년판 NIV는 ‘거짓 겸손(false humility)’으로 옮겼다가 2011년 개정판에서는 ‘경건한 자기 부인(pious self-denial)’으로 수정했다. 바울은 적대자들이 내세운 경건의 표어들을 그대로 인용하면서도 그 영적 실체가 헛됨을 폭로하는 역설적 화법을 구사했다.
+        </p>
+      </div>
+
+      <!-- Interactive Anchor 1: Greek Clause Dissector -->
+      <div class="greek-verse-box" aria-label="골로새서 2장 18절 헬라어 구절 분석기">
+        <div class="sub-heading">원문 구절을 선택하여 문법적 쟁점과 교부·현대 학계의 해석을 확인하세요</div>
+        <div class="greek-clauses" role="group" aria-label="골로새서 2장 18절 헬라어 구절 선택">
+          <button type="button" class="clause-btn is-active" data-clause="katabrabeuo" onclick="selectClause('katabrabeuo')">
+            <span class="clause-greek">μηδεὶς ὑμᾶς καταβραβευέτω</span>
+            <span class="clause-gloss">① 심판관처럼 실격시키지 못하게 하라</span>
+          </button>
+          <button type="button" class="clause-btn" data-clause="tapeinophrosyne" onclick="selectClause('tapeinophrosyne')">
+            <span class="clause-greek">θέλων ἐν ταπεινοφροσύνῃ</span>
+            <span class="clause-gloss">② 꾸며낸 겸손·자기 비하를 앞세워</span>
+          </button>
+          <button type="button" class="clause-btn" data-clause="threskeia" onclick="selectClause('threskeia')">
+            <span class="clause-greek">καὶ θρησκείᾳ τῶν ἀγγέλων</span>
+            <span class="clause-gloss">③ 천사들의 숭배(천사 예배)로</span>
+          </button>
+          <button type="button" class="clause-btn" data-clause="embateuon" onclick="selectClause('embateuon')">
+            <span class="clause-greek">ἃ [μὴ] ἑώρακεν ἐμβατεύων</span>
+            <span class="clause-gloss">④ 본 것(보지 못한 것)에 발을 디뎌</span>
+          </button>
+          <button type="button" class="clause-btn" data-clause="phusioumenos" onclick="selectClause('phusioumenos')">
+            <span class="clause-greek">εἰκῇ φυσιούμενος ὑπὸ τοῦ νοὸς τῆς σαρκὸς αὐτοῦ</span>
+            <span class="clause-gloss">⑤ 육신의 생각으로 헛되이 과장하며</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="clause-detail-panel" class="dossier-panel detail-container" aria-live="polite">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Interactive Anchor 2: Objective vs Subjective Genitive + Manuscript Variant -->
+      <div style="margin-top: var(--space-xl);">
+        <h3>핵심 논쟁: ‘천사 숭배’의 두 가지 문법적 독법과 사본 변이</h3>
+        <p style="margin-top: var(--space-xs);">
+          헬라어 구문 <span class="latin-caps">θρησκεία τῶν ἀγγέλων</span>(트레스케이아 톤 앙겔론)에서 ‘천사들’은 소유격(속격) 형태를 띤다. 이 속격을 어떻게 읽느냐에 따라 1세기 골로새 교회의 위기 성격이 완전히 달라진다.
+        </p>
+
+        <div class="btn-row" role="group" aria-label="해석 모델 전환">
+          <button type="button" id="btn-model-obj" class="btn-bs is-active" onclick="setGenitiveModel('objective')">
+            독법 A · 목적격 속격: 천사들을 향한 숭배·중보 호명
+          </button>
+          <button type="button" id="btn-model-subj" class="btn-bs" onclick="setGenitiveModel('subjective')">
+            독법 B · 주격 속격: 천사들이 드리는 천상 예배에 참여
+          </button>
+          <button type="button" id="btn-model-mss" class="btn-bs" onclick="setGenitiveModel('manuscript')">
+            사본 비평 · 부정어 μὴ(‘않은’) 유무 대조
+          </button>
+        </div>
+
+        <div id="genitive-model-output" class="two-col-ruled" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PHRYGIAN SYNCRETISM & PAUL'S COUNTER-THEOLOGY -->
+    <section id="sec-syncretism" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">제2부 · 1세기 리코스 계곡의 혼합주의와 바울의 신학적 반격</span>
+        <h2>유대 묵시문학과 토착 신앙의 교차로에서 그리스도의 ‘충만’을 선포하다</h2>
+        <p class="section-deck">
+          골로새는 라오디게아, 히에라폴리스와 함께 소아시아 브루기아(Phrygia)의 리코스 계곡에 자리했다. 바울이 경계한 ‘철학과 헛된 속임수’(골 2:8)는 유대 전통의 영적 위계와 이방 민속 신앙의 실용적 주술이 결합한 복합체였다.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <h3>유대교의 천사 관심과 이방의 ‘세상 초등학문’</h3>
+          <p>
+            제2성전기 유대 문헌인 『희년서(Book of Jubilees)』와 『에녹서(1 Enoch)』는 창조 질서, 안식일 준수, 천사 계급에 깊은 관심을 보였다. 『희년서』는 두 상위 계급의 천사들이 하나님 및 이스라엘과 함께 안식일을 지킨다고 서술하며(2장), 타락한 천사(감시자)들의 범죄와 심판을 다룬다(5장). 그러나 전통 유대 유일신 신앙은 천사에 대한 경의와 오직 하나님께만 돌리는 경배(<span class="latin-caps">λατρεία</span>)를 엄격히 구분했다.
+          </p>
+          <p>
+            문제는 브루기아 지역의 다신교적 환경과의 결합이었다. 클린턴 아놀드(Clinton E. Arnold)가 고대 주술 파피루스와 비문을 통해 입증했듯, 소아시아 민중 신앙에서는 유대 천사 이름과 야훼의 칭호가 이방의 신격 및 영적 중보자들과 뒤섞여 ‘운명과 악한 영으로부터 보호받기 위한 실용적 도구’로 호명되었다. 바울이 말한 ‘세상의 초등학문’(<span class="latin-caps">στοιχεῖα τοῦ κόσμου</span>)은 단순한 기초 교리가 아니라 우주 원소와 별·인간 운명을 지배한다고 믿어진 영적 세력들을 가리킨다.
+          </p>
+          <blockquote class="pull-quote">
+            “그 안에는 신성의 모든 충만이 육체로 거하시고… 너희는 모든 통치자와 권세의 머리이신 그 안에서 충만하여졌느니라.”
+            <cite>골로새서 2장 9–10절 · 바울의 기독론적 반격</cite>
+          </blockquote>
+        </div>
+
+        <div>
+          <div class="sub-heading">혼합주의 구성 요소 및 바울의 대항 논리 탐색기</div>
+          <div class="btn-row" role="group" aria-label="신앙 배경 필터">
+            <button type="button" class="btn-bs is-active" data-syn-filter="all" onclick="filterSyncretism('all')">전체 보기</button>
+            <button type="button" class="btn-bs" data-syn-filter="jewish" onclick="filterSyncretism('jewish')">유대 묵시·율법</button>
+            <button type="button" class="btn-bs" data-syn-filter="pagan" onclick="filterSyncretism('pagan')">브루기아·헬라 이방</button>
+            <button type="button" class="btn-bs" data-syn-filter="paul" onclick="filterSyncretism('paul')">바울의 역전 용어</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="bs-table" id="syncretism-table">
+              <thead>
+                <tr>
+                  <th style="width: 20%;">계통</th>
+                  <th style="width: 34%;">핵심 관행·개념 및 고대 전거</th>
+                  <th style="width: 46%;">골로새서의 진단과 반박</th>
+                </tr>
+              </thead>
+              <tbody id="syncretism-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schematic Diagram: Christ as Head vs Angelic Mediation -->
+      <div class="schematic-box">
+        <div class="sub-heading">신학적 구조 비교 도해: 중보자 천사 위계 모델 vs 바울의 ‘머리이신 그리스도’ 모델</div>
+        <svg viewBox="0 0 860 270" width="100%" height="auto" role="img" aria-label="중보자 천사 위계 모델과 머리이신 그리스도 모델 비교 도해" style="display: block; max-width: 100%; height: auto;">
+          <!-- Left: Colossian Syncretism -->
+          <rect x="10" y="10" width="400" height="250" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="26" y="36" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--primary)">거짓 교사의 다단계 중보 도식 (골 2:8, 18, 23)</text>
+
+          <rect x="115" y="54" width="190" height="36" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="210" y="77" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">지극히 높고 접근 불가한 신</text>
+
+          <line x1="210" y1="90" x2="210" y2="112" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <polygon points="206,108 214,108 210,115" fill="var(--outline)"/>
+
+          <rect x="75" y="116" width="270" height="44" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="210" y="135" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-primary-container)">천사 · 스톡케이아(원소 영들)</text>
+          <text x="210" y="152" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary-container)">비밀 이름 호명 · 환상 입문(embateuōn)</text>
+
+          <line x1="210" y1="160" x2="210" y2="184" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <polygon points="206,180 214,180 210,187" fill="var(--outline)"/>
+
+          <rect x="85" y="188" width="250" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="210" y="210" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">신도 (거짓 겸손과 금욕 규례)</text>
+          <text x="210" y="228" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">"붙잡지도 맛보지도 만지지도 말라" (2:21)</text>
+
+          <!-- Right: Pauline Christology -->
+          <rect x="450" y="10" width="400" height="250" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="466" y="36" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--secondary)">바울의 기독론적 해체 (골 1:15–20; 2:9–19)</text>
+
+          <rect x="520" y="54" width="260" height="56" fill="var(--on-surface)" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <text x="650" y="76" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--background)">머리이신 그리스도 (Κεφαλή)</text>
+          <text x="650" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--surface-container)">신성의 모든 충만(Plērōma) · 모든 권세의 머리</text>
+
+          <line x1="650" y1="110" x2="650" y2="146" stroke="var(--secondary)" stroke-width="2.5"/>
+          <polygon points="644,142 656,142 650,151" fill="var(--secondary)"/>
+          <text x="662" y="133" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">직접 공급(ἐπιχορηγέω)</text>
+
+          <rect x="500" y="154" width="300" height="48" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="650" y="175" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">온 몸인 교회 (마디와 힘줄로 연합)</text>
+          <text x="650" y="193" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">십자가에서 무장 해제된 통치자들과 권세들 (2:15)</text>
+
+          <text x="650" y="232" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--primary)">“머리를 붙들지 아니하는지라” — 천사 숭배의 핵심 오류는 생명의 근원과의 단절</text>
+        </svg>
+        <p class="schematic-caption">
+          골로새서 2장 19절은 천사 숭배를 단순한 예법 위반이 아니라, 마디(ἀφαί)와 힘줄(σύνδεσμοι)을 통해 몸 전체를 자라게 하시는 ‘머리(그리스도)’를 놓치는 치명적 단절로 규정한다.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CONTINUITY FROM LAODICEA TO CHONAE & GERMIA -->
+    <section id="sec-continuity" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">제3부 · 고고학과 수리지질학이 밝힌 아나톨리아의 연속성</span>
+        <h2>금지령을 넘어 치유 성지로: 라오디게아에서 코네와 게르미아까지</h2>
+        <p class="section-deck">
+          사도 바울의 경고에도 브루기아와 갈라티아의 천사 숭배는 사라지지 않았다. 4세기 교회 공의회의 법령부터 중기 비잔틴 순례 성지까지, 아나톨리아 고원에서는 이교 치유 샘물이 대천사 미카엘의 성소로 변모하는 장대한 종교 지형 변화가 일어났다.
+        </p>
+      </div>
+
+      <div class="prose-wide">
+        <p>
+          363/364년 소아시아 라오디게아에서 열린 공의회 제35조는 “그리스도인이 하나님의 교회를 버리고 떠나 천사들의 이름을 부르며 비밀 집회를 여는 것은 우상 숭배”라고 단죄했다. 그럼에도 5세기의 주교 테오도레투스(Theodoret of Cyrrhus)는 골로새서 주석에서 “이 병폐가 브루기아와 피시디아에 오랫동안 남아 오늘날까지도 그 지역에 거룩한 미카엘의 기도소들을 볼 수 있다”고 증언했다.
+        </p>
+        <p>
+          최근 고고학 조사(필리프 니뵈너 등, 2013)와 순례 문헌 연구는 이 연속성의 구체적 실체를 아나톨리아 중부 고원 <strong>게르미아(Germia, 현 터키 귀뮈슈코나크)</strong>와 인근 <strong>만탈로스(Mantalos, 현 아이발르)</strong>, 그리고 리코스 계곡의 <strong>코네(Chonae, 옛 골로새)</strong>에서 확인했다.
+        </p>
+      </div>
+
+      <!-- Interactive Anchor 4: 4-Stage Anatolian Continuity Timeline -->
+      <div aria-label="아나톨리아 천사 성지 연속성 연대기">
+        <div class="sub-heading">아나톨리아 천사 숭배의 변천 4단계를 선택해 역사적·고고학적 증거를 살펴보세요</div>
+        <div class="timeline-list" role="tablist" aria-label="아나톨리아 천사 숭배 연대기 단계">
+          <button type="button" class="timeline-step is-active" data-stage="colossae" onclick="selectStage('colossae')">
+            <span class="step-era">01 · 1세기 – 363/364년</span>
+            <span class="step-title">골로새와 라오디게아 공의회</span>
+          </button>
+          <button type="button" class="timeline-step" data-stage="chonae" onclick="selectStage('chonae')">
+            <span class="step-era">02 · 4세기 – 8세기</span>
+            <span class="step-title">코네(Chonae)의 미카엘 성소</span>
+          </button>
+          <button type="button" class="timeline-step" data-stage="mantalos" onclick="selectStage('mantalos')">
+            <span class="step-era">03 · 로마 – 테오도시우스 시대</span>
+            <span class="step-title">만탈로스(아이발르)의 멘 숭배</span>
+          </button>
+          <button type="button" class="timeline-step" data-stage="germia" onclick="selectStage('germia')">
+            <span class="step-era">04 · 5세기 – 중기 비잔틴</span>
+            <span class="step-title">게르미아와 치유 물고기 연못</span>
+          </button>
+        </div>
+
+        <div id="stage-detail-panel" class="dossier-panel detail-container" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Hydrogeological & Archaeological Evidence Chart + Prose -->
+      <div class="editorial-split" style="margin-top: var(--space-xl);">
+        <div>
+          <h3>게르미아와 만탈로스의 물: 고고학과 수리지질학의 만남</h3>
+          <p>
+            『성 미카엘의 기적(Miracles of St Michael, BHG 1288e)』에는 나병(‘코끼리병’)과 각종 피부병 환자들이 연못에 들어가면 작은 물고기들이 환부를 핥아 치유한다는 기록이 전한다. 니뵈너 연구팀의 현장 수리지질학 분석은 이 전승이 실제 자연환경에 뿌리를 두고 있음을 보여주었다.
+          </p>
+          <p>
+            게르미아와 만탈로스/아이발르의 대부분 온천은 <strong>22°C에서 31°C</strong>의 미온수이며 전기전도도가 약 <strong>700 µS/cm</strong>로 얕은 냉수 지하수와 큰 차이가 없는 맑은 광천수다. 이곳에 서식하는 닥터피시(<em>Cyprinion macrostomus</em>와 <em>Garra rufa</em>)와 아나톨리아 고원의 강한 자외선(UV)이 결합하여 피부 질환 치유 효과를 냈다.
+          </p>
+          <p>
+            반면 두 유적지 중간 지점인 쿠르틀루카 메브키(Kurtluca Mevkii)의 샘은 ‘퀴퀴르텐 겐(Kükürten Gen, 유황 냄새 나는 늑대/벌레의 땅)’이라 불리는 Ca-Mg-SO₄형 유황수(TR367)이며, 일부 시추공(TR372)은 염소·철·비소 농도가 높다. 연구진은 기적 문헌에 묘사된 맑은 물고기 치유 연못이 악취 나는 황화수소 욕장과 물리적으로 분리되어 게르미아 성소에 자리했을 것으로 해석한다.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <h3>게르미아·만탈로스·쿠르틀루카 수계 수온(°C) 및 수질 분류 비교</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            니뵈너 등(2013)이 보고한 실제 계측치(온천 수온 22–31°C, 전기전도도 약 700 µS/cm)와 수질 유형 분류(TR367, TR372, TR378)만을 근거로 구성한 시각 자료입니다.
+          </p>
+          <div class="btn-row" role="group" aria-label="수리지질 자료 보기 전환">
+            <button type="button" id="btn-chart-temp" class="btn-bs is-active" onclick="updateHydroChart('temp')">보고된 온천 수온 범위 (22–31°C)</button>
+            <button type="button" id="btn-chart-chem" class="btn-bs" onclick="updateHydroChart('chem')">유적지별 수질 유형 대조표 (TR367–378)</button>
+          </div>
+          <div id="hydro-chart-wrap" class="chart-container">
+            <canvas id="hydroChart" aria-label="게르미아 및 만탈로스 온천 수온 범위 차트"></canvas>
+          </div>
+          <div id="hydro-table-wrap" class="table-wrap" style="display: none;">
+            <table class="bs-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">조사 지점 / 시료</th>
+                  <th style="width: 28%;">수질 유형 및 보고 수치</th>
+                  <th style="width: 48%;">고고학적·치유적 해석</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>만탈로스/아이발르 및 게르미아 온천</strong><br><span style="color: var(--on-surface-variant); font-size: 0.88rem;">fig. 40, 적색(Red) 유형</span></td>
+                  <td>수온 <strong>22°C–31°C</strong><br>전기전도도 약 <strong>700 µS/cm</strong></td>
+                  <td>저염분 미온수로 얕은 냉수 지하수와 전도도 차이가 근소함. 닥터피시(<em>Cyprinion macrostomus</em>, <em>Garra rufa</em>)가 서식하는 노천 치유 연못에 적합.</td>
+                </tr>
+                <tr>
+                  <td><strong>인근 얕은 냉수 지하수</strong><br><span style="color: var(--on-surface-variant); font-size: 0.88rem;">fig. 40, 청색(Blue) 유형</span></td>
+                  <td>온천보다 약간 낮은 전기전도도</td>
+                  <td>게르미아·만탈로스 온천과 화학적으로 밀접한 지역 지하수 대조군.</td>
+                </tr>
+                <tr>
+                  <td><strong>쿠르틀루카 메브키 (Kükürten Gen)</strong><br><span style="color: var(--on-surface-variant); font-size: 0.88rem;">시료 TR367</span></td>
+                  <td><strong>Ca-Mg-SO₄</strong> 형 광천수</td>
+                  <td>지명이 ‘유황 냄새 나는 늑대/벌레의 땅’을 뜻함. 성 미카엘의 맑은 물고기 연못과 분리된 악취성 황화수소 욕장 가능성 시사.</td>
+                </tr>
+                <tr>
+                  <td><strong>시추공 및 남부 구 온천</strong><br><span style="color: var(--on-surface-variant); font-size: 0.88rem;">시료 TR372, TR378</span></td>
+                  <td>TR372: 높은 <strong>Cl, Fe, As</strong> 농도<br>TR378: 복합 혼합형 수질</td>
+                  <td>유적지 남쪽 구 온천(TR378)은 여러 수질 유형이 혼합되어 있으며, 일부 시추공(TR372)은 염소·철·비소 수치가 높게 검출됨.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="schematic-caption" id="hydro-chart-note">
+            출처: Niewöhner et al. (2013), “Germia and its vicinity”, fig. 40 및 본문 수리지질학 보고(TR367, TR372, TR374, TR378).
+          </p>
+        </div>
+      </div>
+
+      <details class="bs-details">
+        <summary>
+          <span>보론 · 성 미카엘 교회의 건축 양식과 668년 아랍 침공의 흔적</span>
+          <span style="color: var(--on-surface-variant);">펼쳐보기 / 접기</span>
+        </summary>
+        <div style="padding-top: var(--space-xs);">
+          <p>
+            게르미아 네크로폴리스 중심에 자리한 성 미카엘 교회는 비잔틴에서 오스만·터키 시기까지 유지된 유일한 대형 건축물이다. 슈테판 기제(Stefan Giese)의 건축 분석에 따르면 석회암과 벽돌을 번갈아 쌓은 조적층과 벽돌 아치는 아나톨리아 토착 양식이 아니라 콘스탄티노플(집정관 스투디오스가 세운 세례자 요한 바실리카 등)의 직접적 영향력을 보여준다. 7세기 후반『시케온의 테오도르 전기』는 테오도르가 교회의 ‘카테쿠메니온(catechumenion, 나르텍스 상부 회랑)’에서 하룻밤을 묵었다고 기록한다. 한편 668년 아랍군의 아나톨리아 대원정 당시, 콘스탄티노플에서 파견된 비잔틴 군대가 전투 전 급히 묻어둔 순수 금화 보화(hoards)가 회수되지 못한 채 발굴되었으나, 게르미아의 정주와 성지 전통은 파괴 이후에도 끈질기게 존속했다.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 4: BYZANTINE ANGELOLOGY & ICONOGRAPHY -->
+    <section id="sec-iconography" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">제4부 · 비물질적 존재의 도상학과 성상 논쟁</span>
+        <h2>형체 없는 영을 어떻게 그릴 것인가?: 비잔틴의 천사 표상 역설</h2>
+        <p class="section-deck">
+          대천사 미카엘이 아나톨리아의 핵심 순례 성지로 자리 잡으면서 비잔틴 신학자와 예술가들은 근본적 딜레마에 부딪혔다. “천사는 물질도 몸도 없는 영적 존재인데, 어떻게 물감과 돌로 그 형상을 재현하고 경배의 통로로 삼을 수 있는가?”
+        </p>
+      </div>
+
+      <div class="prose-wide">
+        <p>
+          글렌 피어스(Glenn Peers)의 『미묘한 몸들(Subtle Bodies)』은 비잔틴 제국이 천사의 변덕스럽고(changeable) 잡히지 않는 본성을 시각 언어와 신학 이론 속에 어떻게 길들였는지 추적한다. 초기 비잔틴 미술에서는 불기둥과 구름으로 천사의 현현을 암시하거나(시나이 사본 1186, 『그리스도교 지형학』), 이교의 날개 달린 승리의 여신 ‘니케(Nike)’ 도상을 남성 천사로 변용했다(루브르 바르베리니 상아 이면판).
+        </p>
+        <p>
+          그러나 8–9세기 성상 파괴 논쟁이 발발하자 천사 성상은 가장 치열한 철학적 전선이 되었다. 인간과 달리 성육신하지 않은 천사에게는 물질적 원형이 없기 때문이었다. 아래 탐색기에서 비잔틴 신학과 미술이 고안한 네 가지 해법을 살펴볼 수 있다.
+        </p>
+      </div>
+
+      <!-- Interactive Anchor 5: Byzantine Iconography & Theology Matrix -->
+      <div aria-label="비잔틴 천사 표상 전략 탐색기">
+        <div class="btn-row" role="group" aria-label="비잔틴 천사 표상 전략 선택">
+          <button type="button" class="btn-bs is-active" data-icon-tab="nike" onclick="selectIconTab('nike')">
+            1. 니케에서 황실 대천사로
+          </button>
+          <button type="button" class="btn-bs" data-icon-tab="dionysius" onclick="selectIconTab('dionysius')">
+            2. 위-디오니시우스 위계론
+          </button>
+          <button type="button" class="btn-bs" data-icon-tab="iconoclasm" onclick="selectIconTab('iconoclasm')">
+            3. 성상 파괴 vs 옹호 논쟁
+          </button>
+          <button type="button" class="btn-bs" data-icon-tab="relics" onclick="selectIconTab('relics')">
+            4. 장소·흔적·성유물의 결합
+          </button>
+        </div>
+
+        <div id="iconography-panel" class="dossier-panel detail-container" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        “물질적 색채로 형체 없는 천사를 포착하려는 시도는 닮음과 불가능성 사이의 해결되지 않는 긴장을 드러낸다. 그럼에도 성상에 바치는 경의는 물질에 머물지 않고 원형으로 나아가며, 천사들 스스로도 자신들을 위한 숭배를 요구하지 않는다.”
+        <cite>글렌 피어스(Glenn Peers) 『미묘한 몸들』 — 요한 마브로푸스와 총대주교 니케포로스 분석 종합</cite>
+      </blockquote>
+
+      <!-- Synthesis Table: Millennium Arc -->
+      <h3>종합 대조표: 아나톨리아 천사 숭배와 정통 신학의 1,000년 궤적</h3>
+      <div class="table-wrap">
+        <table class="bs-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">시기</th>
+              <th style="width: 22%;">지역 및 핵심 거점</th>
+              <th style="width: 31%;">천사 숭배·표상의 양태</th>
+              <th style="width: 32%;">교회의 신학적·제도적 대응</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1세기 중엽</strong></td>
+              <td>브루기아 골로새 · 라오디게아</td>
+              <td>유대 묵시·금욕 규례와 이방 <span class="latin-caps">στοιχεῖα</span> 호명, 신비 환상(<span class="latin-caps">ἐμβατεύων</span>) 혼합</td>
+              <td>바울의 반박(골 2:18–19): 그리스도가 머리이자 충만(<span class="latin-caps">πλήρωμα</span>)이심을 선포</td>
+            </tr>
+            <tr>
+              <td><strong>4세기 후반</strong></td>
+              <td>라오디게아 · 브루기아 · 피시디아</td>
+              <td>은밀한 집회에서 천사들의 이름을 부르며 보호·치유 기원</td>
+              <td>라오디게아 공의회 제35조(363/364년): ‘숨은 우상 숭배’로 공식 금지</td>
+            </tr>
+            <tr>
+              <td><strong>5–7세기</strong></td>
+              <td>게르미아(구 만탈로스) · 코네 · 후아르테</td>
+              <td>이교 치유 신(멘 등) 및 샘물 전통을 흡수한 성 미카엘 치유 순례 성지(닥터피시 연못, 구빈원)</td>
+              <td>성유물 안치, 기적 설화를 통한 정통화, 스투디오스 등 황실·수도원 후원</td>
+            </tr>
+            <tr>
+              <td><strong>8–9세기 이후</strong></td>
+              <td>콘스탄티노플 · 소아시아 전역</td>
+              <td>성상 도상학(날개, 구체, 머리띠, 황실 복식) 및 코네 기적 이야기 개작</td>
+              <td>위-디오니시우스 체계와 니케포로스·다마스쿠스 요한의 성상 옹호(경배와 공경의 분리)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="sources-footer">
+      <div class="sub-heading">출처 및 연구 문헌 안내</div>
+      <p style="margin-bottom: var(--space-sm);">
+        본 인터랙티브 내러티브는 제공된 다음 학술 연구, 고고학 조사 보고, 성서 주석 및 교부 문헌 자료만을 바탕으로 구성되었습니다.
+      </p>
+      <ul class="sources-list">
+        <li>Philipp Niewöhner et al., “Bronze Age höyüks, Iron Age hilltop forts, Roman poleis and Byzantine pilgrimage in Germia and its vicinity” (<em>Anatolian Studies</em> 63, 2013)</li>
+        <li>Glenn Peers, <em>Subtle Bodies: Representing Angels in Byzantium</em> (University of California Press, 2001)</li>
+        <li>Clinton E. Arnold, <em>The Colossian Syncretism: The Interface Between Christianity and Folk Belief at Colossae</em> (Mohr Siebeck, 1995)</li>
+        <li>R. Cline, <em>Ancient Angels: Conceptualising Angeloi in the Roman Empire</em> (Brill, 2011; Kendra Eshleman 서평 포함)</li>
+        <li>R. H. Charles (trans.), <em>The Book of Jubilees</em> (희년서 영문 번역 및 주석)</li>
+        <li>David B. Sloan, “The main problem Paul is addressing is the danger that the Colossians would be taken captive by philosophy and empty deceit”</li>
+        <li>Kerry M. Hull, “Two Case Studies on the Development of the Concept of Religion” (<em>Religious Educator</em> 17/1, 2016)</li>
+        <li>성서 주석 및 문헌 연구: Meyer’s NT Commentary, Pulpit Commentary, Ellicott, Barnes, Precept Austin (Col 2:18–19), Eastern Orthodox Bible 서론, Strong’s Lexicon (καταβραβεύω), 골로새서 2장 18절 천사 숭배 한국어 연구 자료</li>
+      </ul>
+    </footer>
+  </div>
+
+  <script>
+    // Defensive JS: template literals for all strings, hoisted function declarations, null guards
+
+    const CLAUSE_DATA = {
+      katabrabeuo: {
+        tag: `구문 ① · 경기장 심판의 은유 (신약 유일 용례)`,
+        greek: `μηδεὶς ὑμᾶς καταβραβευέτω`,
+        translit: `mēdeis hymas katabrabeuetō`,
+        korean: `“아무도 너희의 상을 빼앗아 실격시키지 못하게 하라”`,
+        analysis: `동사 καταβραβεύω(카타브라베우오)는 신약 전체에서 골로새서 2장 18절에만 등장한다(Strong's 2603). 고대 그리스 경기장에서 상(βραβεῖον)을 수여하는 심판관(βραβεύς)이 편파적 판정으로 선수를 실격시키는 행위를 뜻한다. 접두사 κατά(‘반대하여’)가 적대적 판정을 강조한다.`,
+        implication: `거짓 교사들은 율법적 음식·절기·안식일 규례(2:16)와 천사 중보를 따르지 않는 골로새 신자들에게 ‘현재의 신앙 상태로는 하늘의 상급(골 1:5)을 놓칠 것’이라며 영적 자격 박탈을 선언하려 했다. 바울은 그리스도 밖의 어떤 인간 심판관에게도 판정권을 내주지 말라고 경고한다.`
+      },
+      tapeinophrosyne: {
+        tag: `구문 ② · 경건으로 위장된 자기 비하`,
+        greek: `θέλων ἐν ταπεινοφροσύνῃ`,
+        translit: `thelōn en tapeinophrosynē`,
+        korean: `“억지 겸손(자기 비하)을 즐겨 주장하며”`,
+        analysis: `‘θέλων ἐν’은 칠십인역(LXX)에 자주 나타나는 셈어적 관용구로 ‘~을 기뻐하다, 고집하다’를 뜻한다. 명사 ταπεινοφροσύνη는 바울 서신(빌 2:3; 골 3:12)에서 원래 그리스도인의 참된 겸손을 뜻하지만, 여기서는 23절의 ‘자의적 숭배(ἐθελοθρησκεία)·몸을 괴롭게 함’과 연결되어 외식적 금욕을 가리킨다.`,
+        implication: `번역본마다 차이를 보이는 지점이다(ESV ‘금욕주의’, NASB ‘자기 비하’, NIV84 ‘거짓 겸손’, NIV11 ‘경건한 자기 부인’). 테오도레투스의 증언처럼, 이들은 “하나님은 너무 크시고 인간은 너무 비천하므로 그리스도나 하나님께 직접 나아갈 수 없고 천사의 중보가 필요하다”는 교묘한 겸손을 내세웠다.`
+      },
+      threskeia: {
+        tag: `구문 ③ · 핵심 논쟁 구절`,
+        greek: `καὶ θρησκείᾳ τῶν ἀγγέλων`,
+        translit: `kai thrēskeia tōn angelōn`,
+        korean: `“그리고 천사들의 숭배(천사 숭배)로”`,
+        analysis: `명사 θρησκεία(트레스케이아)는 신약에서 행 26:5, 약 1:26–27과 본절 단 세 곳에만 쓰이며 외적 의식·예배·종교 관행을 뜻한다. 핵심은 τῶν ἀγγέλων(‘천사들의’)이라는 속격의 문법적 역할이 ‘천사를 향한 경배(목적격)’인지 ‘천사가 드리는 경배(주격)’인지에 있다.`,
+        implication: `전통적·언어학적 다수설(클린턴 아놀드 등)은 목적격 속격(‘천사들을 숭배/호명함’)을 지지하며, 바울이 앞뒤 문맥(1:16; 2:10, 15)에서 그리스도의 천사·영적 권세 초월성을 집요하게 강조한 이유를 가장 잘 설명한다. 반면 프레드 프랜시스 등은 주격 속격(‘천사들의 천상 예배에 참여함’)으로 해석한다.`
+      },
+      embateuon: {
+        tag: `구문 ④ · 밀의종교 입문과 사본 변이`,
+        greek: `ἃ [μὴ] ἑώρακεν ἐμβατεύων`,
+        translit: `ha [mē] heōraken embateuōn`,
+        korean: `“자기가 본 것(또는 보지 못한 것)에 발을 들여놓아”`,
+        analysis: `동사 ἐμβατεύω(엠바테우오)는 신약 유일 용례로, 원래 땅이나 도시에 ‘발을 디디다, 진입하다’라는 뜻이나 소아시아 클라로스(Claros) 아폴론 신전 비문 등에서 밀의종교 입문자(initiate)가 내소(adytum)에 들어가 신비 환상을 체험하는 전문 용어로 확인된다.`,
+        implication: `초기 사본에서는 부정어 μὴ/οὐ(‘않은’)가 없는 ‘그 본 것(ἃ ἑώρακεν)’이 우세하다. 바울은 거짓 교사들이 자랑하는 밀의적 환상 체험 용어를 비꼬며, 그들이 보았다고 자부하는 감각적 환상에 안주한 채 보이지 않는 ‘머리이신 그리스도’(2:19)를 놓치고 있다고 비판한다.`
+      },
+      phusioumenos: {
+        tag: `구문 ⑤ · 거짓 겸손 뒤에 숨은 육신의 교만`,
+        greek: `εἰκῇ φυσιούμενος ὑπὸ τοῦ νοὸς τῆς σαρκὸς αὐτοῦ`,
+        translit: `eikē phusioumenos hypo tou noos tēs sarkos autou`,
+        korean: `“그 육신의 생각에 의해 아무 이유 없이 우쭐대며”`,
+        analysis: `부사 εἰκῇ는 ‘헛되이, 까닭 없이’라는 뜻이며, φυσιόω는 ‘바람을 불어넣다, 교만하게 부풀리다’를 의미한다. 앞선 ‘스스로 겸손함(자기 비하)’과 극명한 아이러니를 이룬다.`,
+        implication: `금식과 천사 환상을 앞세워 극도의 영적 겸손을 표방하지만, 실제로는 성령이 아닌 타락한 ‘육신의 생각(νοῦς τῆς σαρκός)’이 그들을 부풀리고 있다. 바울은 자기 부인처럼 보이는 금욕이 오히려 영적 우월감을 과시하는 자기 홍보의 도구가 되었음을 폭로한다.`
+      }
+    };
+
+    const GENITIVE_MODELS = {
+      objective: {
+        leftTitle: `독법 A: 목적격 속격 (“천사를 대상으로 한 숭배”)`,
+        leftBody: `
+          <p><strong>문법과 전통적 합의:</strong> <span class="latin-caps">θρησκεία τῶν ἀγγέλων</span>에서 ‘천사들’을 행위의 대상으로 본다. 크리소스토무스, 테오도레투스 등 고대 교부들과 현대의 클린턴 아놀드(Clinton Arnold)가 지지하는 전통적 해석이다.</p>
+          <p><strong>역사적 실체 (민속 주술과 중보 호명):</strong> 1세기 소아시아의 주술 텍스트와 비문에는 운명(fate)과 적대적 영들로부터 보호받기 위해 천사들의 비밀 이름을 암송하며 호명하는 관행이 널리 퍼져 있었다. 당시 사람들은 야훼와 유대 천사들을 이방의 중보 영들과 섞어 ‘실용적 보호’를 구했다.</p>
+        `,
+        rightTitle: `왜 이 독법이 골로새서 전체 구조와 부합하는가?`,
+        rightBody: `
+          <p><strong>그리스도의 절대적 우위 강조:</strong> 바울은 1장 16절(보이지 않는 권세들의 창조자), 2장 10절(모든 통치자와 권세의 머리), 2장 15절(통치자들과 권세들을 무장 해제하심)을 통해 천사적 존재들에 대한 그리스도의 압도적 우위를 반복해서 논증한다.</p>
+          <p><strong>후대 브루기아 교회의 증언:</strong> 4세기 라오디게아 공의회 제35조가 “천사의 이름을 부르는 것”을 금지했고, 테오도레투스가 브루기아에 성 미카엘 기도소가 난립한 현상을 골로새서 2장 18절의 직접적 후속 문제로 지목했다는 사실이 이 독법을 강하게 뒷받침한다.</p>
+        `
+      },
+      subjective: {
+        leftTitle: `독법 B: 주격 속격 (“천사들이 하나님께 드리는 예배”)`,
+        leftBody: `
+          <p><strong>유대 묵시문학적 접근:</strong> 프레드 프랜시스(Fred Francis)와 제임스 던(James Dunn) 등이 제기한 대안적 해석이다. 엄격한 율법과 안식일을 지키는 유대 경건파가 천사를 신처럼 숭배했을 리 없다는 전제에서 출발한다.</p>
+          <p><strong>천상 전례 참여 모델:</strong> 당시 유대 묵시문학과 신비주의(에녹서, 쿰란의 안식일 번제 노래, 희년서 등)에는 금식과 정결 예식을 통해 천상 세계의 환상을 보고, 천사들이 하나님 앞에서 드리는 예배에 동참하거나 그 경건한 태도를 모방하려는 열망이 존재했다.</p>
+        `,
+        rightTitle: `해석의 한계와 한국어·신약 연구의 종합 평가`,
+        rightBody: `
+          <p><strong>언어적·문맥적 반론:</strong> 고대 유대 문헌에서 인간이 천상의 예배를 관찰하는 경우는 있어도, 짧은 구절인 ‘천사들의 예배’만으로 독자들이 ‘천사의 예배에 인간이 참여함’을 즉각 이해하기는 어렵다는 반론이 크다.</p>
+          <p><strong>균형 잡힌 시각:</strong> 골로새 교회의 실상은 단일 모델로 환원하기 어렵다. 유대 묵시적 환상 체험(주격적 요소)과 브루기아 토착의 영적 중보 호명(목적격적 요소)이 서로 영향을 주고받았으며, 핵심은 두 경우 모두 <em>그리스도만으로 충분하다</em>는 복음을 훼손했다는 점에 있다.</p>
+        `
+      },
+      manuscript: {
+        leftTitle: `사본 A: 부정어 없음 (ἃ ἑώρακεν — “그가 본 것”)`,
+        leftBody: `
+          <p><strong>사본 및 교부 지지:</strong> 가장 오래된 그리스어 사본들과 루시퍼(Lucifer), 이레나이우스, 몹수에스티아의 테오도루스, 크리소스토무스, 테오도레투스, 다마스쿠스의 요한이 부정어 없는 독법을 지지하며, 고대 라틴역 일부와 멤피스 콥트어역(2세기경), 오리게네스(일부 인용) 등도 이 계열의 흔적을 보인다.</p>
+          <p><strong>해석:</strong> 거짓 교사가 환상이나 자연·마술적 현상을 실제로 보았다고 주장하며 “내가 본 환상에 발을 디뎠다”고 자랑하는 모습을 바울이 그대로 인용해 조롱하는 구문이다. 믿음이 아닌 ‘감각으로 본 것’에 의지하는 육신적 태도를 겨냥한다.</p>
+        `,
+        rightTitle: `사본 B: 부정어 삽입 (ἃ μὴ/οὐχ ἑώρακεν — “보지 못한 것”)`,
+        rightBody: `
+          <p><strong>사본 및 번역 지지:</strong> 다수의 전통 본문 사본(Traditional Text)과 라틴 불가타(Vulgate), 시리아어역, 고트어·조지아어·아르메니아어역 등이 부정어를 포함한다. 히에로니무스(제롬)와 아우구스티누스는 두 이독을 모두 언급했고, 한글 개역 계열 번역의 변천에도 이 사본 차이가 반영되어 있다.</p>
+          <p><strong>본문 비평의 결론:</strong> 초기 필사가들이 문맥을 쉽게 풀기 위해 부정어를 덧붙였을 가능성이 높다. 어느 쪽을 택하든, 거짓 교사가 검증 불가능한 주관적 환상 체험을 내세워 교만해졌다는 바울의 비판 의도는 동일하다.</p>
+        `
+      }
+    };
+
+    const SYNCRETISM_ITEMS = [
+      {
+        cat: `jewish`,
+        catLabel: `유대 묵시·율법`,
+        practice: `<strong>안식일·월삭·음식 규례와 『희년서』 천사론</strong><br>금욕적 음식 절제, 새 달(월삭) 및 안식일 준수. 『희년서』는 두 상위 천사 계급이 안식일을 지킨다고 서술하며(2장), 타락한 천사(감시자)의 심판과(5장) 수호천사 관념을 발전시켰다.`,
+        response: `바울은 율법적 절기와 안식일이 “장래 일의 그림자(σκιά)”일 뿐이며 “몸(실체, σῶμα)은 그리스도의 것”(골 2:17)이라고 선언한다. 유대교의 천사 관심 자체와 천사 경배는 구분되지만, 이를 구원의 조건으로 강요할 수 없다.`
+      },
+      {
+        cat: `pagan`,
+        catLabel: `브루기아·헬라 이방`,
+        practice: `<strong>밀의종교 입문(ἐμβατεύω)과 클라로스 아폴론·이시스·미트라스</strong><br>금식과 의례적 정결, 감각 차단이나 황홀경을 통해 신적 환상을 체험하는 입문 의식. 소아시아 클라로스 신전 비문에서 ἐμβατεύω가 입문 용어로 사용되었다.`,
+        response: `바울은 거짓 교사들의 입문 어휘인 ἐμβατεύων(골 2:18)을 역이용해, 그들의 환상 체험이 하늘의 지혜가 아니라 ‘육신의 생각에서 나온 헛된 과장’임을 폭로한다.`
+      },
+      {
+        cat: `pagan`,
+        catLabel: `브루기아·헬라 이방`,
+        practice: `<strong>토착 신앙(멘, 키벨레, 헤카테)과 스톡케이아(στοιχεῖα)</strong><br>브루기아의 달의 신 멘(Men), 대모신 키벨레·아티스, 주술의 여신 헤카테 신앙 및 별과 원소를 다스리는 정령(stoicheia)으로부터 운명과 재앙을 피하려 천사 이름을 호명한 민속 주술.`,
+        response: `“너희가 그리스도와 함께 세상의 초등학문(stoicheia)에서 죽었거늘”(골 2:20). 그리스도께서는 십자가에서 모든 통치자들과 권세들의 무장을 해제하고 개선 행진으로 구경거리로 삼으셨다(2:15).`
+      },
+      {
+        cat: `paul`,
+        catLabel: `바울의 역전 용어`,
+        practice: `<strong>비밀(μυστήριον)과 지혜·지식(σοφία / γνῶσις)</strong><br>후대 2–3세기 영지주의에서도 극대화된 것처럼, 소수 엘리트 입문자만 비밀 지식을 소유한다는 배타적 우월감.`,
+        response: `바울은 하나님의 비밀(μυστήριον)을 소수에게 감춰진 비의가 아니라 모든 이방인에게 공개된 ‘그리스도 자신’(골 1:27; 2:2–3)으로 재정의하며, 그 안에 지혜와 지식의 모든 보화가 감추어져 있다고 선포한다.`
+      },
+      {
+        cat: `paul`,
+        catLabel: `바울의 역전 용어`,
+        practice: `<strong>충만(πλήρωμα)과 머리(κεφαλή)</strong><br>거짓 교사들이 신성과 인간 사이를 채우는 다단계 천사·영적 중보자 체계를 상정해 그리스도의 충분성을 약화시킴.`,
+        response: `“그 안에는 신성의 모든 충만(πλήρωμα)이 육체로 거하시고”(2:9). 그리스도는 창조의 맏이이자 모든 권세의 머리(κεφαλή)이시므로, 천사 중보나 고행(2:23)을 덧붙일 필요가 전혀 없다.`
+      }
+    ];
+
+    const STAGE_DATA = {
+      colossae: {
+        tag: `제1단계 · 1세기 중엽 – 363/364년`,
+        title: `바울의 경고에서 라오디게아 공의회 제35조의 공식 금지령까지`,
+        leftHeading: `문헌 및 공의회 기록`,
+        leftText: `골로새서 2장 18절 이후에도 리코스 계곡과 브루기아 일대의 천사 경배는 근절되지 않았다. 363/364년 골로새 이웃 도시 라오디게아에서 열린 교회 공의회는 제35조 법령을 통해 “그리스도인은 하나님의 교회를 떠나 천사들을 호명하고 집회를 열어서는 안 된다”고 엄격히 금하며, 이를 “우리 주 예수 그리스도를 버리고 우상 숭배에 빠지는 은밀한 배교”로 규정했다.`,
+        rightHeading: `역사적 의미`,
+        rightText: `4세기 후반의 공의회 법령은 사도 바울이 경고했던 천사 중보 신앙이 단지 일시적 소동이 아니라 300년 이상 소아시아 기독교 공동체 내부에 뿌리내린 끈질긴 지역 관행이었음을 입증한다. 그러나 법적 금지령만으로는 민중의 치유와 보호 욕구를 대체할 수 없었다.`
+      },
+      chonae: {
+        tag: `제2단계 · 4세기 – 8세기 재편`,
+        title: `코네(Chonae): 이교 치유 샘물에서 대천사 미카엘의 기적 성지로`,
+        leftHeading: `테오도레투스의 증언과 성지 전승`,
+        leftText: `5세기 테오도레투스는 브루기아와 피시디아에 여전히 천사 숭배의 병폐가 남아 “거룩한 미카엘의 기도소들이 도처에 보인다”고 기록했다(그의 주석에 붙은 고대 주해는 이 곳이 바로 골로새·코네임을 명시한다). 8세기에 재편집된 『코네에서 대천사 미카엘이 행하신 기적 이야기』는 성소 관리인 아키푸스(Archippus)의 금욕과 기도에 응답해 미카엘이 바위를 갈라 홍수를 막고 치유의 샘을 보존한 서사를 전한다.`,
+        rightHeading: `종교사적 변용`,
+        rightText: `현대 학계(클라인, 토네만 등)는 코네의 미카엘 치유 샘이 같은 장소의 고대 이교 ‘천사(angelos)’ 또는 샘물 신앙에서 기원했을 가능성을 지적한다. 코네 기적 문헌은 성상(icon) 대신 구약의 선지자 모델과 거룩한 수도자 아키푸스의 윤리적 경건을 강조함으로써 비잔틴 성상 파괴 시대의 정서와도 조응했다.`
+      },
+      mantalos: {
+        tag: `제3단계 · 로마 제정 – 테오도시우스 시대`,
+        title: `만탈로스(아이발르): 달의 신 ‘멘(Men)’ 치유 숭배와 지명의 개명`,
+        leftHeading: `고고학적 비문과 영토의 재해석`,
+        leftText: `아나톨리아 고원(갈라티아와 브루기아의 문화적 접경)의 아이발르(Ayvalı)에서 달의 신 멘(Men)에게 바쳐진 봉헌 석비 3기가 새롭게 확인되었다. 니뵈너 연구팀은 스테파누스 비잔티우스가 언급한 브루기아의 폴리스 ‘만탈로스(Μάνταλος)’가 150km 이상 떨어진 셰이할리(Şeyhali)가 아니라 바로 이곳 아이발르일 가능성을 제기한다.`,
+        rightHeading: `기독교화와 지명 변경`,
+        rightText: `테오도시우스 시대에 기독교가 확고히 자리 잡자, 만탈로스/아이발르에 뿌리내렸던 이교 신 ‘멘’의 오랜 치유 전통은 교회에 당혹스러운 유산이 되었다. 연구진은 이 이교적 연상을 지우기 위해 정착지의 이름이 ‘게르미아(Germia)’로 개명되고 치유 전통이 대천사 미카엘로 전환되었을 것으로 분석한다.`
+      },
+      germia: {
+        tag: `제4단계 · 5세기 – 중기 비잔틴`,
+        title: `게르미아(“대천사들”): 스투디오스의 대성당과 닥터피시 치유 연못`,
+        leftHeading: `황실 후원과 치유의 사회 복지 시설`,
+        leftText: `『시케온의 테오도르 전기』는 “온 땅이 게르미아를 복수형인 ‘대천사들(the Archangels)’이라 부른다”고 기록했는데, 이는 단일 ‘대천사 교회’ 이전에 복수의 이교 천사/정령 숭배 전통이 있었음을 시사한다. 콘스탄티노플의 집정관 스투디오스(Studios)는 이곳에 대성당뿐 아니라 병원(hospitals)과 양로원, 순례자 숙소(hospices)를 세웠고, 성모 마리아 수도원 등이 뒤따랐다.`,
+        rightHeading: `기적의 물고기 치유 (BHG 1288e)`,
+        rightText: `『성 미카엘의 기적』은 환자들이 연못에 들어가면 작은 물고기들이 몸을 치료해 주어 나병(‘코끼리병’)과 오그라든 손발이 회복된다고 묘사한다. 22–31°C의 온천수에 서식하는 닥터피시(Cyprinion macrostomus, Garra rufa)와 고원 지대의 강한 자외선이 결합한 실제 온천 치료 환경이었다.`
+      }
+    };
+
+    const ICONOGRAPHY_DATA = {
+      nike: {
+        tag: `도상학적 전이 · 5–6세기`,
+        title: `이교의 ‘니케(Nike)’에서 튜닉과 황실 복식을 입은 대천사로`,
+        col1Title: `성과 복장을 통한 정체성 구분`,
+        col1Body: `초기 기독교 미술은 날개 달린 형상을 빌려오면서 이교의 승리의 여신 ‘니케’와 그리스도의 천사를 의도적으로 구별했다. 파리 루브르 소장 5세기 말–6세기 초 <strong>바르베리니 상아 이면판(Barberini Diptych)</strong>에서는 하단에 키톤을 입은 여성 니케가 황제를 보좌하는 반면, 상단에서는 튜닉과 팔리움(pallium)을 걸친 두 명의 <em>남성</em> 날개 인물(천사)이 수염 없는 그리스도의 원형 메달리온을 받들고 있다.`,
+        col2Title: `제국의 대변자이자 영적 안내자`,
+        col2Body: `이교의 니케가 세속적 승리를 찬양했다면, 기독교의 천사는 궁정 의복과 황실 문양(로로스 등)을 착용함으로써 우주의 최고 통치자이신 그리스도 앞에 선 천상 궁정의 고위 신하로 자리매김했다. 이는 성경 속 모호한 발현(구름, 불기둥, 네 얼굴의 생물)을 이해 가능한 인간형(anthropomorphism)으로 번역한 결과였다.`
+      },
+      dionysius: {
+        tag: `신학적 체계화 · 6세기 이후`,
+        title: `위-디오니시우스의 천상 위계론과 ‘무지의 어둠’`,
+        col1Title: `3중 9계급의 엄격한 질서`,
+        col1Body: `6세기 이후 비잔틴 천사론의 뼈대를 세운 위-디오니시우스(Pseudo-Dionysius)는 천사를 본질적으로 몸이 없고 비물질적이며 불멸하는 영적 지성체로 보았다. 그는 천상 계급을 세 개의 삼위 그룹(세라핌·케루빔·좌품 / 주권·역량·권능 / 통치·대천사·천사)으로 나누고, 오직 최하위인 <strong>대천사와 천사만이 인간과 직접 접촉</strong>한다고 규정했다.`,
+        col2Title: `상징 해석의 필연성과 한계`,
+        col2Body: `이사야 6:6에서 세라핌이 선지자에게 직접 나타난 성서 본문이 자신의 위계 체계와 충돌하자, 위-디오니시우스는 그 세라핌이 사실은 ‘세라핌의 상징적 형태로 나타난 하위 천사’라는 상징 해석을 제시했다. 그는 인간의 지성으로는 신성과 천사를 온전히 파악할 수 없으며 오직 ‘신비로운 무지의 어둠’을 통과한 개인적 관조로만 접근할 수 있다고 강조했다.`
+      },
+      iconoclasm: {
+        tag: `철학적 충돌 · 8–9세기 성상 논쟁`,
+        title: `“형체 없는 영을 물감으로 가둘 수 있는가?” — 성상 파괴 vs 성상 옹호`,
+        col1Title: `성상 파괴론자의 논리 (콘스탄티누스 5세·에피파니우스)`,
+        col1Body: `황제 콘스탄티누스 5세는 그리스도와 달리 육신을 취하지 않은 비물질적·무형적 천사를 물질로 그려 예배에 쓰는 것이 도대체 무슨 신학적 효용이 있는지 날카롭게 추궁했다. 르네 마그리트의 ‘이것은 파이프가 아니다’처럼, 형상과 실제 천사 본질 사이의 괴리를 문제 삼은 것이다.`,
+        col2Title: `성상 옹호론자의 방어 (다마스쿠스의 요한·니케포로스)`,
+        col2Body: `다마스쿠스의 요한은 하나님 자신이 출애굽기에서 브살렐을 시켜 금으로 법궤 위의 그룹(케루빔) 형상을 만들게 하셨음을 인용하며, 천사 역시 인간에 비해서만 비물질적일 뿐 오직 하나님만이 절대적 무형이라고 반박했다. 총대주교 니케포로스는 “성상에 바치는 공경은 물질에 머물지 않고 원형으로 건너가며, 천사 자신도 숭배를 요구하지 않는다”며 우상 숭배 비판을 물리쳤다.`
+      },
+      relics: {
+        tag: `순례 현장의 균형 · 아나톨리아와 시리아`,
+        title: `보이지 않는 대천사를 땅에 묶는 법: 장소·기적·성유물`,
+        col1Title: `과도한 천사 숭배를 제어하는 성유물`,
+        col1Body: `모호한 전승을 지닌 천사 숭배가 이단적 과잉으로 흐르지 않도록 정통성을 부여하기 위해, 순례 성소들은 순교자 성인들의 성유물(relics)을 천사 교회에 안치했다. 시리아 후아르테(Huarte)의 5세기 성 미카엘 교회(Michaelion)에 지하 성유물실이 증축된 사례가 대표적이다.`,
+        col2Title: `자연 지형에 새긴 물리적 표징`,
+        col2Body: `남부 이탈리아 몬테 가르가노(Monte Gargano)의 동굴 흔적이나 브루기아 코네의 갈라진 바위 계곡, 그리고 프셀루스(Michael Psellus)가 묘사한 소아시아 미카엘 성소의 치유와 축제(panegyris)처럼, 기적 서사들은 바람이나 불처럼 붙잡기 힘든 대천사의 임재를 특정 지형과 치유 연못에 각인시켜 순례자들의 믿음을 붙들어 매었다.`
+      }
+    };
+
+    let hydroChartInstance = null;
+
+    function selectClause(key) {
+      const data = CLAUSE_DATA[key];
+      const panel = document.getElementById('clause-detail-panel');
+      if (!data || !panel) return;
+
+      const btns = document.querySelectorAll('.clause-btn');
+      btns.forEach(function (b) {
+        if (b.dataset.clause === key) {
+          b.classList.add('is-active');
+        } else {
+          b.classList.remove('is-active');
+        }
+      });
+
+      panel.innerHTML = `
+        <span class="tag-panel">${data.tag}</span>
+        <h3 style="margin-bottom: var(--space-xs);">${data.korean}</h3>
+        <div style="font-family: 'Source Serif 4', serif; font-size: 1.05rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+          <strong style="color: var(--on-surface);">${data.greek}</strong> (${data.translit})
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="sub-heading">어휘 및 문법 분석</div>
+            <p style="margin-bottom: 0;">${data.analysis}</p>
+          </div>
+          <div>
+            <div class="sub-heading">해석사적·신학적 함의</div>
+            <p style="margin-bottom: 0;">${data.implication}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function setGenitiveModel(mode) {
+      const data = GENITIVE_MODELS[mode];
+      const out = document.getElementById('genitive-model-output');
+      if (!data || !out) return;
+
+      const ids = {
+        objective: 'btn-model-obj',
+        subjective: 'btn-model-subj',
+        manuscript: 'btn-model-mss'
+      };
+      Object.keys(ids).forEach(function (k) {
+        const btn = document.getElementById(ids[k]);
+        if (!btn) return;
+        if (k === mode) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      out.innerHTML = `
+        <div>
+          <h4 style="font-size: 1.12rem; margin-bottom: var(--space-sm); color: var(--primary);">${data.leftTitle}</h4>
+          ${data.leftBody}
+        </div>
+        <div>
+          <h4 style="font-size: 1.12rem; margin-bottom: var(--space-sm); color: var(--secondary);">${data.rightTitle}</h4>
+          ${data.rightBody}
+        </div>
+      `;
+    }
+
+    function filterSyncretism(cat) {
+      const tbody = document.getElementById('syncretism-tbody');
+      if (!tbody) return;
+
+      const btns = document.querySelectorAll('[data-syn-filter]');
+      btns.forEach(function (b) {
+        if (b.dataset.synFilter === cat) {
+          b.classList.add('is-active');
+        } else {
+          b.classList.remove('is-active');
+        }
+      });
+
+      const filtered = cat === 'all'
+        ? SYNCRETISM_ITEMS
+        : SYNCRETISM_ITEMS.filter(function (item) { return item.cat === cat; });
+
+      tbody.innerHTML = filtered.map(function (item) {
+        const colorVar = item.cat === 'paul' ? 'var(--secondary)' : (item.cat === 'jewish' ? 'var(--tertiary)' : 'var(--primary)');
+        return `
+          <tr>
+            <td><strong style="font-family: var(--font-label); font-size: var(--label-size); color: ${colorVar};">${item.catLabel}</strong></td>
+            <td>${item.practice}</td>
+            <td>${item.response}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function selectStage(stageKey) {
+      const data = STAGE_DATA[stageKey];
+      const panel = document.getElementById('stage-detail-panel');
+      if (!data || !panel) return;
+
+      const steps = document.querySelectorAll('.timeline-step');
+      steps.forEach(function (s) {
+        if (s.dataset.stage === stageKey) {
+          s.classList.add('is-active');
+        } else {
+          s.classList.remove('is-active');
+        }
+      });
+
+      panel.innerHTML = `
+        <span class="tag-panel">${data.tag}</span>
+        <h3>${data.title}</h3>
+        <div class="detail-grid">
+          <div>
+            <div class="sub-heading">${data.leftHeading}</div>
+            <p style="margin-bottom: 0;">${data.leftText}</p>
+          </div>
+          <div>
+            <div class="sub-heading">${data.rightHeading}</div>
+            <p style="margin-bottom: 0;">${data.rightText}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectIconTab(tabKey) {
+      const data = ICONOGRAPHY_DATA[tabKey];
+      const panel = document.getElementById('iconography-panel');
+      if (!data || !panel) return;
+
+      const btns = document.querySelectorAll('[data-icon-tab]');
+      btns.forEach(function (b) {
+        if (b.dataset.iconTab === tabKey) {
+          b.classList.add('is-active');
+        } else {
+          b.classList.remove('is-active');
+        }
+      });
+
+      panel.innerHTML = `
+        <span class="tag-panel">${data.tag}</span>
+        <h3>${data.title}</h3>
+        <div class="detail-grid">
+          <div>
+            <div class="sub-heading">${data.col1Title}</div>
+            <p style="margin-bottom: 0;">${data.col1Body}</p>
+          </div>
+          <div>
+            <div class="sub-heading">${data.col2Title}</div>
+            <p style="margin-bottom: 0;">${data.col2Body}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function updateHydroChart(mode) {
+      const canvas = document.getElementById('hydroChart');
+      const chartWrap = document.getElementById('hydro-chart-wrap');
+      const tableWrap = document.getElementById('hydro-table-wrap');
+      const note = document.getElementById('hydro-chart-note');
+      const btnTemp = document.getElementById('btn-chart-temp');
+      const btnChem = document.getElementById('btn-chart-chem');
+      if (!canvas) return;
+
+      if (btnTemp && btnChem) {
+        if (mode === 'temp') {
+          btnTemp.classList.add('is-active');
+          btnChem.classList.remove('is-active');
+        } else {
+          btnChem.classList.add('is-active');
+          btnTemp.classList.remove('is-active');
+        }
+      }
+
+      if (mode === 'chem') {
+        if (chartWrap) chartWrap.style.display = 'none';
+        if (tableWrap) tableWrap.style.display = 'block';
+        if (note) {
+          note.textContent = `출처: Niewöhner et al. (2013). 게르미아/만탈로스 온천은 약 700 µS/cm의 저염분 온천수인 반면, 쿠르틀루카(TR367)는 Ca-Mg-SO₄형 유황수, 시추공 TR372는 고농도 Cl·Fe·As 특성을 보인다.`;
+        }
+        return;
+      }
+
+      if (chartWrap) chartWrap.style.display = 'block';
+      if (tableWrap) tableWrap.style.display = 'none';
+      if (typeof Chart === 'undefined') return;
+
+      const cPrimary = getCssToken('--data-1');
+      const cTeal = getCssToken('--data-2');
+      const cInk = getCssToken('--on-surface');
+      const cMuted = getCssToken('--on-surface-variant');
+      const cGrid = getCssToken('--outline-variant');
+
+      if (hydroChartInstance) {
+        hydroChartInstance.destroy();
+      }
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (note) {
+        note.textContent = `출처: Niewöhner et al. (2013), “Germia and its vicinity”, fig. 40. 만탈로스/아이발르 및 게르미아 대부분 온천의 실제 보고 수온 대역(22°C–31°C)을 최저·최고 경계로 표시했다.`;
+      }
+
+      hydroChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            '만탈로스/아이발르 · 게르미아 온천 최저 수온',
+            '만탈로스/아이발르 · 게르미아 온천 최고 수온',
+            '보고된 수온 대역폭 (22–31°C)'
+          ],
+          datasets: [{
+            label: '보고 수온 (°C)',
+            data: [
+              [0, 22],
+              [0, 31],
+              [22, 31]
+            ],
+            backgroundColor: [cTeal, cPrimary, cPrimary],
+            borderRadius: 0,
+            barPercentage: 0.52
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  const raw = context.raw;
+                  if (Array.isArray(raw)) {
+                    return raw[0] === 0 ? `${raw[1]}°C` : `${raw[0]}°C – ${raw[1]}°C (9°C 대역폭)`;
+                  }
+                  return `${context.parsed.x}°C`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 35,
+              grid: { color: cGrid },
+              border: { color: cInk },
+              ticks: {
+                color: cMuted,
+                callback: function (v) { return v + '°C'; },
+                font: { family: getCssToken('--font-label'), size: 11 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { family: getCssToken('--font-label'), size: 12, weight: '700' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function initReveals() {
+      const items = document.querySelectorAll('.reveal');
+      if (!items.length) return;
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectClause('katabrabeuo');
+      setGenitiveModel('objective');
+      filterSyncretism('all');
+      selectStage('colossae');
+      selectIconTab('nike');
+      updateHydroChart('temp');
+      initReveals();
+    });
+  </script>
+</body>
+</html>
