@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>‘세상 중앙에 거주하는 백성’이란? — 에스겔 38장 12절 주해 브리핑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2d6a4f;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif KR', 'Bitter', serif;
+      --font-body: 'Noto Serif KR', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans KR', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      font-optical-sizing: auto;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .prose-narrow {
+      max-width: 64ch;
+    }
+
+    .hebrew {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 600;
+      direction: rtl;
+      unicode-bidi: isolate;
+      color: var(--on-surface);
+    }
+    .latin-term {
+      font-family: 'Source Serif 4', serif;
+      font-style: italic;
+    }
+    .num-tabular {
+      font-family: 'Bitter', 'Noto Serif KR', serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Broadsheet Treatments */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .lede {
+      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    /* Key Figures Row (Columns with hairlines, no filled boxes) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .fig-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Section Structure */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Split Layout (Editorial two-column with hairline) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 0;
+      align-items: start;
+    }
+    .split-col-main {
+      padding-right: var(--space-xl);
+    }
+    .split-col-side {
+      border-left: var(--rule-column);
+      padding-left: var(--space-xl);
+    }
+
+    /* Interactive Verse Anatomy */
+    .verse-banner {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .verse-ref {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .verse-interactive-text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.1875rem, 1.05rem + 0.65vw, 1.5rem);
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+    .clause-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-xs);
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: inherit;
+      line-height: inherit;
+      cursor: pointer;
+      text-align: left;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline;
+    }
+    .clause-btn:hover {
+      background-color: var(--surface-container-low);
+      border-bottom-color: var(--primary);
+    }
+    .clause-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom-color: var(--primary);
+    }
+
+    .detail-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .detail-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .detail-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .detail-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tables (Broadsheet rule-only style, no zebra stripes, no vertical rules) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96875rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: bottom;
+    }
+    tbody td {
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    .td-key {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .td-highlight {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Tabs / Control Strip (Square buttons) */
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn-tab {
+      appearance: none;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-tab:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-tab[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      margin-block: var(--space-md);
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5625rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Concentric Diagram & Map Containers */
+    .diagram-box {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-stage {
+      width: 100%;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--background);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      display: block;
+    }
+
+    .ring-node {
+      cursor: pointer;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .ring-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .map-node:hover {
+      opacity: 0.85;
+    }
+
+    /* List styling */
+    .ruled-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--rule-column);
+    }
+    .ruled-list li {
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ruled-list strong {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Timeline Strip (Ezekiel Glory Arc) */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .timeline-step {
+      border-left: var(--rule-column);
+      padding: var(--space-lg) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .timeline-step:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .timeline-step:last-child {
+      padding-right: 0;
+    }
+    .timeline-step-focal {
+      background-color: var(--primary-container);
+      padding-inline: var(--space-md);
+    }
+    .timeline-step-focal .step-num {
+      color: var(--on-primary-container);
+    }
+
+    /* Lexical Grid */
+    .lex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .lex-item {
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .lex-item:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Sources Footer */
+    .sources-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Fade-in reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for interactive blocks */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 680px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .split-col-main { padding-right: 0; }
+      .split-col-side {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > * {
+        padding: var(--space-xs) var(--space-md);
+      }
+      .columns > :nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .timeline-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-step {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .timeline-step:first-child {
+        border-top: 0;
+      }
+      .timeline-step-focal {
+        padding: var(--space-md);
+      }
+      .lex-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .lex-item {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .lex-item:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Masthead -->
+    <header>
+      <div class="masthead-line">
+        <span>구약 성경 주해 브리핑 · 에스겔 38장 12절</span>
+        <nav class="masthead-nav" aria-label="본문 목차">
+          <a href="#sec-anatomy">1. 구문과 역본</a>
+          <a href="#sec-lexical">2. 원어와 우주론</a>
+          <a href="#sec-geopolitics">3. 지정학과 동기</a>
+          <a href="#sec-interpretations">4. 해석의 네 갈래</a>
+          <a href="#sec-synthesis">5. 여호와 삼마</a>
+        </nav>
+      </div>
+      <div class="masthead">
+        <span class="masthead-kicker">성경 원어 · 고대 근동 · 구속사적 탐구</span>
+        <h1>‘세상 중앙에 거주하는 백성’이란 누구인가</h1>
+        <p class="lede">
+          에스겔 38장 12절은 북방 연합군 곡(Gog)의 표적을 “세상 중앙에 거주하는 백성”이라 부릅니다. 히브리어 원어 ‘타부르 하아레츠(땅의 배꼽)’에서 고대 근동의 성전 우주론, 지정학적 해석과 교회론적 적용까지 본문이 품은 다층적 의미를 짚어 봅니다.
+        </p>
+      </div>
+    </header>
+
+    <!-- Key Metrics Strip -->
+    <section aria-label="핵심 요약 지표">
+      <div class="columns">
+        <div>
+          <span class="fig-label">히브리어 원어</span>
+          <span class="fig-value hebrew" lang="he">טַבּוּר הָאָרֶץ</span>
+          <span class="fig-delta">타부르 하아레츠 · 땅의 배꼽</span>
+        </div>
+        <div>
+          <span class="fig-label">구약 전체 용례</span>
+          <span class="fig-value num-tabular">단 2회 등장</span>
+          <span class="fig-delta">사사기 9:37 · 에스겔 38:12</span>
+        </div>
+        <div>
+          <span class="fig-label">포위 연합군 규모</span>
+          <span class="fig-value num-tabular">사방 7개 세력+</span>
+          <span class="fig-delta">북·동·남·서에서 중앙을 향함</span>
+        </div>
+        <div>
+          <span class="fig-label">방어 상태의 역설</span>
+          <span class="fig-value">성벽과 빗장 없음</span>
+          <span class="fig-delta">군사력이 아닌 여호와의 임재</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Verse Anatomy & Translations -->
+    <section id="sec-anatomy" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">제1부 · 본문의 자리와 네 가지 표지</span>
+        <h2>“황폐하였다가 다시 사람이 거주하는 땅” — 38장 12절이 지목한 공동체</h2>
+        <p class="prose-narrow">
+          에스겔 38장은 특정 민족 이름을 앞세우기보다 정황 묘사를 통해 침공의 대상이 누구인지 선명히 밝힙니다. 8절과 11절, 14절(“내 백성 이스라엘”)의 문맥 안에서 12절의 백성은 <strong>포로지에서 돌아와 회복된 이스라엘 공동체</strong>를 일차적으로 가리킵니다.
+        </p>
+      </div>
+
+      <div class="verse-banner card-wrapper">
+        <span class="verse-ref">에스겔 38장 12절 (개역개정) — 아래 구절의 각 부분을 눌러 문맥 해설을 확인하세요</span>
+        <div class="verse-interactive-text" role="group" aria-label="에스겔 38장 12절 구문 선택">
+          “<button type="button" class="clause-btn" id="clause-btn-0" aria-pressed="true" onclick="selectClause(0)">물건을 겁탈하며 노략하리라</button> 하고 네 손을 들어서
+          <button type="button" class="clause-btn" id="clause-btn-1" aria-pressed="false" onclick="selectClause(1)">황폐하였다가 지금 사람이 거주하는 땅</button>과
+          <button type="button" class="clause-btn" id="clause-btn-2" aria-pressed="false" onclick="selectClause(2)">여러 나라에서 모여서 짐승과 재물을 얻고</button>
+          <button type="button" class="clause-btn" id="clause-btn-3" aria-pressed="false" onclick="selectClause(3)">세상 중앙에 거주하는 백성</button>을 치고자 할 때에”
+        </div>
+
+        <div id="clause-detail" class="detail-panel" aria-live="polite">
+          <span class="detail-kicker" id="clause-kicker">표지 01 · 침략의 의도</span>
+          <h3 class="detail-title" id="clause-title">약탈과 노략이라는 세속적 동기</h3>
+          <p id="clause-desc">
+            곡의 마음에 떠오른 ‘악한 꾀’(38:10)의 핵심은 순전한 경제적 약탈입니다. 히브리어 원문에서 ‘물건을 겁탈하며(샬랄) 노략하리라(바즈)’는 동족어 강조로, 군사적 저항이 거의 없을 것으로 오판한 무방비 도시를 손쉽게 털어 재물을 빼앗겠다는 의도를 드러냅니다.
+          </p>
+          <div class="detail-meta" id="clause-meta">연관 본문: 겔 38:10–11(성벽 없는 평원의 고을), 겔 38:13(스바·드단·다시스의 반문)</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="tag">성경 역본 비교</span>
+        <h3>주요 한국어·고대·영어 번역본은 이 구절을 어떻게 옮겼는가</h3>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">번역본</th>
+              <th scope="col">‘세상 중앙에 거주하는 백성’ 번역</th>
+              <th scope="col">해석상의 강조점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">개역개정</td>
+              <td class="td-highlight">세상 중앙에 거주하는 백성</td>
+              <td>전통적 어감을 유지하며 세계 중심에 자리한 회복 공동체를 지칭</td>
+            </tr>
+            <tr>
+              <td class="td-key">공동번역</td>
+              <td>세계의 중심지에 자리잡고 … 사는 자들</td>
+              <td>지리·역사적 중심지(예루살렘과 유다 땅)라는 공간적 뉘앙스를 부각</td>
+            </tr>
+            <tr>
+              <td class="td-key">새번역</td>
+              <td>(정착하여 가축과 재산을 늘려 가며 살고 있는 백성)</td>
+              <td>‘세상 중앙’을 별도 직역하기보다 회복과 정착의 문맥 흐름을 의역으로 전달</td>
+            </tr>
+            <tr>
+              <td class="td-key">70인역 (LXX)</td>
+              <td class="latin-term">ὀμφαλὸς τῆς γῆς (땅의 배꼽)</td>
+              <td>히브리어 ‘타부르’를 인체의 중심인 배꼽(옴팔로스)으로 직역한 고대 그리스어 역본</td>
+            </tr>
+            <tr>
+              <td class="td-key">불가타 (Vulgate)</td>
+              <td class="latin-term">umbilicus terrae (땅의 배꼽)</td>
+              <td>서방 기독교와 중세 세계지도(예루살렘 중심 지도) 사상에 직접적 영향을 미친 라틴어 번역</td>
+            </tr>
+            <tr>
+              <td class="td-key">NIV / NASB / KJV</td>
+              <td>center of the land / center of the world / midst of the land</td>
+              <td>히브리어 ‘하아레츠’를 ‘그 땅(이스라엘)’으로 보느냐 ‘온 세상’으로 보느냐의 차이 반영</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Lexical & Ancient Near Eastern Worldview -->
+    <section id="sec-lexical" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">제2부 · 원어와 고대 근동의 우주론</span>
+        <h2>‘땅의 배꼽’인가, ‘중앙 고지대’인가 — 성전 중심 우주관</h2>
+      </div>
+
+      <div class="lex-grid" aria-label="히브리어 구문 형태소 분해">
+        <div class="lex-item">
+          <span class="fig-label">01 · 분사(복수)</span>
+          <span class="fig-value hebrew" lang="he">יֹשְׁבֵי</span>
+          <span><strong>요쉐베</strong> — 거주하는 사람들, 정착하여 살아가는 주민</span>
+        </div>
+        <div class="lex-item">
+          <span class="fig-label">02 · 전치사</span>
+          <span class="fig-value hebrew" lang="he">עַל־</span>
+          <span><strong>알</strong> — ~위에, ~을 발판 삼아 자리 잡은 상태</span>
+        </div>
+        <div class="lex-item">
+          <span class="fig-label">03 · 핵심 명사</span>
+          <span class="fig-value hebrew" lang="he">טַבּוּר</span>
+          <span><strong>타부르</strong> — 배꼽, 중심축 또는 쌓아 올려진 고지대(산정)</span>
+        </div>
+        <div class="lex-item">
+          <span class="fig-label">04 · 정관사+명사</span>
+          <span class="fig-value hebrew" lang="he">הָאָרֶץ</span>
+          <span><strong>하아레츠</strong> — 그 땅(약속의 땅) 또는 온 세상·지구</span>
+        </div>
+      </div>
+
+      <div class="split-grid card-wrapper">
+        <div class="split-col-main">
+          <h3>단 두 번 쓰인 희귀 어휘: ‘배꼽’과 ‘고지대’ 사이의 어원 논쟁</h3>
+          <p>
+            히브리어 <strong>타부르(<span class="hebrew" lang="he">טַבּוּר</span>)</strong>는 구약 성경 전체에서 <strong>사사기 9장 37절</strong>과 <strong>에스겔 38장 12절</strong> 단 두 곳에만 등장합니다. 사사기에서 세겜 망대를 가리켜 “땅의 배꼽(개역개정: 밭 가운데)으로 내려오는 백성”이라 묘사할 때, 지형학적으로는 주변보다 높이 솟은 ‘중앙 고지대’를 뜻하는 것으로 보입니다.
+          </p>
+          <p>
+            이 때문에 학계에는 두 가지 견해가 공존합니다. 첫째, ‘쌓아 올리다’라는 어근에 근거해 에스겔 38장 8절(“이스라엘 산”)과 연결되는 <strong>‘지형적 고지대·산지 중심’</strong>으로 읽는 견해입니다. 둘째, 70인역과 고대 유대 전승(희년서 8:19, 미드라쉬 탄후마)이 택한 <strong>‘땅의 배꼽(우주와 생명의 중심축)’</strong>이라는 신학적 상징으로 읽는 전통적 견해입니다.
+          </p>
+
+          <div class="pull-quote">
+            <blockquote>
+              “주 여호와께서 이같이 이르시되 이것이 곧 예루살렘이라 내가 그를 이방인 가운데에 두어 나라들이 둘러 있게 하였거늘”
+            </blockquote>
+            <cite>에스겔 5장 5절 — 지리적 측량이 아닌, 열방 한가운데 두신 신학적 중심성의 선언</cite>
+          </div>
+
+          <h3>에덴에서 시온으로: 성전과 맞닿은 ‘우주적 산’ 모티프</h3>
+          <p>
+            에스겔의 세계관에서 예루살렘은 변방의 작은 언덕에 불과하지만, 성전 예배와 언약의 시선에서는 하늘과 땅이 만나는 <strong>에덴 동산(우주적 원형 성전)</strong>과 동일한 거룩한 산입니다(겔 36:35 “황폐하던 땅이 에덴 동산 같이 되었고”, 겔 40:2 “매우 높은 산”). 창세기 2장의 에덴에서 발원한 기혼 강이 예루살렘의 주 수원 이름(기혼 샘)과 겹치며(시 46:4, 겔 47:1–12), 하나님이 거하시는 그 작은 성읍이 곧 온 땅의 영적 중심(배꼽)이 됩니다.
+          </p>
+        </div>
+
+        <div class="split-col-side">
+          <div class="diagram-box">
+            <span class="tag">인터랙티브 성전 우주론 모형</span>
+            <h3>‘땅의 배꼽’ 6중 동심원 탐색</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              랍비 전승(파인버그 주석 인용)과 에스겔의 성전 신학이 묘사하는 거룩한 중심의 6단계를 클릭해 보세요.
+            </p>
+
+            <div class="svg-stage" style="min-height: 320px;">
+              <svg viewBox="0 0 360 360" role="img" aria-label="세상 중앙에서 지성소로 이어지는 6중 동심원 도해">
+                <g transform="translate(180,180)">
+                  <circle id="ring-0" class="ring-node" r="165" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" onclick="selectRing(0)"></circle>
+                  <circle id="ring-1" class="ring-node" r="136" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" onclick="selectRing(1)"></circle>
+                  <circle id="ring-2" class="ring-node" r="108" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2" onclick="selectRing(2)"></circle>
+                  <circle id="ring-3" class="ring-node" r="80" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" onclick="selectRing(3)"></circle>
+                  <circle id="ring-4" class="ring-node" r="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" onclick="selectRing(4)"></circle>
+                  <circle id="ring-5" class="ring-node" r="24" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5" onclick="selectRing(5)"></circle>
+
+                  <text class="ring-label" y="-146" text-anchor="middle" fill="var(--on-surface-variant)">1. 온 세상과 열방</text>
+                  <text class="ring-label" y="-118" text-anchor="middle" fill="var(--on-surface)">2. 이스라엘 땅 (타부르)</text>
+                  <text class="ring-label" y="-90" text-anchor="middle" fill="var(--on-surface)">3. 예루살렘 (겔 5:5)</text>
+                  <text class="ring-label" y="-62" text-anchor="middle" fill="var(--on-surface)">4. 성전 (새 에덴)</text>
+                  <text class="ring-label" y="-34" text-anchor="middle" fill="var(--on-surface)">5. 지성소</text>
+                  <text class="ring-label" y="4" text-anchor="middle" fill="var(--on-primary)">임재</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="control-strip" aria-label="동심원 단계 직접 선택">
+              <button type="button" class="btn-tab" id="ring-btn-0" aria-pressed="false" onclick="selectRing(0)">1. 열방</button>
+              <button type="button" class="btn-tab" id="ring-btn-1" aria-pressed="false" onclick="selectRing(1)">2. 이스라엘</button>
+              <button type="button" class="btn-tab" id="ring-btn-2" aria-pressed="false" onclick="selectRing(2)">3. 예루살렘</button>
+              <button type="button" class="btn-tab" id="ring-btn-3" aria-pressed="false" onclick="selectRing(3)">4. 성전</button>
+              <button type="button" class="btn-tab" id="ring-btn-4" aria-pressed="false" onclick="selectRing(4)">5. 지성소</button>
+              <button type="button" class="btn-tab" id="ring-btn-5" aria-pressed="true" onclick="selectRing(5)">6. 여호와 임재</button>
+            </div>
+
+            <div id="ring-detail" class="detail-panel" aria-live="polite">
+              <span class="detail-kicker" id="ring-kicker">제6중심 · 언약의 핵심</span>
+              <h4 class="detail-title" id="ring-title">여호와의 보좌와 기초석 — 왜 여기가 세상의 중앙인가</h4>
+              <p id="ring-desc" style="font-size: 0.9375rem;">
+                랍비 문헌은 인체의 한가운데 배꼽이 있듯 이스라엘이 세상의 배꼽이며, 그 정중앙 성전 지성소 앞 기초석으로부터 세상이 창조되었다고 전합니다. 에스겔 역시 힘이나 영토 크기가 아니라 ‘하나님의 보좌와 발바닥을 두신 곳’(겔 43:7)이기에 그곳이 세상의 중심이라고 증언합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Geopolitics & Motivation of Gog -->
+    <section id="sec-geopolitics" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">제3부 · 지정학적 구도와 침략의 동기</span>
+        <h2>“너희가 탈취하러 왔느냐” — 사방의 연합군과 무방비 평안의 역설</h2>
+        <p class="prose-narrow">
+          고대 근동에서 팔레스타인은 앗수르·바벨론·애굽 등 강대국을 잇는 문명의 교차로였습니다. 에스겔 38장 2–6절은 북·동·남·서 사방의 열국이 중앙의 백성을 향해 몰려오는 구도를 그리며, 이 구도가 단순한 군사 충돌이 아니라 하나님과 대적 세력의 대결임을 드러냅니다.
+        </p>
+      </div>
+
+      <div class="split-grid card-wrapper">
+        <div class="split-col-main">
+          <div class="control-strip" style="margin-bottom: var(--space-md);" aria-label="지도 도해 보기 전환">
+            <button type="button" class="btn-tab" id="map-view-coalition" aria-pressed="true" onclick="setMapView('coalition')">뷰 A · 에스겔 38장 사방 연합군 구도</button>
+            <button type="button" class="btn-tab" id="map-view-ancient" aria-pressed="false" onclick="setMapView('ancient')">뷰 B · 고대 3대륙 교차로(세잎 클로버 지도)</button>
+          </div>
+
+          <div class="diagram-box">
+            <div class="svg-stage" style="min-height: 380px;">
+              <!-- View A: Coalition Schematic -->
+              <svg id="svg-map-coalition" viewBox="0 0 640 420" role="img" aria-label="에스겔 38장 사방 연합군과 세상 중앙 이스라엘 도해">
+                <!-- Compass Axes -->
+                <line x1="320" y1="20" x2="320" y2="400" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="30" y1="220" x2="610" y2="220" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+                <text x="320" y="16" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">극한 북방 (NORTH)</text>
+                <text x="595" y="212" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">동방 (EAST)</text>
+                <text x="45" y="212" text-anchor="start" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">서방 (WEST)</text>
+                <text x="320" y="414" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">남방 (SOUTH)</text>
+
+                <!-- Invasion Arrows -->
+                <line x1="320" y1="86" x2="320" y2="180" stroke="var(--primary)" stroke-width="2.5"></line>
+                <polygon points="320,188 314,174 326,174" fill="var(--primary)"></polygon>
+
+                <line x1="185" y1="125" x2="262" y2="186" stroke="var(--primary)" stroke-width="2"></line>
+                <polygon points="268,191 254,187 261,177" fill="var(--primary)"></polygon>
+
+                <line x1="478" y1="175" x2="412" y2="205" stroke="var(--primary)" stroke-width="2"></line>
+                <polygon points="405,208 416,197 420,209" fill="var(--primary)"></polygon>
+
+                <line x1="150" y1="278" x2="232" y2="236" stroke="var(--primary)" stroke-width="2"></line>
+                <polygon points="239,232 229,243 224,232" fill="var(--primary)"></polygon>
+
+                <line x1="320" y1="340" x2="320" y2="262" stroke="var(--primary)" stroke-width="2"></line>
+                <polygon points="320,254 314,268 326,268" fill="var(--primary)"></polygon>
+
+                <!-- Bystander Dashed Line -->
+                <line x1="468" y1="320" x2="394" y2="254" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+
+                <!-- Nodes (Clickable) -->
+                <g class="map-node" onclick="selectRegion('center')">
+                  <rect x="236" y="190" width="168" height="60" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="320" y="216" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-primary)">세상 중앙 (이스라엘)</text>
+                  <text x="320" y="236" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)">성벽 없는 평안한 땅</text>
+                </g>
+
+                <g class="map-node" onclick="selectRegion('magog')">
+                  <rect x="225" y="28" width="190" height="58" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                  <text x="320" y="52" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">마곡 · 로스 · 메섹 · 두발</text>
+                  <text x="320" y="72" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--primary)">극한 북방 (대장 곡의 본진)</text>
+                </g>
+
+                <g class="map-node" onclick="selectRegion('gomer')">
+                  <rect x="52" y="76" width="150" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"></rect>
+                  <text x="127" y="99" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">고멜 · 도갈마</text>
+                  <text x="127" y="117" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">북방 끝 · 소아시아 북부</text>
+                </g>
+
+                <g class="map-node" onclick="selectRegion('persia')">
+                  <rect x="466" y="138" width="144" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"></rect>
+                  <text x="538" y="161" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">바사 (페르시아)</text>
+                  <text x="538" y="179" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">동방 세력 (오늘날 이란)</text>
+                </g>
+
+                <g class="map-node" onclick="selectRegion('put')">
+                  <rect x="34" y="256" width="144" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"></rect>
+                  <text x="106" y="279" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">붓 (Put)</text>
+                  <text x="106" y="297" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">서방 (애굽 서쪽 · 리비아)</text>
+                </g>
+
+                <g class="map-node" onclick="selectRegion('cush')">
+                  <rect x="242" y="340" width="156" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"></rect>
+                  <text x="320" y="363" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">구스 (Cush)</text>
+                  <text x="320" y="381" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">남방 (에티오피아·누비아)</text>
+                </g>
+
+                <g class="map-node" onclick="selectRegion('merchants')">
+                  <rect x="438" y="316" width="176" height="54" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+                  <text x="526" y="340" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--secondary)">스바 · 드단 · 다시스</text>
+                  <text x="526" y="358" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">관망하는 상인 세력 (38:13)</text>
+                </g>
+              </svg>
+
+              <!-- View B: Ancient Cloverleaf / T-O Map & Crossroads -->
+              <svg id="svg-map-ancient" viewBox="0 0 640 420" style="display: none;" role="img" aria-label="고대 3대륙 교차로와 500년 전 세잎 클로버 세계지도 속 예루살렘 중심 구도">
+                <circle cx="320" cy="210" r="185" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></circle>
+                <!-- Three symbolic continent lobes -->
+                <ellipse cx="220" cy="140" rx="105" ry="72" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"></ellipse>
+                <ellipse cx="420" cy="140" rx="105" ry="72" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"></ellipse>
+                <ellipse cx="320" cy="300" rx="115" ry="72" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"></ellipse>
+
+                <text x="200" y="128" text-anchor="middle" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--on-surface)">유럽 (북서)</text>
+                <text x="200" y="150" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">지중해 서방·다시스</text>
+
+                <text x="440" y="128" text-anchor="middle" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--on-surface)">아시아 (동북)</text>
+                <text x="440" y="150" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">앗수르·바벨론·바사</text>
+
+                <text x="320" y="316" text-anchor="middle" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--on-surface)">아프리카 (남)</text>
+                <text x="320" y="338" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">애굽·구스·붓</text>
+
+                <!-- Trade / Military Crossroads lines -->
+                <line x1="220" y1="165" x2="420" y2="255" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                <line x1="420" y1="165" x2="220" y2="255" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4"></line>
+
+                <!-- Center Hub -->
+                <circle cx="320" cy="210" r="56" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"></circle>
+                <text x="320" y="205" text-anchor="middle" font-family="var(--font-headline)" font-size="15" font-weight="700" fill="var(--on-primary)">예루살렘</text>
+                <text x="320" y="226" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)">3대륙의 교차로</text>
+              </svg>
+            </div>
+
+            <div class="control-strip" aria-label="연합군 및 중심 지역 선택">
+              <button type="button" class="btn-tab" id="reg-btn-center" aria-pressed="true" onclick="selectRegion('center')">세상 중앙(이스라엘)</button>
+              <button type="button" class="btn-tab" id="reg-btn-magog" aria-pressed="false" onclick="selectRegion('magog')">마곡·로스·메섹·두발</button>
+              <button type="button" class="btn-tab" id="reg-btn-persia" aria-pressed="false" onclick="selectRegion('persia')">바사(페르시아)</button>
+              <button type="button" class="btn-tab" id="reg-btn-cush" aria-pressed="false" onclick="selectRegion('cush')">구스·붓</button>
+              <button type="button" class="btn-tab" id="reg-btn-gomer" aria-pressed="false" onclick="selectRegion('gomer')">고멜·도갈마</button>
+              <button type="button" class="btn-tab" id="reg-btn-merchants" aria-pressed="false" onclick="selectRegion('merchants')">스바·드단·다시스</button>
+            </div>
+
+            <div id="region-detail" class="detail-panel" aria-live="polite">
+              <span class="detail-kicker" id="reg-kicker">침공의 표적 · 에스겔 38:8, 11–12</span>
+              <h4 class="detail-title" id="reg-title">세상 중앙에 거하는 회복된 이스라엘</h4>
+              <p id="reg-desc">
+                칼을 벗어나 여러 나라에서 모여 다시 정착한 백성입니다. 성벽도 문도 빗장도 없이 평안히 거주하지만(38:11), 바로 그 무방비 상태와 회복된 풍요(가축과 재물)가 북방 대적의 침략 구실이 됩니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-col-side">
+          <h3>곡의 계산 vs. 하나님의 섭리</h3>
+          <ul class="ruled-list">
+            <li>
+              <span class="tag">01 · 경제적 약탈 욕구 (38:10–13)</span>
+              <strong>“물건을 겁탈하며 노략하리라”</strong>
+              <span>곡이 이스라엘을 치려는 직접적 이유는 군사 위협 제거가 아니라 부의 탈취입니다. 현대 일부 강해에서는 사해 주변의 포타슘·마그네슘·브로마인·석유·천연가스 등 자원 주목과 연결 짓기도 하지만, 본문 자체의 핵심은 <strong>회복된 백성의 번영을 노리는 세속적 탐욕</strong>입니다.</span>
+            </li>
+            <li>
+              <span class="tag">02 · 무방비에 대한 오판 (38:11)</span>
+              <strong>“성벽도 없고 문이나 빗장도 없어도”</strong>
+              <span>성벽 없는 마을은 인간적으로 가장 취약해 보이지만, 역설적으로 오직 여호와만 의지하는 신뢰를 상징합니다(슥 2:4–5 “여호와께서 불 성곽이 되심”).</span>
+            </li>
+            <li>
+              <span class="tag">03 · 전쟁의 진짜 주체 (38:4, 16, 23)</span>
+              <strong>“내가 너를 돌이켜 갈고리로 꿰고”</strong>
+              <span>이스라엘 군대가 이기는 전쟁이 아닙니다. 하나님께서 대적의 악한 꾀를 역이용해 친히 이끌어 내시고, 큰 지진과 심판으로(38:18–22) 열방의 눈앞에서 당신의 거룩함을 드러내십니다.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Four Theological Interpretations & Gog's Identity -->
+    <section id="sec-interpretations" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">제4부 · 해석의 네 갈래 비교</span>
+        <h2>역사적 귀환 공동체인가, 종말의 교회인가 — 네 가지 시선</h2>
+        <p class="prose-narrow">
+          신학자와 주석가들은 ‘세상 중앙에 거주하는 백성’을 읽을 때 문맥적·구속사적·종말론적 층위 중 어디에 무게를 두느냐에 따라 네 가지 주요 관점으로 나뉩니다. 아래 버튼을 눌러 각 해석의 근거와 강점을 비교해 보세요.
+        </p>
+      </div>
+
+      <div class="control-strip" aria-label="해석 관점 선택">
+        <button type="button" class="btn-tab" id="lens-btn-0" aria-pressed="true" onclick="selectLens(0)">1. 역사적·포로 귀환 해석</button>
+        <button type="button" class="btn-tab" id="lens-btn-1" aria-pressed="false" onclick="selectLens(1)">2. 문자적·미래적(세대주의) 해석</button>
+        <button type="button" class="btn-tab" id="lens-btn-2" aria-pressed="false" onclick="selectLens(2)">3. 상징적·교회론적(개혁/무천년) 해석</button>
+        <button type="button" class="btn-tab" id="lens-btn-3" aria-pressed="false" onclick="selectLens(3)">4. 우주적 성전·언약 신학 해석</button>
+      </div>
+
+      <div id="lens-panel" class="detail-panel" aria-live="polite">
+        <span class="detail-kicker" id="lens-kicker">제1관점 · 포로기 이후 문맥 중시</span>
+        <h3 class="detail-title" id="lens-title">바벨론 포로에서 고토로 돌아와 재건된 이스라엘 백성</h3>
+        <div class="split-grid" style="margin-top: var(--space-sm);">
+          <div class="split-col-main">
+            <p id="lens-summary">
+              에스겔 38장 8절과 12절이 묘사하는 “오래 황폐하였던 이스라엘 산”과 “여러 나라에서 모여서 다시 거주하는 땅”을 바벨론 포로 귀환 이후 새롭게 정착한 유다 공동체로 봅니다. 에스겔 25–32장에서 주변 옛 원수들이 이미 심판받은 뒤, 세계 변방의 먼 북방 세력까지 하나님의 주권을 알게 되는 장면을 그립니다.
+            </p>
+          </div>
+          <div class="split-col-side">
+            <p id="lens-points" style="font-size: 0.9375rem;">
+              <strong>‘세상 중앙’의 의미:</strong> 주변 제국들(앗수르·바벨론·애굽) 사이의 교차로이자, 포로 귀환으로 회복된 예루살렘(존 길, 킴히, 캠브리지 주석 등).<br>
+              <strong>유의할 점:</strong> 역사상 포로기 직후에 이러한 규모의 연합군 침공과 초자연적 심판이 그대로 성취된 기록은 없어, 종말론적 지평으로 확장될 여지가 남습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top: var(--space-md);">
+        <span class="tag">연관 쟁점 · 침략자 ‘곡(Gog)’은 누구인가</span>
+        <h3>‘곡’의 정체에 대한 5가지 주요 학설</h3>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">해석 범주</th>
+              <th scope="col">곡의 정체 비정</th>
+              <th scope="col">핵심 근거</th>
+              <th scope="col">신학적 함의</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">역사적 인물설 ①</td>
+              <td>리디아 왕국의 초대 왕 <strong>기게스(구구, Gugu)</strong> 또는 그 왕조</td>
+              <td>앗수르 기록의 ‘구구(Gugu)’와 음운 유사; 소아시아(메섹·두발 인접) 세력</td>
+              <td>당대의 강력한 북방 군주를 상징적 원형으로 차용</td>
+            </tr>
+            <tr>
+              <td class="td-key">역사적 인물설 ②</td>
+              <td>바벨론 왕 <strong>느부갓네살</strong>의 상징적 투영</td>
+              <td>유다와 예루살렘 성전을 파괴한 당대 대표적 북방 대적</td>
+              <td>과거 억압의 기억을 넘어선 궁극적 심판 예고</td>
+            </tr>
+            <tr>
+              <td class="td-key">지정학·미래설</td>
+              <td><strong>북방 민족 연합군</strong>의 지도자 (현대 특정 국가/지도자 연계 해석 포함)</td>
+              <td>로스·메섹·두발의 코카서스·흑해 북방 위치 및 바사·구스·붓 동맹</td>
+              <td>성급한 인물 단정보다 역사를 주관하시는 하나님 신뢰 강조</td>
+            </tr>
+            <tr>
+              <td class="td-key">종말론·적그리스도설</td>
+              <td>말세에 하나님의 백성을 대적하는 <strong>적그리스도 세력의 예표</strong></td>
+              <td>요한계시록 20:8–9(“땅의 사방 백성 곧 곡과 마곡”)의 재인용</td>
+              <td>사탄의 최후 도발과 불못 심판으로 이어지는 종말의 틀</td>
+            </tr>
+            <tr>
+              <td class="td-key">보편적 악의 상징설</td>
+              <td>특정 국가에 국한되지 않는 <strong>반(反)하나님 세상 권력의 총체</strong></td>
+              <td>에스겔 38장의 신원 모호성과 계시록의 보편적 확장(땅의 사방)</td>
+              <td>어느 나라가 공격하는가보다 악을 끝내시는 하나님의 주권이 핵심</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Theological Synthesis & Ezekiel's Arc -->
+    <section id="sec-synthesis" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">제5부 · 에스겔서 전체 구조 속의 결론</span>
+        <h2>성벽이 아니라 임재가 지키는 백성 — ‘여호와 삼마’를 향한 여정</h2>
+        <p class="prose-narrow">
+          에스겔 38장 12절의 “세상 중앙”은 에스겔서 전체를 관통하는 <strong>성전과 하나님의 영광 이동 서사</strong> 안에서 가장 밝게 빛납니다. 하나님이 떠나셨던 성읍이 다시 세상의 중심이 되는 비결은 오직 하나님의 임재와 새 언약에 있습니다.
+        </p>
+      </div>
+
+      <div class="timeline-row" aria-label="에스겔서 하나님의 영광과 중심성 회복 4단계">
+        <div class="timeline-step">
+          <span class="fig-label step-num">1단계 · 1–3장</span>
+          <h3>포로지에 임한 이동형 보좌</h3>
+          <p style="font-size: 0.9375rem;">
+            예루살렘이 아닌 바벨론 그발 강가에서 네 생물과 바퀴의 영광(보좌 병거)이 나타납니다. 하나님은 예루살렘 건물에 갇히지 않으심을 선언합니다.
+          </p>
+        </div>
+        <div class="timeline-step">
+          <span class="fig-label step-num">2단계 · 8–11장</span>
+          <h3>더럽혀진 성전을 떠나는 영광</h3>
+          <p style="font-size: 0.9375rem;">
+            성전 안 우상숭배와 사회적 불의로 인해 여호와의 영광이 성전 동문으로 떠나갑니다(10:18–22). 중심을 잃은 성읍은 바벨론에 무너집니다.
+          </p>
+        </div>
+        <div class="timeline-step timeline-step-focal">
+          <span class="fig-label step-num">3단계 · 36–39장 (본문 위치)</span>
+          <h3>새 영의 회복과 곡의 심판</h3>
+          <p style="font-size: 0.9375rem;">
+            돌 같은 마음을 제하고 새 영을 부어(36:26–27) 회복된 백성이 ‘세상 중앙’(38:12)에 평안히 살 때, 하나님이 친히 대적 곡을 막고 거룩함을 드러내십니다.
+          </p>
+        </div>
+        <div class="timeline-step">
+          <span class="fig-label step-num">4단계 · 40–48장</span>
+          <h3>새 성전과 “여호와 삼마”</h3>
+          <p style="font-size: 0.9375rem;">
+            여호와의 영광이 새 성전 동문으로 돌아와(43:1–7) 생명의 강이 흐르고(47장), 성읍의 이름이 “여호와께서 거기 계시다”(48:35)로 선포됩니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="split-grid" style="margin-top: var(--space-md);">
+        <div class="split-col-main">
+          <h3>오늘의 독자를 위한 세 가지 신학적 결론</h3>
+          <ul class="ruled-list">
+            <li>
+              <strong>1. 세상의 중심은 ‘힘’이 아니라 ‘하나님의 임재’입니다.</strong>
+              <span>이스라엘이 세상 중앙인 까닭은 군사 강국이나 지정학적 요충지여서가 아니라, 하나님이 그들 가운데 거하시며(겔 37:26–28) 열방을 향한 구원의 통로로 삼으셨기 때문입니다. 신약의 빛 아래서 이는 그리스도와 연합해 성령을 모신 모든 성도와 교회 공동체의 정체성으로 이어집니다.</span>
+            </li>
+            <li>
+              <strong>2. 성벽 없는 평안은 하나님만 의지하는 신뢰의 표지입니다.</strong>
+              <span>38장 11절의 무방비 상태는 세상의 눈에는 쉬운 먹잇감처럼 보이지만, 실제로는 하나님께서 친히 불 성곽이 되어 지키시는 언약 공동체의 모습입니다. 다만 그 풍요와 안전이 하나님 없는 자랑과 교만으로 변질되지 않도록 늘 깨어 있어야 합니다.</span>
+            </li>
+            <li>
+              <strong>3. 종말의 위기 앞에서도 두려워하지 않을 이유가 있습니다.</strong>
+              <span>곡의 침공 예고는 공포를 조장하기 위한 전쟁 예언이 아니라, 세상의 악한 권력이 아무리 연합해 포위해도 결국 하나님의 주권 앞에서 무너진다는 승리의 선언입니다(눅 21:9, 겔 38:23).</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="split-col-side">
+          <div class="detail-panel">
+            <span class="detail-kicker">한눈에 정리하는 핵심 정의</span>
+            <h3 class="detail-title">“세상 중앙에 거주하는 백성” 요약</h3>
+            <p style="font-size: 0.9375rem;">
+              <strong>1차적 대상:</strong> 바벨론 포로에서 돌아와 황폐했던 고토를 재건하고 언약 안에서 평안히 거주하는 회복된 이스라엘 백성(겔 38:8, 12, 14).
+            </p>
+            <p style="font-size: 0.9375rem;">
+              <strong>원어적 의미:</strong> 히브리어 ‘타부르 하아레츠(땅의 배꼽/고지대)’ — 생명의 축이자 열방의 중심 무대.
+            </p>
+            <p style="font-size: 0.9375rem;">
+              <strong>구속사적 확장:</strong> 요한계시록 20장 8–9절의 ‘성도들의 진과 사랑하시는 성’으로 이어지며, 하나님의 보호와 임재 아래 살아가는 온 세상의 영적 공동체(교회)를 상징합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources Footer -->
+    <footer class="sources-footer">
+      <strong>참고 자료 및 출처 안내</strong>
+      <span>
+        성경 본문: 대한성서공회 개역개정, 개역한글, 공동번역, 새번역, 현대인의성경, NIV, NASB, KJV, 70인역(LXX), 불가타(Vulgate). · 주석 및 신학 자료: 바이블프로젝트(BibleProject) 에스겔 강의안(Tim Mackie, Jon Levenson, Gary Anderson 인용), Keil &amp; Delitzsch 구약 주석, Ellicott · Matthew Henry · John Gill · Jamieson-Fausset-Brown · Matthew Poole · Cambridge Bible 주석, David Guzik 에스겔 38장 스터디 가이드, 디럭스바이블 에스겔 강해, KCMUSA(민종기 목사 칼럼), 기독뉴스 에스겔 38장 강해.
+      </span>
+    </footer>
+
+  </div>
+
+  <script>
+    const CLAUSE_DATA = [
+      {
+        kicker: `표지 01 · 침략의 의도`,
+        title: `약탈과 노략이라는 세속적 동기`,
+        desc: `곡의 마음에 떠오른 ‘악한 꾀’(38:10)의 핵심은 순전한 경제적 약탈입니다. 히브리어 원문에서 ‘물건을 겁탈하며(샬랄) 노략하리라(바즈)’는 동족어 강조로, 군사적 저항이 거의 없을 것으로 오판한 무방비 도시를 손쉽게 털어 재물을 빼앗겠다는 의도를 드러냅니다.`,
+        meta: `연관 본문: 겔 38:10–11(성벽 없는 평원의 고을), 겔 38:13(스바·드단·다시스의 반문)`
+      },
+      {
+        kicker: `표지 02 · 땅의 상태`,
+        title: `“황폐하였다가 지금 사람이 거주하는 땅” — 재건된 폐허`,
+        desc: `바벨론 침공으로 오랫동안 폐허로 버려졌던 유다와 이스라엘의 산(38:8)이 하나님의 은혜로 다시 경작되고 사람이 거주하는 땅으로 바뀐 상태를 가리킵니다. 에스겔 36장 34–35절은 이 회복을 두고 “황폐하던 땅이 에덴 동산 같이 되었다”고 묘사합니다.`,
+        meta: `연관 본문: 겔 36:33–35(폐허의 재건과 에덴 비유), 겔 38:8(오래 황폐하였던 이스라엘 산)`
+      },
+      {
+        kicker: `표지 03 · 백성의 이력과 번영`,
+        title: `“여러 나라에서 모여서 짐승과 재물을 얻고” — 귀환 공동체`,
+        desc: `칼을 피해 열방으로 흩어졌다가 하나님의 인도하심으로 고토에 다시 모인 백성입니다. 여기서 ‘짐승과 재물(미크네·킨얀)’은 단순한 목축을 넘어 상업과 산업으로 일군 풍요로운 소유와 자산을 뜻하며, 바로 이 풍요가 대적의 시기와 탐욕을 자극합니다.`,
+        meta: `연관 본문: 겔 36:24(여러 나라에서 모음), 겔 38:8(이방에서 나와 평안히 거주)`
+      },
+      {
+        kicker: `표지 04 · 영적·지정학적 위상`,
+        title: `“세상 중앙에 거주하는 백성” — 타부르 하아레츠`,
+        desc: `히브리어 원어 ‘알 타부르 하아레츠’는 직역하면 ‘땅의 배꼽(또는 가장 높은 중심지) 위에’입니다. 군사적으로 강해서가 아니라, 하나님께서 열방 가운데 두시고(겔 5:5) 친히 거하시는(겔 37:26–28) 언약의 중심 공동체임을 뜻합니다.`,
+        meta: `연관 본문: 겔 5:5(이방인 가운데 두신 예루살렘), 삿 9:37(구약 내 유일한 동일 어휘 용례), 계 20:9(사랑하시는 성)`
+      }
+    ];
+
+    const RING_DATA = [
+      {
+        kicker: `제1중심 · 외곽 경계`,
+        title: `온 세상과 열방 — 하나님 창조 세계의 전체 무대`,
+        desc: `에스겔의 예언은 이스라엘 한 나라의 지역사에 갇히지 않습니다. 하나님은 열방(바벨론, 두로, 애굽, 사방 민족)의 역사를 주관하시며, 궁극적으로 온 열방이 “내가 여호와인 줄 알리라”(겔 38:23) 고백하게 하십니다.`
+      },
+      {
+        kicker: `제2중심 · 약속의 땅 (타부르 하아레츠)`,
+        title: `이스라엘 땅 — 고대 문명의 교차로이자 회복된 에덴`,
+        desc: `랍비 전승(킴히, 미드라쉬 탄후마)은 인체의 한가운데 배꼽이 있듯 이스라엘 땅을 세상의 배꼽으로 봅니다. 지정학적으로도 유럽·아시아·아프리카와 고대 제국들이 만나는 교차로이며, 신학적으로는 아브라함 언약이 펼쳐지는 무대입니다.`
+      },
+      {
+        kicker: `제3중심 · 거룩한 도성`,
+        title: `예루살렘 — “이방인 가운데 두어 나라들이 둘러 있게 함” (겔 5:5)`,
+        desc: `해발 750m 남짓의 작은 산악 도성이었지만, 성경 시편과 선지서는 시온을 “온 땅의 즐거움”이자 “뭇 산의 꼭대기”(사 2:2, 시 48:1–2)로 노래합니다. 에스겔 38:12의 백성은 이 회복된 도성의 거민을 상징합니다.`
+      },
+      {
+        kicker: `제4중심 · 하늘과 땅의 접점`,
+        title: `성전 — 훼파되었다가 ‘완전한 비례(토크니트)’로 회복된 원형`,
+        desc: `에스겔 40–48장의 새 성전은 인간이 설계한 건물이 아니라 하늘의 원형(토크니트, 43:10)을 보여 줍니다. 에덴 동산처럼 생명수의 강이 흘러나와 사해를 되살리고 열방을 치유하는(47:1–12) 우주적 생명의 발원지입니다.`
+      },
+      {
+        kicker: `제5중심 · 거룩의 핵심`,
+        title: `지성소 — 제사장 공동체가 나아가는 거룩한 영역`,
+        desc: `성전의 동쪽 문이 닫힌 가운데 사독 자손 제사장들과 백성의 대표(족장)가 거룩한 질서를 따라 섬기는 자리입니다. 과거 왕들이 궁전 문지방을 성전 곁에 붙여 더럽혔던 죄(겔 43:8)를 씻고 온전히 구별된 곳입니다.`
+      },
+      {
+        kicker: `제6중심 · 언약의 핵심`,
+        title: `여호와의 보좌와 기초석 — 왜 여기가 세상의 중앙인가`,
+        desc: `랍비 문헌은 인체의 한가운데 배꼽이 있듯 이스라엘이 세상의 배꼽이며, 그 정중앙 성전 지성소 앞 기초석으로부터 세상이 창조되었다고 전합니다. 에스겔 역시 힘이나 영토 크기가 아니라 ‘하나님의 보좌와 발바닥을 두신 곳’(겔 43:7)이기에 그곳이 세상의 중심이라고 증언합니다.`
+      }
+    ];
+
+    const REGION_DATA = {
+      center: {
+        kicker: `침공의 표적 · 에스겔 38:8, 11–12`,
+        title: `세상 중앙에 거하는 회복된 이스라엘`,
+        desc: `칼을 벗어나 여러 나라에서 모여 다시 정착한 백성입니다. 성벽도 문도 빗장도 없이 평안히 거주하지만(38:11), 바로 그 무방비 상태와 회복된 풍요(가축과 재물)가 북방 대적의 침략 구실이 됩니다.`
+      },
+      magog: {
+        kicker: `극한 북방 · 에스겔 38:2–3, 15`,
+        title: `마곡 땅의 왕 곡 — 로스와 메섹과 두발`,
+        desc: `고대 지리상 흑해와 카스피해 북부·코카서스·아나톨리아(오늘날 튀르키예 및 북방 러시아 일대)와 연결되는 북방 세력입니다. 이스라엘의 역사에서 늘 가장 두려운 침략이 북방에서 내려왔기에(렘 1:14), ‘극한 북방의 곡’은 가장 압도적인 적대 세력의 상징으로 등장합니다.`
+      },
+      persia: {
+        kicker: `동방 연합군 · 에스겔 38:5`,
+        title: `바사 (페르시아 · 오늘날 이란)`,
+        desc: `성경에서 에스겔 당시에는 메데·바사의 동방 강국으로 부상하던 지역이며 오늘날의 이란에 해당합니다. 방패와 투구를 갖춘 정예 무장 군대로 곡의 연합에 동참합니다.`
+      },
+      cush: {
+        kicker: `남방·서방 연합군 · 에스겔 38:5`,
+        title: `구스 (에티오피아/누비아)와 붓 (리비아)`,
+        desc: `‘구스’는 나일강 상류의 에티오피아·수단 일대를, ‘붓’은 이집트 서쪽의 리비아 일대를 가리킵니다. 북방의 마곡뿐 아니라 남방과 서방 세력까지 가세함으로써, 세상 사방이 중앙의 백성을 포위하는 그림이 완성됩니다.`
+      },
+      gomer: {
+        kicker: `북방 외곽 · 에스겔 38:6`,
+        title: `고멜과 극한 북방의 도갈마 족속`,
+        desc: `고멜은 흑해 북부·소아시아에 걸친 킴메르족과 연결되며, 도갈마는 고대 아르메니아·동부 아나톨리아 일대로 추정됩니다. 7개 안팎의 민족이 빠짐없이 열거되는 것은 대적 연합의 ‘충만함(완전한 포위)’을 강조합니다.`
+      },
+      merchants: {
+        kicker: `주변 관망 세력 · 에스겔 38:13`,
+        title: `스바와 드단과 다시스의 상인들`,
+        desc: `아라비아 반도의 교역지(스바·드단)와 지중해 서방의 해상 무역 세력(다시스)입니다. 이들은 직접 참전하는 대신 “네가 탈취하러 왔느냐, 은과 금과 재물을 빼앗고자 하느냐”고 물으며, 곡의 침공이 순전히 경제적 약탈 목적임을 증언하는 코러스 역할을 합니다.`
+      }
+    };
+
+    const LENS_DATA = [
+      {
+        kicker: `제1관점 · 포로기 이후 문맥 중시`,
+        title: `바벨론 포로에서 고토로 돌아와 재건된 이스라엘 백성`,
+        summary: `에스겔 38장 8절과 12절이 묘사하는 “오래 황폐하였던 이스라엘 산”과 “여러 나라에서 모여서 다시 거주하는 땅”을 바벨론 포로 귀환 이후 새롭게 정착한 유다 공동체로 봅니다. 에스겔 25–32장에서 주변 옛 원수들이 이미 심판받은 뒤, 세계 변방의 먼 북방 세력까지 하나님의 주권을 알게 되는 장면을 그립니다.`,
+        points: `<strong>‘세상 중앙’의 의미:</strong> 주변 제국들(앗수르·바벨론·애굽) 사이의 교차로이자, 포로 귀환으로 회복된 예루살렘(존 길, 킴히, 캠브리지 주석 등).<br><strong>유의할 점:</strong> 역사상 포로기 직후에 이러한 규모의 연합군 침공과 초자연적 심판이 그대로 성취된 기록은 없어, 종말론적 지평으로 확장될 여지가 남습니다.`
+      },
+      {
+        kicker: `제2관점 · 문자적·미래적 예언 해석`,
+        title: `말세(종말)에 고토로 귀환하여 부요하게 사는 민족적 이스라엘`,
+        summary: `“여러 날 후 곧 말년에”(38:8, 16)라는 시간 표지를 문자적으로 받아들여, 오랜 흩어짐 끝에 고토로 돌아와 자원과 번영을 누리는 현대·미래의 민족적 이스라엘 국가로 봅니다. 북방 연합국(마곡·바사·구스·붓 등)이 경제적 이익과 자원을 노려 침공하지만 하나님이 기적적으로 이스라엘을 구원하신다고 해석합니다.`,
+        points: `<strong>‘세상 중앙’의 의미:</strong> 유라시아와 아프리카 대륙이 만나는 지구의 중심지 예루살렘과 이스라엘 땅(세대주의 해석, 데이비드 구직·파인버그 인용).<br><strong>유의할 점:</strong> 성경의 지명을 현대 특정 정치 지도자나 국가와 성급히 1:1로 단정하기보다, “두고 보면 안다”는 태도로 하나님의 섭리를 경외해야 합니다.`
+      },
+      {
+        kicker: `제3관점 · 신약 정경적·교회론적 해석`,
+        title: `예수 그리스도 안에서 열방으로부터 모인 영적 이스라엘, 즉 교회와 성도`,
+        summary: `요한계시록 20장 8–9절이 에스겔 38장을 직접 인용해 ‘곡과 마곡’을 특정 한 나라가 아닌 “땅의 사방 백성”으로, 공격 대상을 “성도들의 진과 사랑하시는 성”으로 재해석한다는 점에 주목합니다. 따라서 ‘세상 중앙에 거하는 백성’은 혈통적 국가를 넘어 복음 안에서 연합해 보호받는 모든 성도와 교회를 가리킵니다.`,
+        points: `<strong>‘세상 중앙’의 의미:</strong> 그리스도께서 거하시는 신약의 성전 된 교회 공동체(개혁주의·무천년설, 크리스토퍼 라이트·민종기 목사 칼럼).<br><strong>핵심 메시지:</strong> 핵심 질문은 ‘어느 나라가 쳐들어올 것인가’가 아니라 ‘하나님께서 당신의 백성을 위협하는 악을 어떻게 끝내시는가’입니다.`
+      },
+      {
+        kicker: `제4관점 · 우주적 성전·언약 신학 해석`,
+        title: `군사력이 아니라 여호와의 임재(에덴–시온)가 세운 언약 공동체`,
+        summary: `에스겔 5장 5절, 36장 35절, 37장 26–28절, 그리고 40–48장의 새 성전 환상과 연결해 읽는 통합적 시각입니다. 고대 근동에서 성전이 있는 자리가 곧 하늘과 땅이 만나는 ‘배꼽(축)’이었듯, 이스라엘이 중심인 이유는 지리나 무력이 아니라 여호와께서 그들 가운데 성소를 두셨기 때문입니다.`,
+        points: `<strong>‘세상 중앙’의 의미:</strong> 하나님의 율법과 구원이 열방으로 흘러가는 도덕적·영적 중심지(박윤선 주석, 바이블프로젝트 강의).<br><strong>삶의 적용:</strong> 성벽 없이 평안히 거하는 백성(38:11)은 물리적 방벽보다 하나님의 언약적 신실함을 신뢰하는 믿음의 정체성을 보여 줍니다.`
+      }
+    ];
+
+    function selectClause(index) {
+      const item = CLAUSE_DATA[index];
+      if (!item) return;
+
+      for (let i = 0; i < CLAUSE_DATA.length; i++) {
+        const btn = document.getElementById(`clause-btn-${i}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+        }
+      }
+
+      const kickerEl = document.getElementById(`clause-kicker`);
+      const titleEl = document.getElementById(`clause-title`);
+      const descEl = document.getElementById(`clause-desc`);
+      const metaEl = document.getElementById(`clause-meta`);
+
+      if (kickerEl) kickerEl.textContent = item.kicker;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (metaEl) metaEl.textContent = item.meta;
+    }
+
+    function selectRing(index) {
+      const item = RING_DATA[index];
+      if (!item) return;
+
+      for (let i = 0; i < RING_DATA.length; i++) {
+        const btn = document.getElementById(`ring-btn-${i}`);
+        const ring = document.getElementById(`ring-${i}`);
+        const isActive = i === index;
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, isActive ? `true` : `false`);
+        }
+        if (ring) {
+          if (isActive) {
+            ring.setAttribute(`stroke`, i === 5 ? `var(--on-surface)` : `var(--primary)`);
+            ring.setAttribute(`stroke-width`, `3`);
+          } else {
+            ring.setAttribute(`stroke`, `var(--outline)`);
+            ring.setAttribute(`stroke-width`, `1.2`);
+          }
+        }
+      }
+
+      const kickerEl = document.getElementById(`ring-kicker`);
+      const titleEl = document.getElementById(`ring-title`);
+      const descEl = document.getElementById(`ring-desc`);
+
+      if (kickerEl) kickerEl.textContent = item.kicker;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+    }
+
+    function setMapView(mode) {
+      const svgCoalition = document.getElementById(`svg-map-coalition`);
+      const svgAncient = document.getElementById(`svg-map-ancient`);
+      const btnCoalition = document.getElementById(`map-view-coalition`);
+      const btnAncient = document.getElementById(`map-view-ancient`);
+
+      if (mode === `ancient`) {
+        if (svgCoalition) svgCoalition.style.display = `none`;
+        if (svgAncient) svgAncient.style.display = `block`;
+        if (btnCoalition) btnCoalition.setAttribute(`aria-pressed`, `false`);
+        if (btnAncient) btnAncient.setAttribute(`aria-pressed`, `true`);
+        selectRegion(`center`);
+      } else {
+        if (svgCoalition) svgCoalition.style.display = `block`;
+        if (svgAncient) svgAncient.style.display = `none`;
+        if (btnCoalition) btnCoalition.setAttribute(`aria-pressed`, `true`);
+        if (btnAncient) btnAncient.setAttribute(`aria-pressed`, `false`);
+      }
+    }
+
+    function selectRegion(key) {
+      const item = REGION_DATA[key];
+      if (!item) return;
+
+      const keys = [`center`, `magog`, `persia`, `cush`, `gomer`, `merchants`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`reg-btn-${k}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+        }
+      }
+
+      const kickerEl = document.getElementById(`reg-kicker`);
+      const titleEl = document.getElementById(`reg-title`);
+      const descEl = document.getElementById(`reg-desc`);
+
+      if (kickerEl) kickerEl.textContent = item.kicker;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+    }
+
+    function selectLens(index) {
+      const item = LENS_DATA[index];
+      if (!item) return;
+
+      for (let i = 0; i < LENS_DATA.length; i++) {
+        const btn = document.getElementById(`lens-btn-${i}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+        }
+      }
+
+      const kickerEl = document.getElementById(`lens-kicker`);
+      const titleEl = document.getElementById(`lens-title`);
+      const summaryEl = document.getElementById(`lens-summary`);
+      const pointsEl = document.getElementById(`lens-points`);
+
+      if (kickerEl) kickerEl.textContent = item.kicker;
+      if (titleEl) titleEl.textContent = item.title;
+      if (summaryEl) summaryEl.textContent = item.summary;
+      if (pointsEl) pointsEl.innerHTML = item.points;
+    }
+
+    // IntersectionObserver for gentle editorial reveals
+    (function initReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < els.length; i++) {
+          els[i].classList.add(`is-visible`);
+        }
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-visible`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (let i = 0; i < els.length; i++) {
+        observer.observe(els[i]);
+      }
+    })();
+  </script>
+</body>
+</html>
